@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - sudo</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/sudo/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2019-07-17T13:31:32+02:00</updated>
+    <id>https://nbari.com/tags/sudo/atom.xml</id>
+    <entry xml:lang="en">
+        <title>sudo SSH_CONNECTION</title>
+        <published>2019-07-17T13:31:32+02:00</published>
+        <updated>2019-07-17T13:31:32+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/sudo-ssh-connection/"/>
+        <id>https://nbari.com/sudo-ssh-connection/</id>
+        
+        <content type="html" xml:base="https://nbari.com/sudo-ssh-connection/">&lt;p&gt;When using ssh, if then doing something like &lt;code&gt;sudo -i&lt;/code&gt; the environment vars
+are gone, to preserve modify your &lt;code&gt;sudoers&lt;/code&gt; (&lt;code&gt;/usr/local/etc/sudoers&lt;/code&gt; or
+&lt;code&gt;/usr/local/etc/sudoers.d/devops&lt;/code&gt;) and add something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Defaults env_keep += &amp;quot;SSH_TTY SSH_CONNECTION SSH_CLIENT&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In this case, it will preserve your SSH environment vars.&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

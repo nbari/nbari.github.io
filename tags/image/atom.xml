@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - image</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/image/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-12-10T15:53:08+01:00</updated>
+    <id>https://nbari.com/tags/image/atom.xml</id>
+    <entry xml:lang="en">
+        <title>zfs</title>
+        <published>2016-12-10T15:53:08+01:00</published>
+        <updated>2016-12-10T15:53:08+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/zfs/"/>
+        <id>https://nbari.com/zfs/</id>
+        
+        <content type="html" xml:base="https://nbari.com/zfs/">&lt;h1 id=&quot;freebsd-zfs-disk-image&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#freebsd-zfs-disk-image&quot; aria-label=&quot;Anchor link for: freebsd-zfs-disk-image&quot;&gt;🔗&lt;/a&gt;FreeBSD zfs disk image&lt;/h1&gt;
+&lt;p&gt;Use &lt;a rel=&quot;external&quot; href=&quot;https://www.virtualbox.org/&quot;&gt;VirtualBox&lt;/a&gt; to install
+&lt;a rel=&quot;external&quot; href=&quot;https://www.freebsd.org/where.html&quot;&gt;FreeBSD&lt;/a&gt; using UFS.&lt;/p&gt;
+&lt;p&gt;After having FreeBSD installed, update your sources and build a custom world and
+kernel based on your needs for the new image to be created:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# cd /usr/src&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# make -j4 buildworld buildkernel&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;adjust -j4 to the number or cpu cores&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Use this script to create the image: https://github.com/nbari/freebsd/blob/master/zfs/zfs.sh&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mkdir /raw &amp;amp;&amp;amp; cd /raw&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ fetch --no-verify-peer https://raw.githubusercontent.com/nbari/freebsd/master/zfs/zfs.sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ./zfs.sh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If everything runs fine, on new files of 1GB size called &lt;code&gt;disk.raw&lt;/code&gt; will be
+created.&lt;/p&gt;
+&lt;p&gt;To test your image in virtualbox, download the disk.raw and convert it to &lt;code&gt;VDI&lt;/code&gt; format:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ VBoxManage convertfromraw disk.raw ec2.vdi --format VDI&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Since the disk is only 1GB, you may want to increase the size, this can be done
+like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ VBoxManage modifyhd disk.vdi --resize 8192&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;After booting the pool need to be increased:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ gpart show da0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Example of output:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;root@/:~&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; # gpart show&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;=&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;       40  503316400&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  da0  GPT&lt;/span&gt;&lt;span&gt;  (240G)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;         40&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;       1024    1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  freebsd-boot&lt;/span&gt;&lt;span&gt;  (512K)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;       1064&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;    2097152    2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  freebsd-swap&lt;/span&gt;&lt;span&gt;  (1.0G)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    2098216&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;        984&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;       - free -&lt;/span&gt;&lt;span&gt;  (492K)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    2099200&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;    2093056    3&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  freebsd-zfs&lt;/span&gt;&lt;span&gt;  (1.0G)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    4192256&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  499124184&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;       - free -&lt;/span&gt;&lt;span&gt;  (1.0M)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then type &lt;code&gt;gpart recover da0&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ gpart recover da0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;da0 recovered&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And next resize &lt;code&gt;gpart resize -i 3 da0&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ gpart resize -i 3 da0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;da0 resized&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;-i 3,  3 is the freebsd-zfs&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;After resizing:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;root@/:~&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; # gpart show&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;=&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;       40  503316400&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  da0  GPT&lt;/span&gt;&lt;span&gt;  (240G)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;         40&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;       1024    1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  freebsd-boot&lt;/span&gt;&lt;span&gt;  (512K)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;       1064&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;    2097152    2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  freebsd-swap&lt;/span&gt;&lt;span&gt;  (1.0G)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    2098216&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;        984&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;       - free -&lt;/span&gt;&lt;span&gt;  (492K)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    2099200&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  501217240    3&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  freebsd-zfs&lt;/span&gt;&lt;span&gt;  (239G)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Get zpool information by typing:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ zdb&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Find the children guid from the output:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;zroot -&amp;gt; vdev_tree -&amp;gt; children[0] -&amp;gt; guid&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;root@:/raw&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; # zdb&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zroot:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    version:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 5000&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    name:&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;zroot&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    state:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    txg:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 422&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    pool_guid:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 5388488397555579451&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    hostid:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 4037738314&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    hostname:&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;#39;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    com.delphix:has_per_vdev_zaps&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    vdev_children:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    vdev_tree:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;        type&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;root&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        id:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        guid:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 5388488397555579451&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        create_txg:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        children[0]:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;            type&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;disk&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            id:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            guid:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 2304114010935459478&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            path:&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/dev/gpt/disk0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            whole_disk:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            metaslab_array:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 37&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            metaslab_shift:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 24&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            ashift:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 12&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            asize:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 8584429568&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            is_log:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            create_txg:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            com.delphix:vdev_zap_leaf:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 35&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            com.delphix:vdev_zap_top:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 36&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    features_for_read:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        com.delphix:hole_birth&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        com.delphix:embedded_data&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Resize the pool:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ zpool online -e zroot 2304114010935459478&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Check the pool:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;root@:/raw&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; # zpool list&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;NAME&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;    SIZE  ALLOC   FREE  EXPANDSZ   FRAG    CAP  DEDUP  HEALTH  ALTROOT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zroot&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  7.98G   258M  7.73G         -     2%     3%  1.00x  ONLINE  -&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;readonly-off&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#readonly-off&quot; aria-label=&quot;Anchor link for: readonly-off&quot;&gt;🔗&lt;/a&gt;readonly=off&lt;/h2&gt;
+&lt;p&gt;Set the &lt;code&gt;/&lt;/code&gt; to readonly off:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ zfs set readonly=off zroot/ROOT/default&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

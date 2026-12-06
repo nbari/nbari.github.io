@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - docker</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/docker/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2019-05-29T00:41:33+02:00</updated>
+    <id>https://nbari.com/tags/docker/atom.xml</id>
+    <entry xml:lang="en">
+        <title>docker prune</title>
+        <published>2019-05-29T00:41:33+02:00</published>
+        <updated>2019-05-29T00:41:33+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/docker-prune/"/>
+        <id>https://nbari.com/docker-prune/</id>
+        
+        <content type="html" xml:base="https://nbari.com/docker-prune/">&lt;p&gt;Docker cleanup:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; docker system prune -a&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>rust docker</title>
+        <published>2019-05-28T22:16:35+02:00</published>
+        <updated>2019-05-28T22:16:35+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/rust-docker/"/>
+        <id>https://nbari.com/rust-docker/</id>
+        
+        <content type="html" xml:base="https://nbari.com/rust-docker/">&lt;p&gt;&lt;code&gt;Dockerfile&lt;/code&gt; to create small &lt;a rel=&quot;external&quot; href=&quot;https://rustlang.org&quot;&gt;rust&lt;/a&gt; docker images:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;FROM clux/muslrust&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;RUN mkdir /source&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;WORKDIR /source&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;COPY . .&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;RUN cargo build --release&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;RUN strip ./target/x86_64-unknown-linux-musl/release/myapp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;FROM scratch&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;COPY --from=0 /source/target/x86_64-unknown-linux-musl/release/myapp /&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CMD [&amp;quot;./myapp&amp;quot;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Image compatible with cloud foundry:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;FROM rust:1.35&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;WORKDIR /usr/src/myapp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;COPY . .&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;RUN cargo build --release&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;FROM debian:latest&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;RUN apt-get update &amp;amp;&amp;amp; DEBIAN_FRONTEND=noninteractive apt-get install -y openssl ca-certificates&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;COPY --from=0 /usr/src/myapp/target/release/myapp /&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CMD [&amp;quot;./myapp&amp;quot;]&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>FreeBSD jails</title>
+        <published>2016-06-19T17:24:05+02:00</published>
+        <updated>2016-06-19T17:24:05+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/jails/"/>
+        <id>https://nbari.com/jails/</id>
+        
+        <content type="html" xml:base="https://nbari.com/jails/">&lt;p&gt;The &lt;a rel=&quot;external&quot; href=&quot;https://www.freebsd.org/doc/handbook/jails.html&quot;&gt;FreeBSD jail&lt;/a&gt; mechanism
+is an implementation of &lt;em&gt;operating system-level virtualization&lt;/em&gt; that allows
+administrators to partition a FreeBSD-based computer system into several
+independent mini-systems called jails.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;strong&gt;Operating-system-level virtualization&lt;/strong&gt; is a server virtualization method in which
+the kernel of an operating system allows the existence of multiple isolated
+user-space instances, instead of just one. Such instances, which are sometimes
+called containers, software containers, virtualization engines (VEs) or jails
+(FreeBSD jail or chroot jail), may look and feel like a real server from the
+point of view of its owners and users.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;On Unix-like operating systems, this technology can be seen as an advanced
+implementation of the standard chroot mechanism. In addition to isolation
+mechanisms, the kernel often provides resource-management features to limit the
+impact of one container&#39;s activities on other containers.&lt;/p&gt;
+&lt;h1 id=&quot;freebsd-the-big-picture&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#freebsd-the-big-picture&quot; aria-label=&quot;Anchor link for: freebsd-the-big-picture&quot;&gt;🔗&lt;/a&gt;FreeBSD the big picture&lt;/h1&gt;
+&lt;p&gt;&lt;img src=&quot;/img/jails.png&quot; alt=&quot;jails&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;h1 id=&quot;freebsd-jails-docker&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#freebsd-jails-docker&quot; aria-label=&quot;Anchor link for: freebsd-jails-docker&quot;&gt;🔗&lt;/a&gt;FreeBSD jails != docker&lt;/h1&gt;
+&lt;p&gt;Jails are rock solid proven technology used by
+&lt;a rel=&quot;external&quot; href=&quot;https://www.freebsd.org/doc/handbook/nutshell.html&quot;&gt;many companies&lt;/a&gt;
+the workflow and concept is very different from &lt;a rel=&quot;external&quot; href=&quot;http://www.docker.com&quot;&gt;docker&lt;/a&gt;
+and because of that is not possible to do a comparison between them.&lt;/p&gt;
+&lt;p&gt;Try to compare them is difficult and unfair, for example, doing a very bad
+analogy I would say that &lt;a rel=&quot;external&quot; href=&quot;http://kubernetes.io/&quot;&gt;kubernetes&lt;/a&gt; + Docker is
+something similar to what you get when using &lt;strong&gt;jails&lt;/strong&gt; on the Linux ecosystem,
+not even mentioning the &lt;a rel=&quot;external&quot; href=&quot;https://www.freebsd.org/doc/handbook/zfs.html&quot;&gt;ZFS&lt;/a&gt;
+capabilities and full network stack support available within a jail.&lt;/p&gt;
+&lt;h1 id=&quot;creating-a-jail&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#creating-a-jail&quot; aria-label=&quot;Anchor link for: creating-a-jail&quot;&gt;🔗&lt;/a&gt;Creating a jail&lt;/h1&gt;
+&lt;p&gt;Create the dataset for the jails:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# zfs create -o mountpoint=/jails tank/jails&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# zfs create tank/jails/base&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

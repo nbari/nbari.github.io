@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - http</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/http/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2019-02-15T15:26:10+01:00</updated>
+    <id>https://nbari.com/tags/http/atom.xml</id>
+    <entry xml:lang="en">
+        <title>DoH Firefox</title>
+        <published>2019-02-15T15:26:10+01:00</published>
+        <updated>2019-02-15T15:26:10+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/doh-firefox/"/>
+        <id>https://nbari.com/doh-firefox/</id>
+        
+        <content type="html" xml:base="https://nbari.com/doh-firefox/">&lt;p&gt;Open firefox and type:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;about:config&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Search for:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;network.trr.uri&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Probably you already have:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;https://mozilla.cloudflare-dns.com/dns-query&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If not add it or use something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;https://cloudflare-dns.com/dns-query&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;https://dns.quad9.net/dns-query&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then enable &lt;code&gt;network.trr.mode&lt;/code&gt; by setting it to &lt;code&gt;2&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Set &lt;code&gt;network.trr.mode&lt;/code&gt; to 2 make DNS Over HTTPS the browser&#39;s first choice
+but use regular DNS as a fallback (0 is &quot;off by default&quot;, 1 lets Firefox pick
+whichever is faster, 3 for TRR only mode, 5 to explicitly turn it off).&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

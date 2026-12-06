@@ -1,0 +1,588 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - mysql</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/mysql/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2022-06-04T15:49:37+00:00</updated>
+    <id>https://nbari.com/tags/mysql/atom.xml</id>
+    <entry xml:lang="en">
+        <title>mysql disable binary logs</title>
+        <published>2022-06-04T15:49:37+00:00</published>
+        <updated>2022-06-04T15:49:37+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mysql-disable-binlog/"/>
+        <id>https://nbari.com/mysql-disable-binlog/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mysql-disable-binlog/">&lt;p&gt;If need to temporarily disable binary logs because of a huge load/dump:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;systemctl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; set-environment MYSQLD_OPTS=&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;--skip-log-bin=1&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then restart;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;systemctl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; restart mariadb&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Verify:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;MariaDB&amp;gt; select @@log_bin;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+-----------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;| @@log_bin |&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+-----------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;|         0 |&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+-----------+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To remove the environment var:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;systemctl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; unset-environment MYSQLD_OPTS&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Import large dump</title>
+        <published>2020-06-12T21:59:02+02:00</published>
+        <updated>2020-06-12T21:59:02+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/import-large-dump/"/>
+        <id>https://nbari.com/import-large-dump/</id>
+        
+        <content type="html" xml:base="https://nbari.com/import-large-dump/">&lt;p&gt;To import a large dump (~300GB) you could do:&lt;/p&gt;
+&lt;p&gt;Split your file first:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;csplit -s -ftable dump.sql &amp;quot;/-- Table structure for table/&amp;quot; {999}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;You could also use the pattern &lt;code&gt;{*}&lt;/code&gt; but you need the &lt;code&gt;gcsplit&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pkg install coreutils&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;BSD csplit don&#39;t support &lt;code&gt;{*}&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Then try:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;gcsplit -s -ftable dump.sql &amp;quot;/-- Table structure for table/&amp;quot; {*}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Create small &lt;code&gt;INSERT&lt;/code&gt; chunks:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;gsplit -a 3 -d -n l/200 table05 x_&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;code&gt;l/N&lt;/code&gt;  split into N files without splitting lines/records&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Set bulk_insert_buffer_size to 1GB:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; SET bulk_insert_buffer_size = 1024 * 1024 * 1024;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or in the &lt;code&gt;my.cnf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[mysqld]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;bulk_insert_buffer_size = 1G&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;needs a restart&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Set network buffer and maximum allowed packet size length to a large byte number.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; SET GLOBAL net_buffer_length=1000000;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; SET GLOBAL max_allowed_packet=1000000000;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; SET foreign_key_checks = 0;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; SET unique_checks = 0;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; SET autocommit = 0;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Import the file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; source file.sql&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Ugly way to prevent mysql consuming all memory:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;for t in x_*&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;(echo $t; mysql db_name &amp;lt; $t &amp;amp;&amp;amp; service mysql-server restart &amp;amp;&amp;amp; sleep 2)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Set back the checks:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; SET foreign_key_checks = 1;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; SET unique_checks = 1;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; SET autocommit = 1;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Delete in chunks</title>
+        <published>2020-06-12T14:12:56+02:00</published>
+        <updated>2020-06-12T14:12:56+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/delete-in-chunks/"/>
+        <id>https://nbari.com/delete-in-chunks/</id>
+        
+        <content type="html" xml:base="https://nbari.com/delete-in-chunks/">&lt;p&gt;To delete a big/huge table in chunks, you could create this store procedure,
+but the performance at the end depends of how good/normalized is your database
+(indexes):&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A stored procedure is a prepared SQL code that you can save, so the code can
+be reused over and over again. Such procedures are stored in the database data
+dictionary.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Connect to the database and select the database:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; \u my_database&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Database changed&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To list stored procedures&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; SHOW PROCEDURE STATUS;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Create the delete procedure:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; DROP PROCEDURE IF EXISTS archive_table;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;This will delete any existing procedures named &lt;code&gt;archive_table&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Change the delimiter:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; DELIMITER $$&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;When you write SQL statements, you use the semicolon (;) to separate two statements. A stored procedure, however, consists of multiple statements separated by a semicolon (;).If you use a MySQL client program to define a stored procedure that contains semicolon characters, the MySQL client program will not treat the whole stored procedure as a single statement, but many statements. Therefore, you must redefine the delimiter temporarily so that you can pass the whole stored procedure to the server as a single statement.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Create the procedure:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;sql&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;CREATE PROCEDURE&lt;/span&gt;&lt;span&gt; archive_table&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;BEGIN&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;    REPEAT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;        DELETE FROM&lt;/span&gt;&lt;span&gt; table_name&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;        WHERE&lt;/span&gt;&lt;span&gt; time_stamp &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt; unix_timestamp(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;NOW&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;() -&lt;/span&gt;&lt;span&gt; INTERVAL &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;2 MONTH&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;        ORDER BY&lt;/span&gt;&lt;span&gt; time_stamp &lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;-- time_stamp needs an INDEX&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;        LIMIT 1000&lt;/span&gt;&lt;span&gt;; &lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;-- can be tweaked&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;        SELECT&lt;/span&gt;&lt;span&gt; SLEEP(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    UNTIL ROW_COUNT&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;() =&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0 END REPEAT&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;END&lt;/span&gt;&lt;span&gt;$$&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For &lt;code&gt;MyISAM&lt;/code&gt; you could try &lt;code&gt;DELETE LOW_PRIORITY QUICK FROM table_name&lt;/code&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;LIMIT leads to a warning on replication about it being non-deterministic, see more here: http://mysql.rjweb.org/doc.php/deletebig&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Set back the delimiter to &lt;code&gt;;&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; DELIMITER ;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And that&#39;s it, to call the store procedure and start deleting records use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; CALL archive_table();&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>mysql CRC32</title>
+        <published>2019-09-08T11:04:38+02:00</published>
+        <updated>2019-09-08T11:04:38+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mysql-crc32/"/>
+        <id>https://nbari.com/mysql-crc32/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mysql-crc32/">&lt;p&gt;If need to calculate the
+&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Cyclic_redundancy_check&quot;&gt;&lt;code&gt;CRC32&lt;/code&gt;&lt;/a&gt; of a string,
+using mysql:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mysql -e &amp;quot;SELECT CRC32(&amp;#39;127.0.0.1&amp;#39;)&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+--------------------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;| CRC32(&amp;#39;127.0.0.1&amp;#39;) |&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+--------------------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;|         3619153832 |&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+--------------------+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>mysql pager</title>
+        <published>2019-05-15T10:35:50+02:00</published>
+        <updated>2019-05-15T10:35:50+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mysql-pager/"/>
+        <id>https://nbari.com/mysql-pager/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mysql-pager/">&lt;p&gt;To use &lt;code&gt;less&lt;/code&gt; command to vie the output of a mysql result you could use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; \P less&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; pager less&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then run something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; show engine innodb status\G&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In some cases you may need to search for something in specific for this &lt;code&gt;grep&lt;/code&gt;
+could be used, for example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; \P grep -A7 &amp;quot;ROW OPERATIONS&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;PAGER set to &amp;#39;grep -A7 &amp;quot;ROW OPERATIONS&amp;quot;&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then when running the command it will only return 7 lines after &quot;ROW OPERATIONS&quot;&lt;/p&gt;
+&lt;h2 id=&quot;disable&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#disable&quot; aria-label=&quot;Anchor link for: disable&quot;&gt;🔗&lt;/a&gt;disable&lt;/h2&gt;
+&lt;p&gt;To disable the pager type &lt;code&gt;\n&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; \n&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Pager disabled.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Time: 0.000s&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>galera SOS</title>
+        <published>2019-04-10T19:29:55+02:00</published>
+        <updated>2019-04-10T19:29:55+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/galera-sos/"/>
+        <id>https://nbari.com/galera-sos/</id>
+        
+        <content type="html" xml:base="https://nbari.com/galera-sos/">&lt;p&gt;Check status of cluster: https://nbari.com/post/galera/&lt;/p&gt;
+&lt;p&gt;Find process list not sleeping:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELECT user, time, state, info FROM information_schema.processlist WHERE command != &amp;#39;Sleep&amp;#39; AND time &amp;gt;= 2 ORDER BY time DESC, id;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Doing a heavy &lt;code&gt;DDL&lt;/code&gt; (&lt;code&gt;ALTER&lt;/code&gt;):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELECT * FROM information_schema.processlist WHERE command != &amp;#39;Sleep&amp;#39; AND info LIKE &amp;#39;alter%&amp;#39; AND time &amp;gt;= 2 ORDER BY time DESC, id LIMIT 1;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;DDL stands for data definition language. It is a set of SQL statements that work on the database as a whole, rather than an individual table or row. Create, alter, and drop are elements of this language.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Get locked tables:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;show open tables where in_use &amp;gt; 0;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Finding locks:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;show engine innodb status;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;At the end:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;---TRANSACTION 1135701157, ACTIVE 6768 sec&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;MySQL thread id 5208136, OS thread handle 0x7f2982e91700, query id 882213399 xxxIPxxx 82.235.36.49 my_user cleaning up&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;kill the transaction thread:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; KILL 5208136;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Information about all locks transactions are waiting for:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;select * from information_schema.innodb_lock_waits;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;A list of blocking transactions:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELECT * FROM information_schema.INNODB_LOCKS WHERE LOCK_TRX_ID IN (SELECT BLOCKING_TRX_ID FROM INNODB_LOCK_WAITS);&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELECT INNODB_LOCKS.* FROM information_schema.INNODB_LOCKS JOIN INNODB_LOCK_WAITS ON (INNODB_LOCKS.LOCK_TRX_ID = INNODB_LOCK_WAITS.BLOCKING_TRX_ID);&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;A list of transactions waiting for locks:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELECT TRX_ID, TRX_REQUESTED_LOCK_ID, TRX_MYSQL_THREAD_ID, TRX_QUERY FROM information_schema.INNODB_TRX WHERE TRX_STATE = &amp;#39;LOCK WAIT&amp;#39;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To check logs with &lt;code&gt;pt-query-digest&lt;/code&gt;, first get the binlog and do:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysqlbinlog --start-datetime=&amp;quot;2019-04-10 10:40:00&amp;quot; --stop-datetime=&amp;quot;2019-04-10 11:00:00&amp;quot; mysql-bin.0013* &amp;gt; out.sql&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pt-query-digest --type binlog --group-by fingerprint --limit &amp;quot;100%&amp;quot; out.sql &amp;gt; report.txt&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;in macOS if getting a segmentation fault use the full path
+&lt;code&gt;/usr/local/Cellar/percona-toolkit/3.0.13/libexec/bin/pt-query-digest&lt;/code&gt; or download
+the lates version from https://www.percona.com/get/pt-query-digest&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Get all table sizes for specific database in MB:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELECT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    table_schema &amp;#39;Database Name&amp;#39;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    SUM(data_length + index_length) &amp;#39;Size in Bytes&amp;#39;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) &amp;#39;Size in MiB&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;FROM information_schema.tables&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GROUP BY table_schema&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ORDER BY 2 DESC limit 10;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For a specific database:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELECT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    table_schema &amp;#39;Database Name&amp;#39;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    SUM(data_length + index_length) &amp;#39;Size in Bytes&amp;#39;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) &amp;#39;Size in MiB&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;FROM information_schema.tables&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;WHERE table_schema = &amp;#39;your_db_name&amp;#39;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Get a specific table size for a database in MB:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELECT table_name AS &amp;quot;Table&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ROUND(((data_length + index_length) / 1024 / 1024), 2) AS &amp;quot;Size (MB)&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;FROM information_schema.TABLES&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;WHERE table_schema = &amp;quot;database_name&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ORDER BY (data_length + index_length) DESC;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;How to calculate a good InnoDB log file size: (http://code.openark.org/blog/mysql/how-to-calculate-a-good-innodb-log-file-size-recap)&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELECT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  innodb_os_log_written_per_minute*60&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    AS estimated_innodb_os_log_written_per_hour,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  CONCAT(ROUND(innodb_os_log_written_per_minute*60/1024/1024, 1), &amp;#39;MB&amp;#39;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    AS estimated_innodb_os_log_written_per_hour_mb&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;FROM&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (SELECT SUM(value) AS innodb_os_log_written_per_minute FROM (&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    SELECT -VARIABLE_VALUE AS value&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      FROM INFORMATION_SCHEMA.GLOBAL_STATUS&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      WHERE VARIABLE_NAME = &amp;#39;innodb_os_log_written&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    UNION ALL&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    SELECT SLEEP(60)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      FROM DUAL&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    UNION ALL&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    SELECT VARIABLE_VALUE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      FROM INFORMATION_SCHEMA.GLOBAL_STATUS&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;      WHERE VARIABLE_NAME = &amp;#39;innodb_os_log_written&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ) s1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;) s2;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Find if a &lt;code&gt;mysqldump&lt;/code&gt; is running:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELECT * FROM information_schema.processlist WHERE info LIKE &amp;#39;SELECT /*!40001 SQL_NO_CACHE */%&amp;#39;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Free some space in case &lt;code&gt;--log-bin&lt;/code&gt; is enabled:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;PURGE BINARY LOGS BEFORE NOW();&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or for an specific date:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;PURGE BINARY LOGS BEFORE &amp;#39;20XX-01-01 00:00:00&amp;#39;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>galera alter</title>
+        <published>2019-01-29T22:50:24+01:00</published>
+        <updated>2019-01-29T22:50:24+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/galera-alter/"/>
+        <id>https://nbari.com/galera-alter/</id>
+        
+        <content type="html" xml:base="https://nbari.com/galera-alter/">&lt;p&gt;To prevent bloking the cluster while doing &lt;code&gt;ALTERS&lt;/code&gt; (SCHEMA UPGRADES), do this per node:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SET GLOBAL wsrep_OSU_method=&amp;#39;RSU&amp;#39;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then Run the &lt;code&gt;ALTER&lt;/code&gt; statement once done reset the Schema Upgrade method back to
+Total Order Isolation.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SET GLOBAL wsrep_OSU_method=&amp;#39;TOI&amp;#39;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;http://galeracluster.com/documentation-webpages/clusterstallonalter.html
+http://galeracluster.com/documentation-webpages/schemaupgrades.html&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>mysql SHA512 CRYPT</title>
+        <published>2017-12-23T10:41:29+01:00</published>
+        <updated>2017-12-23T10:41:29+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mysql-sha512-crypt/"/>
+        <id>https://nbari.com/mysql-sha512-crypt/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mysql-sha512-crypt/">&lt;p&gt;To create a password using the  &lt;code&gt;SHA512-CRYPT&lt;/code&gt; schema:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELECT ENCRYPT(&amp;quot;password&amp;quot;, CONCAT(&amp;#39;$6$&amp;#39;,sha(RAND())));&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To create an user:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;INSERT INTO users SET password=ENCRYPT(&amp;quot;password&amp;quot;, CONCAT(&amp;#39;$6$&amp;#39;,sha(RAND())));&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To use with postfix or dovecot:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;INSERT INTO users SET password=CONCAT(&amp;#39;{SHA512-CRYPT}&amp;#39;, ENCRYPT(&amp;quot;password&amp;quot;, CONCAT(&amp;#39;$6$&amp;#39;,sha(RAND()))));&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>mysql db size</title>
+        <published>2017-05-07T16:13:29+02:00</published>
+        <updated>2017-05-07T16:13:29+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mysql-db-size/"/>
+        <id>https://nbari.com/mysql-db-size/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mysql-db-size/">&lt;p&gt;How big is your data:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;sql&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;SELECT IFNULL&lt;/span&gt;&lt;span&gt;(B.engine,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Total&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;) &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Storage Engine&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;CONCAT&lt;/span&gt;&lt;span&gt;(LPAD(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;REPLACE&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;FORMAT&lt;/span&gt;&lt;span&gt;(B.DSize&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;POWER&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1024&lt;/span&gt;&lt;span&gt;,pw),&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;3&lt;/span&gt;&lt;span&gt;),&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&amp;#39;&lt;/span&gt;&lt;span&gt;),&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;17&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39; &amp;#39;&lt;/span&gt;&lt;span&gt;),&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39; &amp;#39;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SUBSTR(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; KMGTP&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;,pw&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1&lt;/span&gt;&lt;span&gt;),&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;B&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;) &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Data Size&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;CONCAT&lt;/span&gt;&lt;span&gt;(LPAD(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;REPLACE&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;FORMAT&lt;/span&gt;&lt;span&gt;(B.ISize&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;POWER&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1024&lt;/span&gt;&lt;span&gt;,pw),&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;3&lt;/span&gt;&lt;span&gt;),&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&amp;#39;&lt;/span&gt;&lt;span&gt;),&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;17&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39; &amp;#39;&lt;/span&gt;&lt;span&gt;),&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39; &amp;#39;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SUBSTR(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; KMGTP&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;,pw&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1&lt;/span&gt;&lt;span&gt;),&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;B&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;) &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Index Size&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;CONCAT&lt;/span&gt;&lt;span&gt;(LPAD(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;REPLACE&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;FORMAT&lt;/span&gt;&lt;span&gt;(B.TSize&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;POWER&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1024&lt;/span&gt;&lt;span&gt;,pw),&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;3&lt;/span&gt;&lt;span&gt;),&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&amp;#39;&lt;/span&gt;&lt;span&gt;),&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;17&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39; &amp;#39;&lt;/span&gt;&lt;span&gt;),&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39; &amp;#39;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SUBSTR(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; KMGTP&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;,pw&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1&lt;/span&gt;&lt;span&gt;),&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;B&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;) &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Table Size&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; FROM&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;SELECT&lt;/span&gt;&lt;span&gt; engine,&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;SUM&lt;/span&gt;&lt;span&gt;(data_length) DSize,&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;SUM&lt;/span&gt;&lt;span&gt;(index_length) ISize,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;SUM&lt;/span&gt;&lt;span&gt;(data_length&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;+&lt;/span&gt;&lt;span&gt;index_length) TSize &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;FROM&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;information_schema.tables&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; WHERE&lt;/span&gt;&lt;span&gt; table_schema &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;NOT IN&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;mysql&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;information_schema&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;performance_schema&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span&gt;) &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;AND&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;engine &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;IS NOT NULL GROUP BY&lt;/span&gt;&lt;span&gt; engine &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;WITH ROLLUP&lt;/span&gt;&lt;span&gt;) B,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;SELECT 3&lt;/span&gt;&lt;span&gt; pw) A &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;ORDER BY&lt;/span&gt;&lt;span&gt; TSize;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This will print something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;sql&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;----------------+----------------------+----------------------+----------------------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;| Storage Engine | &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;Data Size&lt;/span&gt;&lt;span&gt;            | &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;Index Size&lt;/span&gt;&lt;span&gt;           | &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;Table Size&lt;/span&gt;&lt;span&gt;           |&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;----------------+----------------------+----------------------+----------------------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;| InnoDB         |            &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;10&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;412&lt;/span&gt;&lt;span&gt; GB |             &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;2&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;917&lt;/span&gt;&lt;span&gt; GB |            &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;13&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;330&lt;/span&gt;&lt;span&gt; GB |&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;| Total          |            &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;10&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;412&lt;/span&gt;&lt;span&gt; GB |             &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;2&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;917&lt;/span&gt;&lt;span&gt; GB |            &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;13&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;330&lt;/span&gt;&lt;span&gt; GB |&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;+&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;----------------+----------------------+----------------------+----------------------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;2 rows in set&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;0&lt;/span&gt;&lt;span&gt;.&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;06&lt;/span&gt;&lt;span&gt; sec)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To get size of databases:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;sql&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;SELECT&lt;/span&gt;&lt;span&gt; table_schema                                        &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;DB Name&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;   Round&lt;/span&gt;&lt;span&gt;(&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;Sum&lt;/span&gt;&lt;span&gt;(data_length &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;+&lt;/span&gt;&lt;span&gt; index_length) &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1024&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; /&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1024&lt;/span&gt;&lt;span&gt;, &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1&lt;/span&gt;&lt;span&gt;) &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;DB Size in MB&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;   FROM&lt;/span&gt;&lt;span&gt;   information_schema.tables&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;   GROUP  BY&lt;/span&gt;&lt;span&gt; table_schema;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Get usage and free size available:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;sql&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;SELECT&lt;/span&gt;&lt;span&gt; table_schema &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Data Base Name&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;sum&lt;/span&gt;&lt;span&gt;( data_length &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;+&lt;/span&gt;&lt;span&gt; index_length ) &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1024&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; /&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;1024&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Data Base Size in MB&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;sum&lt;/span&gt;&lt;span&gt;( data_free )&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1024&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; /&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1024&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Free Space in MB&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;FROM&lt;/span&gt;&lt;span&gt; information_schema.TABLES&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;GROUP BY&lt;/span&gt;&lt;span&gt; table_schema;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>mysql backup</title>
+        <published>2017-04-11T10:28:49+02:00</published>
+        <updated>2017-04-11T10:28:49+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mysql-backup/"/>
+        <id>https://nbari.com/mysql-backup/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mysql-backup/">&lt;h1 id=&quot;mysqldump-xz-openssl&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#mysqldump-xz-openssl&quot; aria-label=&quot;Anchor link for: mysqldump-xz-openssl&quot;&gt;🔗&lt;/a&gt;mysqldump + xz + openssl&lt;/h1&gt;
+&lt;p&gt;First add to &lt;code&gt;.my.cnf&lt;/code&gt; the proper username/password to avoid getting a warning:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;[&lt;/span&gt;&lt;span&gt;client&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;host&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; = localhost&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;user&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; = dbadmin&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;password&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; = secret&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To take the dump and keep it only for 31 days:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#!/bin/sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;DAY&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=$(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;date&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; +%d&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;mysqldump&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --events --routines --triggers --add-drop-database --compress --hex-blob --opt --skip-comments --single-transaction dbname&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; |&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;xz&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -c&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; |&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;openssl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; smime -encrypt -aes256 -binary -out /safe/path/&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;DAY&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.sql.xz.enc -outform DER /path/to/cert.pem&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;mysqldump&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#mysqldump&quot; aria-label=&quot;Anchor link for: mysqldump&quot;&gt;🔗&lt;/a&gt;mysqldump&lt;/h2&gt;
+&lt;p&gt;The options used:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;mysqldump&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --events --routines --triggers --add-drop-database --compress --hex-blob --opt --skip-comments --single-transaction --databases dbname&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;The --databases option will add the CREATE DATABASE&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Example multiple databases:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;mysqldump&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --events --routines --triggers&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;--add-drop-database&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --compress --hex-blob&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;--opt&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --skip-comments --single-transaction&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;--databases&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; dbname dbname2 dbname3&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;xz&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#xz&quot; aria-label=&quot;Anchor link for: xz&quot;&gt;🔗&lt;/a&gt;xz&lt;/h2&gt;
+&lt;p&gt;Compress the output:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;xz -c&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;-c is to write to stdout&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;openssl-encrypt&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#openssl-encrypt&quot; aria-label=&quot;Anchor link for: openssl-encrypt&quot;&gt;🔗&lt;/a&gt;openssl (encrypt)&lt;/h2&gt;
+&lt;p&gt;Encrypt the backup using asymmetric encryption (key pairs):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;openssl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; smime -encrypt -aes256 -stream -binary -out /safe/path/&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;DAY&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.sql.xz.enc -outform DER /path/to/cert.pem&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Notice the -stream option, it helps to encrypt files bigger than 1.5 GB, and ouput is piped: xz -c |&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;How to create a pair of keys using openssl:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; openssl req -x509 -newkey rsa:4096 -sha256 -nodes -keyout example.key -out example.pem -subj&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/CN=example.com&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -days&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 3650&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;To add password to the key remove the &lt;code&gt;-nodes&lt;/code&gt; (No DES encryption) options. https://security.stackexchange.com/a/106530/54143&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;decrypt&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#decrypt&quot; aria-label=&quot;Anchor link for: decrypt&quot;&gt;🔗&lt;/a&gt;Decrypt&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;openssl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; smime -decrypt -in database.sql.xz.enc -binary -inform DEM -inkey example.key -out database.sql.xz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;un-compress&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#un-compress&quot; aria-label=&quot;Anchor link for: un-compress&quot;&gt;🔗&lt;/a&gt;Un-compress&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;xz&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -d database.sql.xz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>mysql root password</title>
+        <published>2017-04-10T15:37:08+02:00</published>
+        <updated>2017-04-10T15:37:08+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mysql-root-password/"/>
+        <id>https://nbari.com/mysql-root-password/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mysql-root-password/">&lt;h1 id=&quot;reset-root-password-on-mysql-5-7-17&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#reset-root-password-on-mysql-5-7-17&quot; aria-label=&quot;Anchor link for: reset-root-password-on-mysql-5-7-17&quot;&gt;🔗&lt;/a&gt;Reset root password on mysql &amp;gt;= 5.7.17&lt;/h1&gt;
+&lt;p&gt;Edit &lt;code&gt;/etc/rc.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql_args=&amp;quot;--skip-grant-tables --skip-networking&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Restart mysql:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;service mysql-server restart&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Login like root:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; UPDATE mysql.user SET authentication_string = PASSWORD(&amp;#39;aaaa&amp;#39;) WHERE User = &amp;#39;root&amp;#39; AND Host = &amp;#39;localhost&amp;#39;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; FLUSH PRIVILEGES;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; quit&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Remove or comment:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# mysql_args=&amp;quot;--skip-grant-tables --skip-networking&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Restart mysql:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;service mysql-server restart&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;mysqldump-couldn-t-execute-show-variables-like-gtid-mode&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#mysqldump-couldn-t-execute-show-variables-like-gtid-mode&quot; aria-label=&quot;Anchor link for: mysqldump-couldn-t-execute-show-variables-like-gtid-mode&quot;&gt;🔗&lt;/a&gt;mysqldump: Couldn&#39;t execute &#39;SHOW VARIABLES LIKE &#39;gtid_mode&#39;&#39;:&lt;/h1&gt;
+&lt;p&gt;To fix that try this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# mysql_upgrade -u root -p --force&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>rds slave from external master</title>
+        <published>2017-02-10T13:47:24+01:00</published>
+        <updated>2017-02-10T13:47:24+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/rds-slave-from-external-master/"/>
+        <id>https://nbari.com/rds-slave-from-external-master/</id>
+        
+        <content type="html" xml:base="https://nbari.com/rds-slave-from-external-master/">&lt;h2 id=&quot;setup-aws-mysql-rds-instance-as-slave-of-an-external-master&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#setup-aws-mysql-rds-instance-as-slave-of-an-external-master&quot; aria-label=&quot;Anchor link for: setup-aws-mysql-rds-instance-as-slave-of-an-external-master&quot;&gt;🔗&lt;/a&gt;Setup AWS MySQL RDS instance as slave of an external master&lt;/h2&gt;
+&lt;p&gt;Configure external mysql to become master:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;server-id=1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;binlog-format= mixed&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;log-bin=mysql-bin&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;binlog-do-db=databasename&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Setup the master replica user:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; create user `replica`@`%` identified by &amp;#39;PASSWORD&amp;#39;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; grant replication slave on *.* to &amp;#39;replica&amp;#39;@&amp;#39;%&amp;#39;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Use the following command to ensure that nothing can write to the master
+database during a database dump. Also note the filename and position of the
+binary log because you will need these values to complete the replication
+configuration:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; FLUSH TABLES WITH READ LOCK;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; show master status;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+-------------------+-----------+--------------+--------------------------------------------------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;| File              | Position  | Binlog_Do_DB | Binlog_Ignore_DB                                 |&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+-------------------+-----------+--------------+--------------------------------------------------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;| mysqld-bin.000205 | 207450664 | epazote      | test,information_schema,performance_schema,mysql |&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+-------------------+-----------+--------------+--------------------------------------------------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;1 row in set (0.00 sec)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If this is a replica do this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; show slave status\G&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And look for:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Master_Log_File: mysql-bin-changelog.023713&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Read_Master_Log_Pos: 1934704&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Within AWS RDS you can also do:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_stop_replication;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; show slave status\G&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Take a dump:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysqldump -h host.tld --user=&amp;#39;user&amp;#39; --password=&amp;#39;secret&amp;#39; --add-drop-database --compress --hex-blob --opt --skip-comments --skip-lock-tables --single-transaction db_name &amp;gt; out.sql&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;to dump all databases use &lt;code&gt;--all-databases&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;To get the the log position this can be used:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;--master-data=1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysqldump -h host.tld --master-data=1 --compress --hex-blob --opt --skip-comments --skip-lock-tables --single-transaction db_name -u user -p &amp;gt; out.sql&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then, lift the read lock from the master:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; UNLOCK TABLES;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or within AWS use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_start_replication;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;If you get a Last_IO_Error: Got fatal error 1236..., if you can afford it, don&#39;t unlock/start the replication after having the dump&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Load the dump:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql --compress -h host.tld -u user database &amp;lt; out.sql&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;--compress seems to improve the speed&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;After loading a full dump to RDS, Call the stored procedure &lt;a rel=&quot;external&quot; href=&quot;http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/mysql_rds_set_external_master.html&quot;&gt;mysql.rds_set_external_master&lt;/a&gt; like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_set_external_master (&amp;#39;servername&amp;#39;, port, &amp;#39;user&amp;#39;, &amp;#39;password&amp;#39;, &amp;#39;binlog-file&amp;#39;, binlog-offset, 0);&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_set_external_master (&amp;#39;10.10.3.2&amp;#39;, 3306, &amp;#39;replica&amp;#39;, &amp;#39;password&amp;#39;, &amp;#39;mysql-bin-changelog.122&amp;#39;, 108433, 0);&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then start the replication by doing:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_start_replication;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Check if slave is running:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; show slave status;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;promote-rds-to-master&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#promote-rds-to-master&quot; aria-label=&quot;Anchor link for: promote-rds-to-master&quot;&gt;🔗&lt;/a&gt;Promote RDS to master&lt;/h2&gt;
+&lt;p&gt;This will promote the slave to become master:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_stop_replication;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_reset_external_master;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;mysql-rds-set-configuration&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#mysql-rds-set-configuration&quot; aria-label=&quot;Anchor link for: mysql-rds-set-configuration&quot;&gt;🔗&lt;/a&gt;mysql.rds_set_configuration&lt;/h2&gt;
+&lt;p&gt;In Amazon RDS, The default value of binlog retention hours is NULL (do not
+retain binary logs), to keep logs for 7 days use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;call mysql.rds_set_configuration(&amp;#39;binlog retention hours&amp;#39;, 168);&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This could help to prevent getting the error:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Got fatal error 1236 from master when reading data from binary log: &amp;#39;Could not find first log file name in binary log index file&amp;#39;, Error_code: 1236&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>innodb_flush_log_at_trx_commit=2</title>
+        <published>2016-11-14T11:57:34+01:00</published>
+        <updated>2016-11-14T11:57:34+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mysql-innodb-flush-log-at-trx-commit/"/>
+        <id>https://nbari.com/mysql-innodb-flush-log-at-trx-commit/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mysql-innodb-flush-log-at-trx-commit/">&lt;p&gt;To speed mysql replica add into the &lt;code&gt;[mysqld]&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;innodb_flush_log_at_trx_commit=2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>mysql_tzinfo_to_sql</title>
+        <published>2016-11-07T16:58:24+01:00</published>
+        <updated>2016-11-07T16:58:24+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mysql-tzinfo-to-sql/"/>
+        <id>https://nbari.com/mysql-tzinfo-to-sql/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mysql-tzinfo-to-sql/">&lt;h1 id=&quot;freebsd-mysql-utc&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#freebsd-mysql-utc&quot; aria-label=&quot;Anchor link for: freebsd-mysql-utc&quot;&gt;🔗&lt;/a&gt;FreeBSD &amp;amp; MySQL UTC&lt;/h1&gt;
+&lt;p&gt;After doing a fresh install, load the UTC zone:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ cd /usr/share/zoneinfo&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mysql_tzinfo_to_sql  UTC UTC | mysql -u root mysql&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Edit the &lt;code&gt;/etc/my.cnf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[mysqld]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;default-time-zone=&amp;#39;UTC&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This will set the default timezone on the server to be &lt;code&gt;UTC&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;To get current timezone of the mysql you can do following things:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; SELECT @@global.time_zone, @@session.time_zone;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - terms</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/terms/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-03-18T22:10:55+01:00</updated>
+    <id>https://nbari.com/tags/terms/atom.xml</id>
+    <entry xml:lang="en">
+        <title>terms</title>
+        <published>2018-03-18T22:10:55+01:00</published>
+        <updated>2018-03-18T22:10:55+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/terms/"/>
+        <id>https://nbari.com/terms/</id>
+        
+        <content type="html" xml:base="https://nbari.com/terms/">&lt;p&gt;Some common terms and definition&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;IT is full of buzzwords ...&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;sre-site-reliability-engineering&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#sre-site-reliability-engineering&quot; aria-label=&quot;Anchor link for: sre-site-reliability-engineering&quot;&gt;🔗&lt;/a&gt;SRE -- Site Reliability Engineering&lt;/h2&gt;
+&lt;p&gt;Site Reliability Engineering (SRE) is a discipline that incorporates aspects of
+software engineering and applies that to IT operations problems. The main goals
+are to create ultra-scalable and highly reliable software systems.&lt;/p&gt;
+&lt;p&gt;A site reliability engineer (SRE) will spend up to 50% of their time doing &quot;ops&quot;
+related work and spend the other 50% of their time on development&lt;/p&gt;
+&lt;h2 id=&quot;devops&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#devops&quot; aria-label=&quot;Anchor link for: devops&quot;&gt;🔗&lt;/a&gt;DevOps&lt;/h2&gt;
+&lt;p&gt;DevOps (development and operations) is a software development phrase used to
+describe a type of agile relationship between Development and IT Operations. The
+main characteristic of the DevOps movement is to strongly advocate automation
+and monitoring at all steps of software construction, from integration, testing,
+releasing to deployment and infrastructure management.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;DevOps isn&#39;t a job description/title, is a methodology.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;provisioning&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#provisioning&quot; aria-label=&quot;Anchor link for: provisioning&quot;&gt;🔗&lt;/a&gt;Provisioning&lt;/h2&gt;
+&lt;p&gt;Provisioning is the process of preparing new systems for users. The systems are
+generally virtualized and instantiated on demand. Configuration of the machines
+to install operating systems, middleware etc. is handled by automated system
+configuration management tools, which also verify that the desired configuration is maintained.&lt;/p&gt;
+&lt;h2 id=&quot;canary-release&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#canary-release&quot; aria-label=&quot;Anchor link for: canary-release&quot;&gt;🔗&lt;/a&gt;Canary Release&lt;/h2&gt;
+&lt;p&gt;A go-live strategy in which a new application version is released to a small
+subset of production servers and heavily monitored to determine whether it
+behaves as expected. If everything seems stable, the new version is rolled out
+to the entire production environment.&lt;/p&gt;
+&lt;h2 id=&quot;configuration-management&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#configuration-management&quot; aria-label=&quot;Anchor link for: configuration-management&quot;&gt;🔗&lt;/a&gt;Configuration Management&lt;/h2&gt;
+&lt;p&gt;A term for establishing and maintaining consistent settings and functional
+attributes for a system. It includes tools for system administration tasks such
+as IT infrastructure automation. (ansible/salt)&lt;/p&gt;
+&lt;h2 id=&quot;orchestrator&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#orchestrator&quot; aria-label=&quot;Anchor link for: orchestrator&quot;&gt;🔗&lt;/a&gt;Orchestrator&lt;/h2&gt;
+&lt;p&gt;A tool to provision, deploy, manage network, check security groups, create
+VM&#39;s that in some cases can do the whole in an automated way based on defined
+conditions. (saltstack)&lt;/p&gt;
+&lt;h2 id=&quot;iac-infrastructure-as-code&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#iac-infrastructure-as-code&quot; aria-label=&quot;Anchor link for: iac-infrastructure-as-code&quot;&gt;🔗&lt;/a&gt;IaC -- Infrastructure as code&lt;/h2&gt;
+&lt;p&gt;The process of managing and provisioning computer data centers through
+machine-readable definition files, rather than physical hardware configuration
+or interactive configuration tools. (terraform)&lt;/p&gt;
+&lt;h2 id=&quot;osi-model-open-systems-interconnection&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#osi-model-open-systems-interconnection&quot; aria-label=&quot;Anchor link for: osi-model-open-systems-interconnection&quot;&gt;🔗&lt;/a&gt;OSI model (Open Systems Interconnection)&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; 7. Application   --- (your app)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; 6. Presentation&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; 5. Session&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; 4. Transport     --- (TCP/UDP)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; 3. Network&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; 2. Data link&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; 1. Physical layer&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;https://nbari.com/post/osi/&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

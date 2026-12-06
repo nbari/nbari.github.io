@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - sts</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/sts/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2022-04-27T10:28:08+00:00</updated>
+    <id>https://nbari.com/tags/sts/atom.xml</id>
+    <entry xml:lang="en">
+        <title>aws-vault</title>
+        <published>2022-04-27T10:28:08+00:00</published>
+        <updated>2022-04-27T10:28:08+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/aws-vault/"/>
+        <id>https://nbari.com/aws-vault/</id>
+        
+        <content type="html" xml:base="https://nbari.com/aws-vault/">&lt;p&gt;If using &lt;code&gt;vault&lt;/code&gt; with &lt;code&gt;aws&lt;/code&gt; secrets, you can request a pair of keys using:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$ vault&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; read aws/creds/readonly&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Key&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                Value&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;---&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                -----&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;lease_id&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;           aws/creds/readonly/BMRZyGlcUof2S71rgBpHamfE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;lease_duration&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;     12h&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;lease_renewable&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;    true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;access_key&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;         AKIBVIJBTT64DFFGWVNV&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;secret_key&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;         p1zzZdDbZ0GGe7azIBq/5GrQwsHRege6UhTfr59a&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;security_token&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;     &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;ni&lt;/span&gt;&lt;span&gt;l&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If you would like to login via web using a Console password, install
+https://github.com/99designs/aws-vault&lt;/p&gt;
+&lt;p&gt;Add your pair of keys:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; aws-vault add monkey&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Enter&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; Access Key ID:&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;You may need to previously export the AWS region:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; export AWS_REGION=us-east-2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then to login run:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; aws-vault login monkey&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For this to work the AWS policy assigned to your keys needs to allow the to
+create a token, for example here a read only:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;hcl&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;resource&lt;/span&gt;&lt;span&gt; &amp;quot;vault_aws_secret_backend_role&amp;quot; &amp;quot;role&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  backend&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;         =&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt; vault_aws_secret_backend&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span&gt;aws&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span&gt;path&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  name&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;            = &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;readonly&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  credential_type&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; = &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;iam_user&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  policy_arns&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;     = [&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;arn:aws:iam::aws:policy/ReadOnlyAccess&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  policy_document&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; = &amp;lt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;EOT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;  &amp;quot;Version&amp;quot;: &amp;quot;2012-10-17&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;  &amp;quot;Statement&amp;quot;: [&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;    {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;      &amp;quot;Effect&amp;quot;: &amp;quot;Allow&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;      &amp;quot;Action&amp;quot;: &amp;quot;sts:GetFederationToken&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;      &amp;quot;Resource&amp;quot;: &amp;quot;*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;  ]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;EOT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

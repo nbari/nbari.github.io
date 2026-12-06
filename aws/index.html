@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Reference Architecture — nbari</title>
+    <meta name="description" content="Interactive multi-AZ AWS VPC traffic flow, scalable network architecture SVG blueprint, and production platform guide built with OpenTofu/Terraform, Packer, Ansible, OpenBao/Vault, ECS Fargate, and Tailscale.">
+    
+    <link rel="canonical" href="https://nbari.com/aws/">
+    <meta property="og:url" content="https://nbari.com/aws/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AWS Reference Architecture — nbari">
+    <meta property="og:description" content="Interactive multi-AZ AWS VPC traffic flow, scalable network architecture SVG blueprint, and production platform guide built with OpenTofu/Terraform, Packer, Ansible, OpenBao/Vault, ECS Fargate, and Tailscale.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container container-wide">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">AWS Reference Architecture</h1>
+    </header>
+    <div class="post-content">
+        <p>A reference blueprint for building <strong>security-first, multi-AZ AWS platforms</strong>
+designed for fintech and high-trust production workloads. Every layer—from
+Cloudflare edge DNS and VPC networking to OpenBao/Vault secrets, immutable
+AMIs, and ECS/EKS services—is versioned as code using <strong>OpenTofu /
+Terraform</strong>, <strong>Packer</strong>, and <strong>Ansible</strong>.</p>
+<h2 id="interactive-traffic-access-flows">Interactive Traffic &amp; Access Flows</h2>
+<p>Use <strong>▶ Play</strong> or select any scenario below to trace inbound client requests,
+internal private-subnet traffic, AWS VPC Endpoints, outbound NAT egress, and
+zero-trust operator access across Availability Zones.</p>
+<div class="flow-demo" id="aws-vpc-flow-demo" data-step="0">
+<div class="flow-demo-top">
+<div class="flow-demo-title">
+<span class="flow-demo-badge">Interactive</span>
+<span>AWS Multi-AZ VPC Traffic &amp; Zero-Trust Access Flows</span>
+</div>
+<div class="flow-demo-controls">
+<button type="button" class="flow-btn" data-action="prev">&larr; Prev</button>
+<button type="button" class="flow-btn flow-btn-primary" data-action="play">&#9654; Play</button>
+<button type="button" class="flow-btn" data-action="next">Next &rarr;</button>
+<button type="button" class="flow-btn" data-action="reset">Reset</button>
+</div>
+</div>
+<div class="flow-steps-bar" role="group" aria-label="AWS traffic flow scenarios">
+<button type="button" class="flow-step-pill is-active" data-goto="0" aria-current="step">1. Inbound (Client &rarr; App)</button>
+<button type="button" class="flow-step-pill" data-goto="1">2. Internal (Private Subnet)</button>
+<button type="button" class="flow-step-pill" data-goto="2">3. VPC Endpoints</button>
+<button type="button" class="flow-step-pill" data-goto="3">4. Outbound (NAT)</button>
+<button type="button" class="flow-step-pill" data-goto="4">5. Operator Zero-Trust</button>
+</div>
+<div class="flow-stage">
+<svg class="flow-svg" viewBox="0 0 1188 574" role="img" aria-label="Interactive diagram showing the VPC Internet Gateway at the edge, Public Subnets containing only the Public ALB (port 443, Cloudflare SG) and NAT Gateways, and Private Subnets where all applications, internal load balancers, databases, and OpenBao run with zero public IPs">
+<defs>
+<marker id="aws-arrow-idle" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="var(--border-strong)" />
+</marker>
+<marker id="aws-arrow-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+</marker>
+<marker id="aws-arrow-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="var(--flow-egress)" />
+</marker>
+<marker id="aws-arrow-priv" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="var(--flow-private)" />
+</marker>
+</defs>
+<rect class="flow-zone" x="210" y="14" width="756" height="538" rx="10" />
+<text class="flow-zone-label" x="224" y="32">AWS VPC 10.X.0.0/16 &middot; MULTI-AZ (A / B / C..G) &middot; SECURITY GROUPS &amp; NACLs</text>
+<rect class="flow-zone-sub" data-zone="public" x="224" y="44" width="728" height="102" rx="8" />
+<text class="flow-zone-label" data-zone="public" x="238" y="60">PUBLIC SUBNETS (10.X.0.0/24 .. 6.0/24) &middot; ONLY PUBLIC ALB (:443) &amp; NAT GATEWAYS &middot; ZERO APPS</text>
+<rect class="flow-zone-sub" data-zone="private" x="224" y="194" width="728" height="250" rx="8" />
+<text class="flow-zone-label" data-zone="private" x="238" y="210">PRIVATE SUBNETS</text>
+<text class="flow-zone-label" data-zone="private" x="420" y="210">10.X.8.0/21 .. 56.0/21</text>
+<text class="flow-zone-label" data-zone="private" x="662" y="210">assign_public_ip = false</text>
+<rect class="flow-zone-sub" data-zone="vpce" x="224" y="464" width="728" height="76" rx="8" />
+<text class="flow-zone-label" data-zone="vpce" x="238" y="480">PRIVATE CONNECTIVITY</text>
+<text class="flow-zone-label" data-zone="vpce" x="538" y="480">VPC ENDPOINTS &mdash; STAYS INSIDE AWS, NO NAT REQUIRED</text>
+<path class="flow-edge is-active" data-edge="user-cf" data-arrow="end" d="M 100 84 L 100 120" marker-end="url(#aws-arrow-in)" />
+<path class="flow-edge is-active" data-edge="cf-igw" data-arrow="end" d="M 100 184 L 100 220" marker-end="url(#aws-arrow-in)" />
+<path class="flow-edge is-active" data-edge="igw-alb" data-arrow="end" d="M 186 254 L 198 254 L 198 103 L 234 103" marker-end="url(#aws-arrow-in)" />
+<path class="flow-edge is-active" data-edge="alb-bus" d="M 420 134 L 420 164 M 350 164 L 838 164" />
+<path class="flow-edge is-active" data-edge="bus-a" data-arrow="end" d="M 350 164 L 350 220" marker-end="url(#aws-arrow-in)" />
+<path class="flow-edge is-active" data-edge="bus-b" data-arrow="end" d="M 588 164 L 588 220" marker-end="url(#aws-arrow-in)" />
+<path class="flow-edge is-active" data-edge="bus-g" data-arrow="end" d="M 838 164 L 838 220" marker-end="url(#aws-arrow-in)" />
+<path class="flow-edge is-active" data-edge="app-data-a" data-arrow="end" d="M 338 274 L 338 300" marker-end="url(#aws-arrow-in)" />
+<path class="flow-edge is-active" data-edge="app-data-b" data-arrow="end" d="M 588 274 L 588 300" marker-end="url(#aws-arrow-in)" />
+<path class="flow-edge is-active" data-edge="app-data-g" data-arrow="end" d="M 838 274 L 838 300" marker-end="url(#aws-arrow-in)" />
+<path class="flow-edge" data-edge="ew-a-ilb" data-arrow="end" d="M 438 249 L 460 249 L 460 402 L 484 402" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge" data-edge="ew-ilb-b-app" data-arrow="end" d="M 688 402 L 710 402 L 710 249 L 692 249" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge" data-edge="app-vpce-a" d="M 238 249 L 218 249 L 218 454 L 444 454" />
+<path class="flow-edge" data-edge="app-vpce-b" d="M 488 249 L 468 249 L 468 454 L 444 454" />
+<path class="flow-edge" data-edge="app-vpce-g" d="M 738 249 L 718 249 L 718 454 L 468 454" />
+<path class="flow-edge" data-edge="vpce-trunk" data-arrow="end" d="M 444 454 L 444 484" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge" data-edge="vpce-aws" data-arrow="end" d="M 480 510 L 534 510" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge flow-edge-overlay" data-edge="aws-vpce-ret" data-arrow="end" d="M 538 510 L 484 510" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge flow-edge-overlay" data-edge="vpce-trunk-ret" d="M 444 488 L 444 454" />
+<path class="flow-edge flow-edge-overlay" data-edge="vpce-app-a-ret" data-arrow="end" d="M 444 454 L 218 454 L 218 249 L 234 249" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge flow-edge-overlay" data-edge="vpce-app-b-ret" data-arrow="end" d="M 444 454 L 468 454 L 468 249 L 484 249" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge flow-edge-overlay" data-edge="vpce-app-g-ret" data-arrow="end" d="M 468 454 L 718 454 L 718 249 L 734 249" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge" data-edge="app-nat-a" d="M 402 224 L 402 180 L 642 180" />
+<path class="flow-edge" data-edge="app-nat-b" d="M 642 224 L 642 180 L 892 180" />
+<path class="flow-edge" data-edge="app-nat-g" d="M 892 224 L 892 138" data-arrow="end" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge" data-edge="nat-to-igw" data-arrow="end" d="M 938 103 L 976 103 L 976 184 L 988 184" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge" data-edge="igw-to-net" data-arrow="end" d="M 1079 156 L 1079 116" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge" data-edge="op-to-dns" data-arrow="end" d="M 186 488 L 200 488 L 200 558 L 976 558 L 976 376 L 988 376" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge" data-edge="op-to-audit" data-arrow="end" d="M 186 512 L 194 512 L 194 566 L 1178 566 L 1178 260 L 1170 260" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge" data-edge="dns-to-data" data-arrow="end" d="M 992 336 L 942 336" marker-end="url(#aws-arrow-idle)" />
+<path class="flow-edge" data-edge="audit-to-app" data-arrow="end" d="M 992 252 L 942 252" marker-end="url(#aws-arrow-idle)" />
+<g class="flow-node is-active" data-node="user" data-zone="external">
+<rect x="14" y="26" width="172" height="58" rx="8" />
+<text class="flow-node-title" x="100" y="47">User / Client</text>
+<text class="flow-node-sub" x="100" y="63">HTTPS Request</text>
+<text class="flow-node-meta" x="100" y="77">TRAFFIC IN (Inbound)</text>
+</g>
+<g class="flow-node is-active" data-node="cloudflare" data-zone="external">
+<rect x="14" y="124" width="172" height="60" rx="8" />
+<text class="flow-node-title" x="100" y="145">Cloudflare Edge</text>
+<text class="flow-node-sub" x="100" y="161">DNS &middot; WAF &middot; DDoS</text>
+<text class="flow-node-meta" x="100" y="176">*.example.com</text>
+</g>
+<g class="flow-node is-active" data-node="igw-in" data-zone="external">
+<rect x="14" y="224" width="172" height="60" rx="8" />
+<text class="flow-node-title" x="100" y="245">Internet Gateway</text>
+<text class="flow-node-sub" x="100" y="261">VPC Edge (IGW)</text>
+<text class="flow-node-meta" x="100" y="275">attached to VPC</text>
+</g>
+<g class="flow-node" data-node="operator">
+<rect x="14" y="462" width="172" height="72" rx="8" />
+<text class="flow-node-title" x="100" y="485">Operator Device</text>
+<text class="flow-node-sub" x="100" y="503">Tailscale + AWS SSO</text>
+<text class="flow-node-meta" x="100" y="520">*.prod.example.net</text>
+</g>
+<g class="flow-node is-active" data-node="pub-alb" data-zone="public">
+<rect x="238" y="72" width="364" height="62" rx="7" />
+<text class="flow-node-title" x="420" y="93">Public Load Balancer (ALB)</text>
+<text class="flow-node-sub" x="420" y="109">Port 443 Only &middot; Cloudflare SG</text>
+<text class="flow-node-meta" x="420" y="124">spans Public Subnets (AZ A / B / C..G)</text>
+</g>
+<g class="flow-node" data-node="nat-pub" data-zone="public">
+<rect x="652" y="72" width="286" height="62" rx="7" />
+<text class="flow-node-title" x="795" y="93">NAT Gateways (Per AZ)</text>
+<text class="flow-node-sub" x="795" y="109">Static Elastic IPs (EIP)</text>
+<text class="flow-node-meta" x="795" y="124">outbound only &middot; blocks inbound</text>
+</g>
+<g class="flow-node is-active" data-node="app-a">
+<rect x="238" y="224" width="200" height="50" rx="7" />
+<text class="flow-node-title" x="338" y="244">App Tier (AZ A)</text>
+<text class="flow-node-sub" x="338" y="261">ECS / EC2 &middot; 10.X.8.0/21</text>
+</g>
+<g class="flow-node is-active" data-node="data-a">
+<rect x="238" y="304" width="200" height="50" rx="7" />
+<text class="flow-node-title" x="338" y="324">Data &amp; Secrets</text>
+<text class="flow-node-sub" x="338" y="341">PostgreSQL &middot; Cache &middot; OpenBao</text>
+</g>
+<g class="flow-node" data-node="ilb-a">
+<rect x="238" y="378" width="200" height="48" rx="7" />
+<text class="flow-node-title" x="338" y="398">Internal LB (Private)</text>
+<text class="flow-node-sub" x="338" y="415">ALB / NLB &middot; Private Only</text>
+</g>
+<g class="flow-node is-active" data-node="app-b">
+<rect x="488" y="224" width="200" height="50" rx="7" />
+<text class="flow-node-title" x="588" y="244">App Tier (AZ B)</text>
+<text class="flow-node-sub" x="588" y="261">ECS / EC2 &middot; 10.X.16.0/21</text>
+</g>
+<g class="flow-node is-active" data-node="data-b">
+<rect x="488" y="304" width="200" height="50" rx="7" />
+<text class="flow-node-title" x="588" y="324">Data &amp; Secrets</text>
+<text class="flow-node-sub" x="588" y="341">PostgreSQL &middot; Cache &middot; OpenBao</text>
+</g>
+<g class="flow-node" data-node="ilb-b">
+<rect x="488" y="378" width="200" height="48" rx="7" />
+<text class="flow-node-title" x="588" y="398">Internal LB (Private)</text>
+<text class="flow-node-sub" x="588" y="415">ALB / NLB &middot; Private Only</text>
+</g>
+<g class="flow-node is-active" data-node="app-g">
+<rect x="738" y="224" width="200" height="50" rx="7" />
+<text class="flow-node-title" x="838" y="244">App Tier (AZ C..G)</text>
+<text class="flow-node-sub" x="838" y="261">ECS / EC2 &middot; 10.X.24..56.0/21</text>
+</g>
+<g class="flow-node is-active" data-node="data-g">
+<rect x="738" y="304" width="200" height="50" rx="7" />
+<text class="flow-node-title" x="838" y="324">Data &amp; Secrets</text>
+<text class="flow-node-sub" x="838" y="341">PostgreSQL &middot; Cache &middot; OpenBao</text>
+</g>
+<g class="flow-node" data-node="ilb-g">
+<rect x="738" y="378" width="200" height="48" rx="7" />
+<text class="flow-node-title" x="838" y="398">Internal LB (Private)</text>
+<text class="flow-node-sub" x="838" y="415">ALB / NLB &middot; Private Only</text>
+</g>
+<g class="flow-node" data-node="vpce-core" data-zone="vpce">
+<rect x="238" y="488" width="242" height="44" rx="7" />
+<text class="flow-node-title" x="359" y="507">VPC Endpoints</text>
+<text class="flow-node-sub" x="359" y="524">Gateway &amp; Interface (PrivateLink)</text>
+</g>
+<g class="flow-node" data-node="aws-svc" data-zone="vpce">
+<rect x="538" y="488" width="400" height="44" rx="7" />
+<text class="flow-node-title" x="738" y="507">AWS Service APIs (AWS Backbone)</text>
+<text class="flow-node-sub" x="738" y="524">S3 &middot; ECR &middot; ECS &middot; KMS &middot; Logs &middot; SSM &middot; RDS/Cache APIs</text>
+</g>
+<g class="flow-node" data-node="ext-internet" data-zone="external">
+<rect x="992" y="54" width="174" height="58" rx="8" />
+<text class="flow-node-title" x="1079" y="75">External Internet</text>
+<text class="flow-node-sub" x="1079" y="91">Partner APIs / Webhooks</text>
+<text class="flow-node-meta" x="1079" y="105">TRAFFIC OUT (EIP allowlist)</text>
+</g>
+<g class="flow-node" data-node="igw-out" data-zone="external">
+<rect x="992" y="156" width="174" height="56" rx="8" />
+<text class="flow-node-title" x="1079" y="176">Internet Gateway</text>
+<text class="flow-node-sub" x="1079" y="192">VPC Egress Path</text>
+<text class="flow-node-meta" x="1079" y="205">stateful NAT return</text>
+</g>
+<g class="flow-node" data-node="audit-box">
+<rect x="992" y="226" width="174" height="72" rx="8" />
+<text class="flow-node-title" x="1079" y="248">IAM + SSM Exec</text>
+<text class="flow-node-sub" x="1079" y="266">CloudTrail &middot; ssmmessages</text>
+<text class="flow-node-meta" x="1079" y="282">365-day KMS transcripts</text>
+</g>
+<g class="flow-node" data-node="private-dns">
+<rect x="992" y="324" width="174" height="72" rx="8" />
+<text class="flow-node-title" x="1079" y="346">Route53 Resolver</text>
+<text class="flow-node-sub" x="1079" y="364">prod.example.net</text>
+<text class="flow-node-meta" x="1079" y="380">Split DNS + Tailnet</text>
+</g>
+</svg>
+</div>
+<div class="flow-legend">
+<span class="flow-legend-item"><span class="flow-dot flow-dot-in"></span> Inbound / Internal / PrivateLink</span>
+<span class="flow-legend-item"><span class="flow-dot flow-dot-out"></span> Outbound (Per-AZ NAT w/ EIP)</span>
+<span class="flow-legend-item"><span class="flow-dot flow-dot-priv"></span> Operator Zero-Trust (Tailnet + SSM)</span>
+</div>
+<div class="flow-inspector">
+<div class="flow-explain" aria-live="polite">
+<div class="flow-explain-step" data-explain-step>Step 1 of 5 &middot; Inbound Traffic (User &rarr; Cloudflare &rarr; Public Subnet ALB :443 &rarr; Private Subnet App)</div>
+<p class="flow-explain-text" data-explain-text>Client HTTPS requests hit Cloudflare first, enter the VPC via the Internet Gateway, and land on the Public ALB inside the Public Subnets—where port 443 from Cloudflare IPs is the only exposed ingress and zero apps run. The ALB forwards traffic across the Private Subnet boundary to ECS/EC2 workloads launched with assign_public_ip = false (Task SG accepts only the ALB SG), which then talk to PostgreSQL, cache, and OpenBao.</p>
+</div>
+<div class="flow-trace">
+<div class="flow-trace-header">Traffic Path &amp; Security Controls</div>
+<div class="flow-trace-code" data-trace-code role="region" aria-label="Traffic path and security controls">Inbound: User &rarr; Cloudflare (WAF/TLS) &rarr; IGW &rarr; Public ALB (:443 in Public Subnets)
+       &rarr; Private App (assign_public_ip = false) &rarr; PostgreSQL / OpenBao
+<p>Public Subnets:  ALB (:443, Cloudflare SG) + NAT Gateways only — 0 apps
+Private Subnets: all apps &amp; data; Task SG allows inbound only from ALB SG</div></p>
+</div>
+</div>
+</div>
+<script data-cfasync="false" src="https://nbari.com/js/aws-flow.js?h=a3f0836c5396c889a8ab" defer></script>
+<h2 id="full-multi-az-network-blueprint">Full Multi-AZ Network Blueprint</h2>
+<p>The complete scalable architecture below maps the <strong>Zones A–G</strong> pattern,
+showing inbound traffic (blue), outbound application egress (green), private
+AWS service connectivity via VPC Endpoints (dashed gray), CIDR allocation, and
+return paths.</p>
+<figure class="d2-figure">
+  <div class="d2-figure-header">
+    <span>AWS VPC — Multi-AZ Scalable Network Architecture (10.X.0.0/16)</span>
+    <span class="d2-figure-actions">
+      <a href="/img/aws-vpc-light.svg" target="_blank" rel="noopener noreferrer">Open Light SVG &#8599;</a>
+      <a href="/img/aws-vpc-dark.svg" target="_blank" rel="noopener noreferrer">Open Dark SVG &#8599;</a>
+    </span>
+  </div>
+  <div class="d2-figure-body" tabindex="0" role="region" aria-label="Scrollable AWS VPC multi-AZ network architecture diagram">
+    <img class="d2-img-light" src="/img/aws-vpc-light.svg" alt="AWS VPC Multi-AZ scalable network architecture blueprint (light theme)" loading="lazy">
+    <img class="d2-img-dark" src="/img/aws-vpc-dark.svg" alt="AWS VPC Multi-AZ scalable network architecture blueprint (dark theme)" loading="lazy">
+  </div>
+</figure>
+<h3 id="traffic-flows-return-paths">Traffic Flows &amp; Return Paths</h3>
+<p>ALBs, NAT Gateways, and Security Groups are <strong>stateful</strong> (return traffic
+automatically follows the reverse path), while <strong>Network ACLs (NACLs) are
+stateless</strong> and require explicit inbound/outbound return rules:</p>
+<ul>
+<li><strong>Inbound (Client → App):</strong> <code>User → Cloudflare (WAF/TLS) → Internet Gateway → Public Subnet (ALB :443) → Private App</code>—port 443 is the only port exposed on the Public Subnets (origin restricted to Cloudflare IPs via <a rel="external" href="https://registry.terraform.io/modules/nbari/cloudflare-restrictor/aws/latest"><code>nbari/cloudflare-restrictor/aws</code></a> / mTLS / origin header), and the Public ALB targets private ECS/EKS/EC2 workloads directly across AZs.</li>
+<li><strong>Internal (Private Subnet):</strong> <code>Private App → Internal ALB/NLB → Target Service</code>—internal load balancers handle private service-to-service traffic inside the VPC.</li>
+<li><strong>Outbound (App → Internet):</strong> <code>Private App → Same-AZ NAT Gateway (Elastic IP) → Internet Gateway → External API</code>—unsolicited inbound connections through NAT are blocked by design.</li>
+<li><strong>Private AWS Connectivity (No NAT):</strong> <code>Private App → VPC Endpoints (Gateway &amp; Interface) → S3 / ECR / ECS / KMS / CloudWatch / SSM / RDS &amp; ElastiCache management APIs</code>—keeps AWS control-plane and storage traffic on the AWS backbone (avoiding NAT data-processing costs), while database and cache data traffic stays directly on private subnets.</li>
+</ul>
+<h2 id="multi-account-vpc-cidr-scaling-pattern-zones-a-g">Multi-Account VPC &amp; CIDR Scaling Pattern (Zones A–G)</h2>
+<p>Each environment (<code>dev</code>, <code>staging</code>, <code>prod</code>) runs in its own isolated AWS
+account with a dedicated, non-overlapping <code>10.X.0.0/16</code> CIDR allocated from an
+explicit CIDR registry / AWS VPC IPAM (for example, <code>10.10.0.0/16</code>,
+<code>10.20.0.0/16</code>, <code>10.30.0.0/16</code>).</p>
+<p>Non-overlapping CIDRs keep peering, Transit Gateway routes, security groups,
+and VPC Flow Logs unambiguous across accounts. Each Availability Zone gets a
+compact <code>/24</code> public subnet for ingress/NAT and a large <code>/21</code> private subnet
+for compute and data growth (<code>10.X.7.0/24</code> is reserved for future use):</p>
+<table><thead><tr><th>AZ</th><th>Public Subnet (<code>/24</code>)</th><th>Private App / Data Subnet (<code>/21</code>)</th><th>Typical Role</th></tr></thead><tbody>
+<tr><td><strong>A</strong></td><td><code>10.X.0.0/24</code></td><td><code>10.X.8.0/21</code></td><td>Primary active zone (provisioned by default)</td></tr>
+<tr><td><strong>B</strong></td><td><code>10.X.1.0/24</code></td><td><code>10.X.16.0/21</code></td><td>HA active zone (provisioned by default)</td></tr>
+<tr><td><strong>C</strong></td><td><code>10.X.2.0/24</code></td><td><code>10.X.24.0/21</code></td><td>Quorum / 3-AZ HA zone (provisioned by default)</td></tr>
+<tr><td><strong>D</strong></td><td><code>10.X.3.0/24</code></td><td><code>10.X.32.0/21</code></td><td>Expansion zone</td></tr>
+<tr><td><strong>E</strong></td><td><code>10.X.4.0/24</code></td><td><code>10.X.40.0/21</code></td><td>Expansion zone</td></tr>
+<tr><td><strong>F</strong></td><td><code>10.X.5.0/24</code></td><td><code>10.X.48.0/21</code></td><td>Expansion zone</td></tr>
+<tr><td><strong>G</strong></td><td><code>10.X.6.0/24</code></td><td><code>10.X.56.0/21</code></td><td>Expansion zone</td></tr>
+</tbody></table>
+<h2 id="domain-separation-zero-trust-operator-access">Domain Separation &amp; Zero-Trust Operator Access</h2>
+<p>Customer-facing product domains and internal operational domains are kept
+strictly separate:</p>
+<ul>
+<li><strong>Public product domains</strong> (<code>*.example.com</code>) live on Cloudflare and terminate
+at the origin-restricted Public ALB.</li>
+<li><strong>Private infrastructure zones</strong> (<code>*.prod.example.net</code>,
+<code>*.staging.example.net</code>, <code>*.test.example.net</code>) exist only in each account's
+private Route53 hosted zone.</li>
+</ul>
+<p>Operator access is split cleanly across two audited paths—with <strong>zero public
+SSH ports or public admin UIs</strong>:</p>
+<ul>
+<li><strong>Private DNS &amp; internal services:</strong> Trusted operator devices use <strong>Tailscale
+Split DNS</strong> to forward <code>*.example.net</code> queries to a reachable Route53
+Resolver inbound endpoint / in-VPC DNS forwarder, while the encrypted tailnet
+carries access to <code>vault.prod.example.net</code> and internal metrics.</li>
+<li><strong>Interactive container access:</strong> Opt-in <strong>ECS Exec</strong> runs over IAM-authorized
+AWS Systems Manager (<code>ssmmessages</code> VPC endpoint for NAT-free operation),
+streaming KMS-encrypted session transcripts to CloudWatch Logs (365-day
+retention) alongside authoritative CloudTrail <code>ExecuteCommand</code> audit events.</li>
+</ul>
+<h2 id="repository-layout-operational-patterns">Repository Layout &amp; Operational Patterns</h2>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>.</span></span>
+<span class="giallo-l"><span>├── cloudflare/               # Public DNS &amp; edge rules (isolated state)</span></span>
+<span class="giallo-l"><span>├── modules/                  # Shared IaC modules (ecs_service, private_app, tailscale, alerts)</span></span>
+<span class="giallo-l"><span>└── &lt;env&gt;-&lt;account&gt;/</span></span>
+<span class="giallo-l"><span>    ├── openbao/              # Policies, auth methods, audit devices, signing integrations</span></span>
+<span class="giallo-l"><span>    └── &lt;aws-region&gt;/</span></span>
+<span class="giallo-l"><span>        ├── packer/           # Immutable AMIs built with Packer + Ansible</span></span>
+<span class="giallo-l"><span>        └── terraform/</span></span>
+<span class="giallo-l"><span>            ├── setup/        # One-time account &amp; remote state bootstrap</span></span>
+<span class="giallo-l"><span>            ├── vpc/          # Multi-AZ VPC, subnets, NAT, endpoints, IAM, alerting</span></span>
+<span class="giallo-l"><span>            ├── services/     # Shared data tier (PostgreSQL, OpenBao storage, ECR)</span></span>
+<span class="giallo-l"><span>            └── applications/ # Load balancers, EC2 apps, and ECS Fargate services</span></span></code></pre>
+<p>Key operational practices baked into the platform:</p>
+<ul>
+<li><strong>One file per service (clarity over DRY):</strong> Each ECS service lives in its
+own file (<code>ecs_core_api.tf</code>, <code>ecs_worker.tf</code>) instead of being merged into a
+single <code>for_each</code> map. That keeps diffs and code reviews tightly scoped to
+one service (while still reviewing the full OpenTofu/Terraform plan before
+every apply).</li>
+<li><strong>Reproducible operator environments:</strong> Tooling (<code>opentofu</code>/<code>terraform</code>,
+<code>awscli</code>, <code>packer</code>, <code>ansible</code>, <code>sops</code>, <code>openbao</code>) is pinned with <code>mise</code>
+inside a DevPod container, with per-account <code>direnv</code> profiles and short-lived
+<strong>AWS IAM Identity Center (SSO)</strong> credentials—no long-lived static AWS keys.</li>
+<li><strong>Encrypted secrets &amp; audited sessions:</strong> Repository-managed config is
+encrypted with <strong>SOPS + age</strong>, runtime secrets live in <strong>OpenBao / Vault</strong>,
+and broad read-only IAM roles are explicitly denied direct access to ECS Exec
+audit transcripts and <code>ssm:StartSession</code> bypasses.</li>
+</ul>
+<hr />
+<p>Need a security-first AWS or database platform like this for your team?
+<strong><a href="/about/#hire-me-consulting">Get in touch / Hire Me</a></strong>.</p>
+
+    </div>
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

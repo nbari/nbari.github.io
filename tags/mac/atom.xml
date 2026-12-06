@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - mac</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/mac/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2021-04-15T17:09:06+02:00</updated>
+    <id>https://nbari.com/tags/mac/atom.xml</id>
+    <entry xml:lang="en">
+        <title>fdesetup</title>
+        <published>2021-04-15T17:09:06+02:00</published>
+        <updated>2021-04-15T17:09:06+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/fdesetup/"/>
+        <id>https://nbari.com/fdesetup/</id>
+        
+        <content type="html" xml:base="https://nbari.com/fdesetup/">&lt;p&gt;To remove a user from the login screen when booting and login from the first time:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo fdesetup remove -user monkey&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The user will not be listed any more in the login screen, but you will need
+first logging with a user that can decrypt the disk and then switch to your
+user.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Note this will not delete or remove the user account&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Flush DNS</title>
+        <published>2021-01-29T20:34:44+01:00</published>
+        <updated>2021-01-29T20:34:44+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/flush-dns/"/>
+        <id>https://nbari.com/flush-dns/</id>
+        
+        <content type="html" xml:base="https://nbari.com/flush-dns/">&lt;p&gt;To flush DNS on macOS:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo killall -HUP mDNSResponder;sudo killall mDNSResponderHelper;sudo dscacheutil -flushcache&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Prevent Mac to Sleep</title>
+        <published>2019-08-28T21:20:50+02:00</published>
+        <updated>2019-08-28T21:20:50+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/prevent-mac-to-sleep/"/>
+        <id>https://nbari.com/prevent-mac-to-sleep/</id>
+        
+        <content type="html" xml:base="https://nbari.com/prevent-mac-to-sleep/">&lt;p&gt;To stop sleep entirely:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo pmset -a disablesleep 1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To revert, allow sleep again:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo pmset -a disablesleep 0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To display global power settings:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pmset -g&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>osascript</title>
+        <published>2019-02-08T08:55:41+01:00</published>
+        <updated>2019-02-08T08:55:41+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/osascript/"/>
+        <id>https://nbari.com/osascript/</id>
+        
+        <content type="html" xml:base="https://nbari.com/osascript/">&lt;p&gt;In macOS, to find a path of an application, for example &lt;code&gt;Chromium&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ osascript -e &amp;#39;POSIX path of (path to application &amp;quot;Chromium&amp;quot;)&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>jamf</title>
+        <published>2018-12-12T08:22:37+01:00</published>
+        <updated>2018-12-12T08:22:37+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/jamf/"/>
+        <id>https://nbari.com/jamf/</id>
+        
+        <content type="html" xml:base="https://nbari.com/jamf/">&lt;p&gt;&lt;code&gt;softwareupdate -l&lt;/code&gt; to see if there are macOS updates available.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;softwareupdate -ia&lt;/code&gt; to install all updates.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;sudo jamf policy&lt;/code&gt; to run all outstanding policies and updates for the apps,&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;sudo jamf recon&lt;/code&gt; to update the inventory on the server.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>OBJC_DISABLE_INITIALIZE_FORK_SAFETY</title>
+        <published>2018-03-22T15:28:13+01:00</published>
+        <updated>2018-03-22T15:28:13+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/objc-disable-initialize-fork-safety/"/>
+        <id>https://nbari.com/objc-disable-initialize-fork-safety/</id>
+        
+        <content type="html" xml:base="https://nbari.com/objc-disable-initialize-fork-safety/">&lt;p&gt;In macOS High Sierra if getting this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;objc[55492]: +[__NSPlaceholderDate initialize] may have been in progress in another thread when fork() was called.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;objc[55492]: +[__NSPlaceholderDate initialize] may have been in progress in another thread when fork() was called. We cannot safely call it or ignore it in the fork() child process. Crashing instead. Set a breakpoint on objc_initializeAfterForkError to debug.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Define:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This will fix temporally fix the problem and allow program to continue
+executing, more about this issue here: http://sealiesoftware.com/blog/archive/2017/6/5/Objective-C_and_fork_in_macOS_1013.html&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Linux Mac Address</title>
+        <published>2018-03-14T14:51:38+01:00</published>
+        <updated>2018-03-14T14:51:38+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/linux-mac-address/"/>
+        <id>https://nbari.com/linux-mac-address/</id>
+        
+        <content type="html" xml:base="https://nbari.com/linux-mac-address/">&lt;p&gt;To get the &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/MAC_address&quot;&gt;MAC address&lt;/a&gt; from an
+interface in linux:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cat /sys/class/net/eth1/address&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>dsymutil golang</title>
+        <published>2017-04-04T14:02:14+02:00</published>
+        <updated>2017-04-04T14:02:14+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/dsymutil-golang/"/>
+        <id>https://nbari.com/dsymutil-golang/</id>
+        
+        <content type="html" xml:base="https://nbari.com/dsymutil-golang/">&lt;p&gt;Go executables broken in macOS 10.12.X&lt;/p&gt;
+&lt;p&gt;When compiling and executing this may happen:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ zsh: killed ./main&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Temporary fix:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ln -s /usr/bin/true /usr/local/bin/dsymutil&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ipv6 off</title>
+        <published>2016-12-02T14:52:37+01:00</published>
+        <updated>2016-12-02T14:52:37+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ipv6-off/"/>
+        <id>https://nbari.com/ipv6-off/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ipv6-off/">&lt;h1 id=&quot;turn-off-ipv6-on-mac&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#turn-off-ipv6-on-mac&quot; aria-label=&quot;Anchor link for: turn-off-ipv6-on-mac&quot;&gt;🔗&lt;/a&gt;Turn off IPv6 on mac&lt;/h1&gt;
+&lt;p&gt;First list interfaces:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ networksetup -listallnetworkservices&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;An asterisk (*) denotes that a network service is disabled.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Thunderbolt Ethernet&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Wi-Fi&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Bluetooth PAN&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Thunderbolt Bridge&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Next:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; networksetup -setv6off&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Thunderbolt Ethernet&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For Wi-Fi:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; networksetup -setv6off  Wi-Fi&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>brew macos</title>
+        <published>2016-07-30T16:35:57+02:00</published>
+        <updated>2016-07-30T16:35:57+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/brew/"/>
+        <id>https://nbari.com/brew/</id>
+        
+        <content type="html" xml:base="https://nbari.com/brew/">&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://brew.sh&quot;&gt;Homebrew&lt;/a&gt; installs the stuff you need that Apple didn’t.&lt;/p&gt;
+&lt;p&gt;For example to update python and avoid many SSL warnings:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install python&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To use an updated version of git on mac use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install git --whitout-completion&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To update vim:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install vim --with-override-system-vi&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Updating zsh:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# check the zsh info&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew info zsh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# install zsh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install zsh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# add shell path&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo vim /etc/shells&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# add the following line into the very end of the file(/etc/shells)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;/usr/local/bin/zsh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# change default shell&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;chsh -s /usr/local/bin/zsh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Install some extra packages in oneline:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install tree colordiff ack autossh ipcalc iperf par pstree git-flow-avh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To list all installed packges:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew list&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

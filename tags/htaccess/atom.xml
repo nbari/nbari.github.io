@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - htaccess</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/htaccess/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-02-09T13:53:50+01:00</updated>
+    <id>https://nbari.com/tags/htaccess/atom.xml</id>
+    <entry xml:lang="en">
+        <title>haproxy</title>
+        <published>2017-02-09T13:53:50+01:00</published>
+        <updated>2017-02-09T13:53:50+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/haproxy/"/>
+        <id>https://nbari.com/haproxy/</id>
+        
+        <content type="html" xml:base="https://nbari.com/haproxy/">&lt;h1 id=&quot;haproxy-http-auth-ip-src&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#haproxy-http-auth-ip-src&quot; aria-label=&quot;Anchor link for: haproxy-http-auth-ip-src&quot;&gt;🔗&lt;/a&gt;HAproxy + HTTP auth + IP SRC&lt;/h1&gt;
+&lt;p&gt;Use HTTP Auth when source IP is not from an allowed source:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;userlist TestUsers&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    user guest insecure-password secret&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;backend test-node&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    acl network_allowed src 10.0.0.1 192.30.252.0/22&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    acl AuthOK http_auth(TempUsers)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    http-request auth realm Test if !network_allowed !AuthOK&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    server test test.server.tld:80 maxconn 50 check&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To only allow specific range, for example only GitHub:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; acl network_allowed src 192.30.252.0/22 185.199.108.0/22&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; http-request deny if !network_allowed&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;haproxy-mysql&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#haproxy-mysql&quot; aria-label=&quot;Anchor link for: haproxy-mysql&quot;&gt;🔗&lt;/a&gt;HAproxy + mysql&lt;/h1&gt;
+&lt;p&gt;First setup mysql by creating a HAproxy to do the checks:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;USE mysql;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;INSERT INTO user (Host,User) values(&amp;#39;%&amp;#39;, &amp;#39;haproxy&amp;#39;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;FLUSH PRIVILEGES;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In case you are here because you ran out of connections you can do:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; FLUSH HOSTS;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then you can use something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;backend rds-mysql&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    mode tcp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    balance leastconn&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    option tcpka&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    option mysql-check user haproxy&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    server rds mysql.eu-central-1.rds.amazonaws.com:3306 check&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;https://www.haproxy.com/doc/aloha/7.0/haproxy/healthchecks.html#checking-a-mysql-service&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

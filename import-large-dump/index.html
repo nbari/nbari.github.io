@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Import large dump &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/import-large-dump/">
+    <meta property="og:url" content="https://nbari.com/import-large-dump/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Import large dump">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">Import large dump</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2020-06-12">June 12, 2020</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/mysql/">#mysql</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/dump/">#dump</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/source/">#source</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/csplit/">#csplit</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>To import a large dump (~300GB) you could do:</p>
+<p>Split your file first:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>csplit -s -ftable dump.sql &quot;/-- Table structure for table/&quot; {999}</span></span></code></pre>
+<p>You could also use the pattern <code>{*}</code> but you need the <code>gcsplit</code>:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>pkg install coreutils</span></span></code></pre>
+<blockquote>
+<p>BSD csplit don't support <code>{*}</code></p>
+</blockquote>
+<p>Then try:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>gcsplit -s -ftable dump.sql &quot;/-- Table structure for table/&quot; {*}</span></span></code></pre>
+<p>Create small <code>INSERT</code> chunks:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>gsplit -a 3 -d -n l/200 table05 x_</span></span></code></pre>
+<blockquote>
+<p><code>l/N</code>  split into N files without splitting lines/records</p>
+</blockquote>
+<p>Set bulk_insert_buffer_size to 1GB:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>mysql&gt; SET bulk_insert_buffer_size = 1024 * 1024 * 1024;</span></span></code></pre>
+<p>Or in the <code>my.cnf</code>:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>[mysqld]</span></span>
+<span class="giallo-l"><span>bulk_insert_buffer_size = 1G</span></span></code></pre>
+<blockquote>
+<p>needs a restart</p>
+</blockquote>
+<p>Set network buffer and maximum allowed packet size length to a large byte number.</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>mysql&gt; SET GLOBAL net_buffer_length=1000000;</span></span>
+<span class="giallo-l"><span>mysql&gt; SET GLOBAL max_allowed_packet=1000000000;</span></span>
+<span class="giallo-l"><span>mysql&gt; SET foreign_key_checks = 0;</span></span>
+<span class="giallo-l"><span>mysql&gt; SET unique_checks = 0;</span></span>
+<span class="giallo-l"><span>mysql&gt; SET autocommit = 0;</span></span></code></pre>
+<p>Import the file:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>mysql&gt; source file.sql</span></span></code></pre>
+<p>Ugly way to prevent mysql consuming all memory:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>for t in x_*</span></span>
+<span class="giallo-l"><span>(echo $t; mysql db_name &lt; $t &amp;&amp; service mysql-server restart &amp;&amp; sleep 2)</span></span></code></pre>
+<p>Set back the checks:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>mysql&gt; SET foreign_key_checks = 1;</span></span>
+<span class="giallo-l"><span>mysql&gt; SET unique_checks = 1;</span></span>
+<span class="giallo-l"><span>mysql&gt; SET autocommit = 1;</span></span></code></pre>
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/delete-in-chunks/">Delete in chunks</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/favicon/">favicon</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

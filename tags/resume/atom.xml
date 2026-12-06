@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - resume</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/resume/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2019-09-26T18:26:24+02:00</updated>
+    <id>https://nbari.com/tags/resume/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Resume Tar</title>
+        <published>2019-09-26T18:26:24+02:00</published>
+        <updated>2019-09-26T18:26:24+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/resume-tar/"/>
+        <id>https://nbari.com/resume-tar/</id>
+        
+        <content type="html" xml:base="https://nbari.com/resume-tar/">&lt;p&gt;To resume a terminated pr If while extracting a file, the process gets
+terminated you may be available to resume it with:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    tar -xvkf file.tgz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;-k (x mode only) Do not overwrite existing files. In particular, if a file
+appears more than once in an archive, later copies will not overwrite earlier
+copies.&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+        
+    </entry>
+</feed>

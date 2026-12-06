@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - quit</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/quit/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2020-01-20T17:21:40+01:00</updated>
+    <id>https://nbari.com/tags/quit/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Python quit unexpectedly macOS Catalina</title>
+        <published>2020-01-20T17:21:40+01:00</published>
+        <updated>2020-01-20T17:21:40+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/python-quit-unexpectedly-macos/"/>
+        <id>https://nbari.com/python-quit-unexpectedly-macos/</id>
+        
+        <content type="html" xml:base="https://nbari.com/python-quit-unexpectedly-macos/">&lt;p&gt;When running something depending on OpenSSL you may get something like this on
+&lt;code&gt;macOS 10.15.2&lt;/code&gt;:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/python_quit_1.png&quot; alt=&quot;python quit unexpectedly&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;The output of the report:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/python_quit_2.png&quot; alt=&quot;python quit unexpectedly report&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;To fix:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew reinstall openssl&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cd /usr/local/lib&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo ln -s /usr/local/opt/openssl/lib/libssl.dylib libssl.dylib&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo ln -s /usr/local/opt/openssl/lib/libcrypto.dylib libcrypto.dylib&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ctrl-backslash</title>
+        <published>2018-06-11T17:49:59+02:00</published>
+        <updated>2018-06-11T17:49:59+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ctrl-backslash/"/>
+        <id>https://nbari.com/ctrl-backslash/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ctrl-backslash/">&lt;p&gt;To send a quit signal to the process:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ctrl-\ # (backslash)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This will send a &lt;code&gt;SIGQUIT&lt;/code&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

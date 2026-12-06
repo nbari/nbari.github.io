@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - mosh</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/mosh/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-08-10T22:25:25+02:00</updated>
+    <id>https://nbari.com/tags/mosh/atom.xml</id>
+    <entry xml:lang="en">
+        <title>mosh</title>
+        <published>2016-08-10T22:25:25+02:00</published>
+        <updated>2016-08-10T22:25:25+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mosh/"/>
+        <id>https://nbari.com/mosh/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mosh/">&lt;h1 id=&quot;mosh-mobile-shell&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#mosh-mobile-shell&quot; aria-label=&quot;Anchor link for: mosh-mobile-shell&quot;&gt;🔗&lt;/a&gt;mosh (mobile shell)&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Remote terminal application that allows roaming, supports intermittent
+connectivity, and provides intelligent local echo and line editing of user
+keystrokes. Mosh is a replacement for SSH. It&#39;s more robust and responsive,
+especially over Wi-Fi, cellular, and long-distance links.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;how-to-install&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#how-to-install&quot; aria-label=&quot;Anchor link for: how-to-install&quot;&gt;🔗&lt;/a&gt;How to install&lt;/h2&gt;
+&lt;h3 id=&quot;server&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#server&quot; aria-label=&quot;Anchor link for: server&quot;&gt;🔗&lt;/a&gt;server&lt;/h3&gt;
+&lt;p&gt;FreeBSD:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ pkg install net/mosh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Edit &lt;code&gt;/etc/login.conf&lt;/code&gt; and add this to the default:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    :charset=UTF-8:\&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    :lang=en_US.UTF-8:\&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    :setenv=LC_COLLATE=C:&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;After editing &lt;code&gt;/etc/locing.conf&lt;/code&gt; run:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ cap_mkdb /etc/login.conf&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;client&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#client&quot; aria-label=&quot;Anchor link for: client&quot;&gt;🔗&lt;/a&gt;Client&lt;/h3&gt;
+&lt;p&gt;In a mac OS X;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ brew install mosh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;how-to-use&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#how-to-use&quot; aria-label=&quot;Anchor link for: how-to-use&quot;&gt;🔗&lt;/a&gt;How to use&lt;/h2&gt;
+&lt;p&gt;Basically just type &lt;code&gt;mosh&lt;/code&gt; instead of &lt;code&gt;ssh&lt;/code&gt;, Mosh will log the user in via
+SSH, then start a connection on a UDP port between 60000 and 61000., Mosh will
+log the user in via SSH, then start a connection on a UDP port between 60000 and
+61000.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mosh your.server.tld&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mosh user@your.server.tld&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Selecting SSH port:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mosh --ssh=&amp;quot;ssh -p 2222&amp;quot; your.server.tld&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mosh user@your.server.tld --ssh=&amp;quot;ssh -p 2222&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Specify ssh key:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mosh --ssh=&amp;quot;ssh -i ./identity&amp;quot; your.server.tld&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mosh --ssh=&amp;quot;ssh -i ~/.ssh/id_rsa_devops -p 2222&amp;quot; 192.168.1.4&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;With tmux:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mosh host --ssh=&amp;quot;ssh -p 3333&amp;quot; -- sh -c &amp;quot;tmux -2 attach -t $USER -d || tmux -2 new -s $USER&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;More info: https://mosh.mit.edu/&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://www.youtube.com/watch?v=XsIxNYl0oyU&quot;&gt;&lt;img src=&quot;http://img.youtube.com/vi/XsIxNYl0oyU/0.jpg&quot; alt=&quot;mosh&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

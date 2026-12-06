@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - ipv6</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/ipv6/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2020-11-29T13:38:41+01:00</updated>
+    <id>https://nbari.com/tags/ipv6/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Centos Disable Ipv6</title>
+        <published>2020-11-29T13:38:41+01:00</published>
+        <updated>2020-11-29T13:38:41+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/centos-disable-ipv6/"/>
+        <id>https://nbari.com/centos-disable-ipv6/</id>
+        
+        <content type="html" xml:base="https://nbari.com/centos-disable-ipv6/">&lt;p&gt;Edit file &lt;code&gt;/etc/default/grub&lt;/code&gt; and add &lt;code&gt;ipv6.disable=1&lt;/code&gt;, example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# cat /etc/default/grub&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GRUB_TIMEOUT=5&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GRUB_DEFAULT=saved&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GRUB_DISABLE_SUBMENU=true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GRUB_TERMINAL_OUTPUT=&amp;quot;console&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GRUB_CMDLINE_LINUX=&amp;quot;ipv6.disable=1 crashkernel=auto rhgb quiet&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GRUB_DISABLE_RECOVERY=&amp;quot;true&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then regenerate and reboot:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;grub2-mkconfig -o /boot/grub2/grub.cfg&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;reboot&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Using sysctl (no need to reboot), append below lines in &lt;code&gt;/etc/sysctl.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;net.ipv6.conf.all.disable_ipv6 = 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;net.ipv6.conf.default.disable_ipv6 = 1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then run:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sysctl -p&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>online.net IPv6</title>
+        <published>2019-09-03T20:18:00+02:00</published>
+        <updated>2019-09-03T20:18:00+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/online-net-ipv6/"/>
+        <id>https://nbari.com/online-net-ipv6/</id>
+        
+        <content type="html" xml:base="https://nbari.com/online-net-ipv6/">&lt;p&gt;Configure IPv6 using &lt;code&gt;dhcp6c&lt;/code&gt; for servers from online.net:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pkg install dhcp6&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Transform the DUID into a binary file (needed for dhcp6c):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;echo &amp;lt;DUID&amp;gt; | awk &amp;#39;{ gsub(&amp;quot;:&amp;quot;,&amp;quot; &amp;quot;); printf &amp;quot;0: 0a 00 %s\n&amp;quot;, $0 }&amp;#39; | xxd -r &amp;gt; /var/db/dhcp6c_duid&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Add this in &lt;code&gt;/usr/local/etc/dhcp6c.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;id-assoc pd {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        prefix-interface igb0 {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        };&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;};&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;id-assoc na {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;};&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;interface igb0 {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    send ia-pd 0;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    send ia-na 0;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;};&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Add this to &lt;code&gt;/etc/rc.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig_igb0_ipv6=&amp;quot;inet6 -ifdisabled accept_rtadv up&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dhcp6c_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dhcp6c_interfaces=&amp;quot;igb0&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rtsold_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;source: https://angristan.xyz/configure-ipv6-freebsd-online-net-dedibox/&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>vps</title>
+        <published>2016-12-04T12:57:26+01:00</published>
+        <updated>2016-12-04T12:57:26+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/vps/"/>
+        <id>https://nbari.com/vps/</id>
+        
+        <content type="html" xml:base="https://nbari.com/vps/">&lt;p&gt;VPS providers that allow use your own image/kernel&lt;/p&gt;
+&lt;h2 id=&quot;google-cloud-only-ipv4&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#google-cloud-only-ipv4&quot; aria-label=&quot;Anchor link for: google-cloud-only-ipv4&quot;&gt;🔗&lt;/a&gt;Google cloud (only ipv4)&lt;/h2&gt;
+&lt;p&gt;Allows to upload compreses raw images:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tar --format=gnutar -Szcf disk.tar.gz disk.raw&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Maximum_transmission_unit&quot;&gt;MTU&lt;/a&gt;
+needs to be set to 1460 and in some cases disable the
+&lt;a href=&quot;/post/checksum-offload/&quot;&gt;checksum offload&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&quot;amazon-aws-only-ipv4&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#amazon-aws-only-ipv4&quot; aria-label=&quot;Anchor link for: amazon-aws-only-ipv4&quot;&gt;🔗&lt;/a&gt;Amazon AWS (only ipv4)&lt;/h2&gt;
+&lt;p&gt;Images can&#39;t be uploaded compressed, ans disabling &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Large_segment_offload&quot;&gt;TSO&lt;/a&gt; is required:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig_DEFAULT=&amp;quot;SYNCDHCP -tso&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;ipv6-support&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#ipv6-support&quot; aria-label=&quot;Anchor link for: ipv6-support&quot;&gt;🔗&lt;/a&gt;IPV6 support&lt;/h1&gt;
+&lt;h2 id=&quot;vultr&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#vultr&quot; aria-label=&quot;Anchor link for: vultr&quot;&gt;🔗&lt;/a&gt;vultr&lt;/h2&gt;
+&lt;p&gt;https://www.vultr.com/&lt;/p&gt;
+&lt;p&gt;Instead of uploading the raw images, they will be fetched, a URL needs to be
+provider from where the image can be downloaded.&lt;/p&gt;
+&lt;h2 id=&quot;netcup-avoid-warning&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#netcup-avoid-warning&quot; aria-label=&quot;Anchor link for: netcup-avoid-warning&quot;&gt;🔗&lt;/a&gt;netcup (avoid ⚠️ )&lt;/h2&gt;
+&lt;p&gt;https://www.netcup.eu/&lt;/p&gt;
+&lt;p&gt;Very good prices, Images need to be uploaded via FTP.&lt;/p&gt;
+&lt;p&gt;There is an issue while rebooting instances due a bug on QEMU/KVM.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;https://redmine.pfsense.org/issues/4377&lt;/li&gt;
+&lt;li&gt;https://bugs.launchpad.net/qemu/+bug/1329956&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;To replicate once login is up and running just reboot and later will stuck in
+the booting process like this:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/usbus0-netcup.png&quot; alt=&quot;usb2-netcup&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;To fix this, the virtual machine needs to be moved to another updated server.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;headsup about German Provider Policies&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;lunanode&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#lunanode&quot; aria-label=&quot;Anchor link for: lunanode&quot;&gt;🔗&lt;/a&gt;lunanode&lt;/h2&gt;
+&lt;p&gt;https://lunanode.com&lt;/p&gt;
+&lt;p&gt;Similar to netcup but only IPv4 and with &quot;Floating IPs&quot;&lt;/p&gt;
+&lt;p&gt;Images need to be in QCOW2 format&lt;/p&gt;
+&lt;h1 id=&quot;script-to-create-images&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#script-to-create-images&quot; aria-label=&quot;Anchor link for: script-to-create-images&quot;&gt;🔗&lt;/a&gt;script to create images:&lt;/h1&gt;
+&lt;p&gt;https://fabrik.red&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ipv6 off</title>
+        <published>2016-12-02T14:52:37+01:00</published>
+        <updated>2016-12-02T14:52:37+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ipv6-off/"/>
+        <id>https://nbari.com/ipv6-off/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ipv6-off/">&lt;h1 id=&quot;turn-off-ipv6-on-mac&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#turn-off-ipv6-on-mac&quot; aria-label=&quot;Anchor link for: turn-off-ipv6-on-mac&quot;&gt;🔗&lt;/a&gt;Turn off IPv6 on mac&lt;/h1&gt;
+&lt;p&gt;First list interfaces:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ networksetup -listallnetworkservices&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;An asterisk (*) denotes that a network service is disabled.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Thunderbolt Ethernet&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Wi-Fi&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Bluetooth PAN&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Thunderbolt Bridge&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Next:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; networksetup -setv6off&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Thunderbolt Ethernet&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For Wi-Fi:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; networksetup -setv6off  Wi-Fi&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ipv6 tunnelbroker</title>
+        <published>2016-12-01T16:50:30+01:00</published>
+        <updated>2016-12-01T16:50:30+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ipv6-tunnelbroker/"/>
+        <id>https://nbari.com/ipv6-tunnelbroker/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ipv6-tunnelbroker/">&lt;h1 id=&quot;6in4&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#6in4&quot; aria-label=&quot;Anchor link for: 6in4&quot;&gt;🔗&lt;/a&gt;6in4&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;6in4 uses tunneling to encapsulate IPv6 traffic over explicitly-configured
+IPv4 links. The 6in4 traffic is sent over the IPv4 Internet inside IPv4 packets
+whose IP headers have the IP protocol number set to 41.
+https://en.wikipedia.org/wiki/6in4&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;img src=&quot;/img/6in4.gif&quot; alt=&quot;6in4&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&quot;6to4&quot; is a tunneling method that is only interesting for reaching IPv6-only
+services. And 6to4 makes sense only if one has a public IPv4 address. As a rule,
+you only need to enable &quot;6to4&quot; if you want to access services that are only
+IPv6. http://www.elektronik-kompendium.de/sites/net/1904031.htm&lt;/p&gt;
+&lt;p&gt;Create an account on https://tunnelbroker.net/&lt;/p&gt;
+&lt;h1 id=&quot;seting-ip-on-freebsd&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#seting-ip-on-freebsd&quot; aria-label=&quot;Anchor link for: seting-ip-on-freebsd&quot;&gt;🔗&lt;/a&gt;seting IP on FreeBSD&lt;/h1&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 create&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 tunnel 1.2.3.4 Y.Y.Y.Y&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 inet6 2001:470:1c:35e::2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;route -n add -inet6 default 2001:470:1c:35e::1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 up&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Where &lt;code&gt;Y.Y.Y.Y&lt;/code&gt; is the Server IPv4 Address and &lt;code&gt;1.2.3.4&lt;/code&gt; is your lan.&lt;/p&gt;
+&lt;h1 id=&quot;mac-os-x-setup&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#mac-os-x-setup&quot; aria-label=&quot;Anchor link for: mac-os-x-setup&quot;&gt;🔗&lt;/a&gt;mac os X setup&lt;/h1&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 create&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 tunnel 56.189.27.100 216.77.86.114&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 inet6 2001:470:6c:387::2 2001:470:6c:387::1 prefixlen 128&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;route -n add -inet6 default 2001:470:6c:387::1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

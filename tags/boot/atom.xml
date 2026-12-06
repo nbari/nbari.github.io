@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - boot</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/boot/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2023-05-04T20:52:48+00:00</updated>
+    <id>https://nbari.com/tags/boot/atom.xml</id>
+    <entry xml:lang="en">
+        <title>readonly=off</title>
+        <published>2023-05-04T20:52:48+00:00</published>
+        <updated>2023-05-04T20:52:48+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/readonly-off/"/>
+        <id>https://nbari.com/readonly-off/</id>
+        
+        <content type="html" xml:base="https://nbari.com/readonly-off/">&lt;p&gt;When booting FreeBSD in single-user mode and the root fs is using zfs, to make it read/write:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; set readonly=off zroot&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mount -a&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tmux ssh &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/tmux-ssh/">
+    <meta property="og:url" content="https://nbari.com/tmux-ssh/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="tmux ssh">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">tmux ssh</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-05-19">May 19, 2017</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/tmux/">#tmux</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <h1 id="tmux-multiple-ssh-connections-with-synchronized-panels"><a class="zola-anchor" href="#tmux-multiple-ssh-connections-with-synchronized-panels" aria-label="Anchor link for: tmux-multiple-ssh-connections-with-synchronized-panels">🔗</a>Tmux multiple ssh connections with synchronized panels</h1>
+<p>If need to debug/check in real-time multiple servers via ssh, this can be used.</p>
+<h1 id="tmux-script"><a class="zola-anchor" href="#tmux-script" aria-label="Anchor link for: tmux-script">🔗</a>tmux script</h1>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-1 z-i">#!/bin/sh</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>TARGET</span><span class="z-3">=&quot;</span><span class="z-7">tmux-ssh</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>SSH_USER</span><span class="z-3">=&quot;</span><span class="z-7">devops</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>i</span><span class="z-3">=</span><span class="z-7">0</span></span>
+<span class="giallo-l"><span class="z-3 z-i">while</span><span class="z-2"> read</span><span class="z-7"> line</span></span>
+<span class="giallo-l"><span class="z-3 z-i">do</span></span>
+<span class="giallo-l"><span class="z-3 z-i">    if</span><span class="z-3"> [</span><span> $i</span><span class="z-3"> ==</span><span class="z-10"> 0</span><span class="z-3"> ]</span></span>
+<span class="giallo-l"><span class="z-3 z-i">    then</span></span>
+<span class="giallo-l"><span class="z-12">        tmux</span><span class="z-7"> new-window -a -n</span><span class="z-3"> ${</span><span>TARGET</span><span class="z-3">} &quot;</span><span class="z-7">ssh -l </span><span class="z-3">${</span><span>SSH_USER</span><span class="z-3">} ${</span><span>line</span><span class="z-3">}&quot;</span></span>
+<span class="giallo-l"><span class="z-3 z-i">    else</span></span>
+<span class="giallo-l"><span class="z-12">        tmux</span><span class="z-7"> split-window -t</span><span class="z-3"> &quot;${</span><span>TARGET</span><span class="z-3">}&quot; &quot;</span><span class="z-7">ssh -l </span><span class="z-3">${</span><span>SSH_USER</span><span class="z-3">} ${</span><span>line</span><span class="z-3">}&quot; &amp;&amp;</span><span> \</span></span>
+<span class="giallo-l"><span class="z-12">            tmux</span><span class="z-7"> select-layout -t</span><span class="z-3"> &quot;${</span><span>TARGET</span><span class="z-3">}&quot;</span><span class="z-7"> tiled</span></span>
+<span class="giallo-l"><span class="z-3 z-i">    fi</span></span>
+<span class="giallo-l"><span class="z-2">    let</span><span class="z-7"> i++</span></span>
+<span class="giallo-l"><span class="z-3 z-i">done</span><span class="z-3"> &lt; &quot;</span><span class=" z-i">${1</span><span class="z-3">:-/</span><span>dev</span><span class="z-3">/</span><span>stdin</span><span class=" z-i">}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-12">tmux</span><span class="z-7"> set-window-option -t</span><span class="z-3"> ${</span><span>TARGET</span><span class="z-3">}</span><span class="z-7"> synchronize-panes on</span></span></code></pre><h3 id="hosts"><a class="zola-anchor" href="#hosts" aria-label="Anchor link for: hosts">🔗</a>hosts</h3>
+<p>If the input is json, <a rel="external" href="https://stedolan.github.io/jq/">jq</a> can be used to
+extract hosts, assuming your output is similar to:</p>
+<pre class="giallo z-code" ><code data-lang="json"><span class="giallo-l"><span class="z-3">  &quot;</span><span class="z-7">serverA</span><span class="z-3">&quot;</span><span>: </span><span class="z-3">{</span></span>
+<span class="giallo-l"><span class="z-3">    &quot;</span><span class="z-8">hosts</span><span class="z-3">&quot;: [</span></span>
+<span class="giallo-l"><span class="z-3">      &quot;</span><span class="z-7">127.20.23.24</span><span class="z-3">&quot;,</span></span>
+<span class="giallo-l"><span class="z-3">      &quot;</span><span class="z-7">127.20.12.37</span><span class="z-3">&quot;,</span></span>
+<span class="giallo-l"><span class="z-3">      &quot;</span><span class="z-7">127.50.10.21</span><span class="z-3">&quot;,</span></span>
+<span class="giallo-l"><span class="z-3">      &quot;</span><span class="z-7">127.50.13.20</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">    ]</span></span>
+<span class="giallo-l"><span class="z-3">  }</span><span>,</span></span>
+<span class="giallo-l"><span class="z-3">  &quot;</span><span class="z-7">serverB</span><span class="z-3">&quot;</span><span>: </span><span class="z-3">{</span></span>
+<span class="giallo-l"><span class="z-3">    &quot;</span><span class="z-8">hosts</span><span class="z-3">&quot;: [</span></span>
+<span class="giallo-l"><span class="z-3">      &quot;</span><span class="z-7">127.20.23.116</span><span class="z-3">&quot;,</span></span>
+<span class="giallo-l"><span class="z-3">      &quot;</span><span class="z-7">127.50.10.39</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">    ]</span></span>
+<span class="giallo-l"><span class="z-3">  }</span><span>,</span></span>
+<span class="giallo-l"><span class="z-3">  &quot;</span><span class="z-7">serverC</span><span class="z-3">&quot;</span><span>: </span><span class="z-3">{</span></span>
+<span class="giallo-l"><span class="z-3">    &quot;</span><span class="z-8">hosts</span><span class="z-3">&quot;: [</span></span>
+<span class="giallo-l"><span class="z-3">      &quot;</span><span class="z-7">127.20.8.9</span><span class="z-3">&quot;,</span></span>
+<span class="giallo-l"><span class="z-3">      &quot;</span><span class="z-7">127.50.16.130</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">    ]</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span></code></pre>
+<p>To get only the hosts and ssh into them you could do something like:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>cat hosts | jq &quot;.serverA.hosts[]&quot; -r | tmux-ssh.sh</span></span></code></pre>
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/beanstalkd/">beanstalkd</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/aax2m4b/">aax2m4b</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

@@ -1,0 +1,646 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - aws</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/aws/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2021-05-22T19:49:23+02:00</updated>
+    <id>https://nbari.com/tags/aws/atom.xml</id>
+    <entry xml:lang="en">
+        <title>mail.rc</title>
+        <published>2021-05-22T19:49:23+02:00</published>
+        <updated>2021-05-22T19:49:23+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mail-rc/"/>
+        <id>https://nbari.com/mail-rc/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mail-rc/">&lt;p&gt;When using AWS SES if trying to send mail to root you could get something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;554 Transaction failed: Missiong final &amp;#39;@domain&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;AWS requires that the FROM and TO have a @domain so need to modify
+&lt;code&gt;/etc/mail.rc&lt;/code&gt; and add the alias like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;alias root root&amp;lt;root@your.tld&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>AWS Policy Access by IP</title>
+        <published>2017-09-15T22:50:11+02:00</published>
+        <updated>2017-09-15T22:50:11+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/aws-policy-access-by-ip/"/>
+        <id>https://nbari.com/aws-policy-access-by-ip/</id>
+        
+        <content type="html" xml:base="https://nbari.com/aws-policy-access-by-ip/">&lt;p&gt;Policy to restrict &lt;a rel=&quot;external&quot; href=&quot;http://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html#Condition&quot;&gt;IAM&lt;/a&gt; AWS API requests to a specific set of IP addresses.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;json&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;Version&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;2012-10-17&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;Statement&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;        &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;Effect&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Deny&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;        &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;Action&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;*&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;        &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;Resource&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;*&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;        &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;Condition&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;            &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;NotIpAddress&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;                &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;aws:SourceIp&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: [&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;                    &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;10.13.0.0/16&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;                    &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;72.55.175.70/32&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;                    &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;10.100.0.0/16&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;                ]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;            }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;        }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;After applying this policy others may need to be applied or in case all in one
+required, something like this can be used:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    &amp;quot;Version&amp;quot;: &amp;quot;2012-10-17&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    &amp;quot;Statement&amp;quot;: [{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        &amp;quot;Effect&amp;quot;: &amp;quot;Deny&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        &amp;quot;Action&amp;quot;: &amp;quot;*&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        &amp;quot;Resource&amp;quot;: &amp;quot;*&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        &amp;quot;Condition&amp;quot;: {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;            &amp;quot;NotIpAddress&amp;quot;: {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;                &amp;quot;aws:SourceIp&amp;quot;: [&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;                    &amp;quot;10.13.0.0/16&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;                    &amp;quot;72.55.175.70/32&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;                    &amp;quot;10.100.0.0/16&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;                ]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;            }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    }, {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        &amp;quot;Effect&amp;quot;: &amp;quot;Allow&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        &amp;quot;Action&amp;quot;: &amp;quot;*&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        &amp;quot;Resource&amp;quot;: &amp;quot;*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    }]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The expected error when policy is applied is similar to:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Error loading state: AccessDenied: Access Denied&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;status code: 403, request id: 5A14AE35A2D7CD1B, host id: ROyNOfAiBNojw7VTJ6tLsZeBjQ5YHILbjfubWg/D8R/C+4HORHGqcIw5ByyTr/HyOP3TWK8Ogbs=&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Terraform Full Vpc</title>
+        <published>2017-08-12T04:07:54+02:00</published>
+        <updated>2017-08-12T04:07:54+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/terraform-full-vpc/"/>
+        <id>https://nbari.com/terraform-full-vpc/</id>
+        
+        <content type="html" xml:base="https://nbari.com/terraform-full-vpc/">&lt;p&gt;Example of a full &lt;a href=&quot;/post/aws-vpc/&quot;&gt;VPC&lt;/a&gt; setup using terraform, including VPN and using the default subnet:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;json&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_vpc&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;test&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  cidr_block           =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;10.100.0.0/16&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  enable_dns_hostnames =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;true&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  enable_dns_support   =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;true&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;test&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;output &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;vpc_id&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  value =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_internet_gateway&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;igw&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpc_id =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;internet gateway&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_subnet&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;public-a&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpc_id            =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  cidr_block        =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;10.100.0.0/24&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  availability_zone =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;eu-central-1a&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;public A&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;output &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;subnet-public-a&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  value =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.public-a.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_subnet&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;public-b&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpc_id            =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  cidr_block        =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;10.100.1.0/24&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  availability_zone =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;eu-central-1b&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;public B&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;output &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;subnet-public-b&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  value =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.public-b.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_subnet&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;public-c&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpc_id            =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  cidr_block        =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;10.100.2.0/24&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  availability_zone =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;eu-central-1c&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;public C&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;output &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;subnet-public-c&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  value =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.public-c.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_subnet&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;private-a&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpc_id            =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  cidr_block        =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;10.100.8.0/21&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  availability_zone =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;eu-central-1a&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;private A&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;output &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;subnet-private-a&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  value =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.private-a.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_subnet&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;private-b&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpc_id            =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  cidr_block        =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;10.100.16.0/21&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  availability_zone =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;eu-central-1b&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;private B&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;output &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;subnet-private-b&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  value =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.private-b.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_subnet&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;private-c&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpc_id            =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  cidr_block        =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;10.100.24.0/21&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  availability_zone =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;eu-central-1c&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;private C&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;output &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;subnet-private-c&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  value =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.private-c.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_default_route_table&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;public&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  default_route_table_id =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.default_route_table_id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;Public&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_route&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;public&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  route_table_id         =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.default_route_table_id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  destination_cidr_block =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;0.0.0.0/0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  gateway_id             =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_internet_gateway.igw.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_route&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;public-vpn&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  route_table_id         =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.default_route_table_id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  depends_on             = [&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;aws_vpn_gateway.your-vpn&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  destination_cidr_block =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;10.13.0.0/16&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  gateway_id             =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpn_gateway.your-vpn.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_eip&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;nat-eip&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpc        = true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  depends_on = [&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;aws_internet_gateway.igw&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_nat_gateway&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;nat&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  allocation_id =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_eip.nat-eip.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  subnet_id     =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.public-a.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  depends_on    = [&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;aws_internet_gateway.igw&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_route_table&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;nat&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpc_id     =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  depends_on = [&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;aws_internet_gateway.igw&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;NAT&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_route&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;nat&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  route_table_id         =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_route_table.nat.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  depends_on             = [&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;aws_route_table.nat&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  destination_cidr_block =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;0.0.0.0/0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  nat_gateway_id         =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_nat_gateway.nat.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_route&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;nat-vpn&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  route_table_id         =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_route_table.nat.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  depends_on             = [&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;aws_route_table.nat&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;aws_vpn_gateway.your-vpn&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  destination_cidr_block =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;10.13.0.0/16&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  gateway_id             =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpn_gateway.your-vpn.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_route_table_association&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;nat-a&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  subnet_id      =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.private-a.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  route_table_id =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_route_table.nat.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_route_table_association&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;nat-b&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  subnet_id      =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.private-b.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  route_table_id =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_route_table.nat.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_route_table_association&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;nat-c&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  subnet_id      =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.private-c.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  route_table_id =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_route_table.nat.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_route_table_association&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;public-a&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  subnet_id      =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.public-a.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  route_table_id =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.default_route_table_id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_route_table_association&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;public-b&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  subnet_id      =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.public-b.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  route_table_id =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.default_route_table_id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_route_table_association&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;public-c&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  subnet_id      =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_subnet.public-c.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  route_table_id =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.default_route_table_id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_vpc_dhcp_options&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;test&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  domain_name         =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;test&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  domain_name_servers = [&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;AmazonProvidedDNS&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  netbios_node_type   = 2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;test&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_vpn_gateway&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;your-vpn&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpc_id =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;your-vpn gw&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_customer_gateway&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;your-vpn&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  bgp_asn    =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;65000&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ip_address =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;26.19.97.10&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  type       =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;ipsec.1&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;your-vpn gateway&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_vpn_connection&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;your-vpn&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpn_gateway_id      =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpn_gateway.your-vpn.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  customer_gateway_id =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_customer_gateway.your-vpn.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  type                =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;ipsec.1&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  static_routes_only  = true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;your-vpn connection&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_vpn_connection_route&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;office&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  destination_cidr_block =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;10.13.0.0/16&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpn_connection_id      =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpn_connection.your-vpn.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;resource &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aws_default_security_group&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;default&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  vpc_id =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;${aws_vpc.test.id}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ingress {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    from_port   = 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    to_port     = 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    protocol    =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;-1&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    cidr_blocks = [&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;0.0.0.0/0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  egress &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    from_port   = 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    to_port     = 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    protocol    =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;-1&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    cidr_blocks = [&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;0.0.0.0/0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  tags &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Name =&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;default&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>aws network acl</title>
+        <published>2017-05-31T16:41:58+02:00</published>
+        <updated>2017-05-31T16:41:58+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/aws-network-acl/"/>
+        <id>https://nbari.com/aws-network-acl/</id>
+        
+        <content type="html" xml:base="https://nbari.com/aws-network-acl/">&lt;h1 id=&quot;aws-network-acl-deny-rule&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#aws-network-acl-deny-rule&quot; aria-label=&quot;Anchor link for: aws-network-acl-deny-rule&quot;&gt;🔗&lt;/a&gt;AWS network ACL deny rule&lt;/h1&gt;
+&lt;p&gt;To block full access from an list of IP&#39;s within AWS:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; count=&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; for&lt;/span&gt;&lt;span&gt; i&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; in&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; `&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;cat&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ips.txt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;`&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;count&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=$((&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;count&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)) &amp;amp;&amp;amp;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; aws&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ec2 create-network-acl-entry --network-acl-id acl-XXXXXXXX --ingress --rule-number&lt;/span&gt;&lt;span&gt; $count&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --protocol all --port-range From=0,To=&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;65535&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --cidr-block&lt;/span&gt;&lt;span&gt; $i&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/32 --rule-action deny&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In where &lt;code&gt;ips.txt&lt;/code&gt; is a file containing the IP addresses, for example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;169.254.2.2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;169.254.1.2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;...&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;warning&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#warning&quot; aria-label=&quot;Anchor link for: warning&quot;&gt;🔗&lt;/a&gt;WARNING&lt;/h1&gt;
+&lt;p&gt;The default limit for a single network ACL rules set by AWS is 20 for ingress
+and 20 for egress rules including the default rules. The network ACL should not
+be used as a Firewall, depending on the use case is better to use a CDN, WAF,
+vm-firewall, etc.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>aws meta data</title>
+        <published>2017-05-30T10:38:36+02:00</published>
+        <updated>2017-05-30T10:38:36+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/aws-meta-data/"/>
+        <id>https://nbari.com/aws-meta-data/</id>
+        
+        <content type="html" xml:base="https://nbari.com/aws-meta-data/">&lt;h1 id=&quot;aws-meta-data&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#aws-meta-data&quot; aria-label=&quot;Anchor link for: aws-meta-data&quot;&gt;🔗&lt;/a&gt;AWS meta-data&lt;/h1&gt;
+&lt;p&gt;Instance metadata is data about your instance that you can use to configure or
+manage the running instance. Instance metadata is divided into categories. For
+more information, see &lt;a rel=&quot;external&quot; href=&quot;http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html#instancedata-data-categories&quot;&gt;Instance Metadata Categories.&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;To view all the categories:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;curl http://169.254.169.254/latest/meta-data/&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To obtain the private IP address:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;curl http://169.254.169.254/latest/meta-data/local-ipv4&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To obtain the public IP address:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;curl http://169.254.169.254/latest/meta-data/public-ipv4&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To obtain the ssh public key:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;curl http://169.254.169.254/1.0/meta-data/public-keys/0/openssh-key&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To obtain the instance name:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;curl http://169.254.169.254/latest/meta-data/instance-id&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To obtain the availability-zone:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;curl http://169.254.169.254/latest/meta-data/placement/availability-zone&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;169-254-16&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#169-254-16&quot; aria-label=&quot;Anchor link for: 169-254-16&quot;&gt;🔗&lt;/a&gt;169.254/16&lt;/h1&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Link-local_address&quot;&gt;Link-local address&lt;/a&gt;
+In a computer network, a link-local address is a network address that is valid
+only for communications within the network segment (link) or the broadcast
+domain that the host is connected to. Link-local addresses are not guaranteed
+to be unique beyond a single network segment. Routers therefore do not forward
+packets with link-local addresses. For protocols that have only link-local
+addresses, such as Ethernet, hardware addresses assigned by manufacturers in
+networking elements are unique, consisting of a vendor identification and a
+serial identifier. Link-local addresses for IPv4 are defined in the address
+block 169.254.0.0/16 in CIDR notation. In IPv6, they are assigned the address
+block fe80::/64.[1]&lt;/p&gt;
+&lt;p&gt;See &lt;a rel=&quot;external&quot; href=&quot;https://tools.ietf.org/html/rfc3927&quot;&gt;Dynamic Configuration of IPv4 Link-Local Addresses&lt;/a&gt;
+This document describes how a host may automatically configure an interface with
+an IPv4 address within the 169.254/16 prefix that is valid for communication
+with other devices connected to the same physical (or logical) link.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>aws uptime</title>
+        <published>2016-09-27T16:12:36+02:00</published>
+        <updated>2016-09-27T16:12:36+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/aws-uptime/"/>
+        <id>https://nbari.com/aws-uptime/</id>
+        
+        <content type="html" xml:base="https://nbari.com/aws-uptime/">&lt;h1 id=&quot;aws-657-days&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#aws-657-days&quot; aria-label=&quot;Anchor link for: aws-657-days&quot;&gt;🔗&lt;/a&gt;AWS &amp;gt;= 657 days&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;OS: FreeBSD 8.2&lt;/li&gt;
+&lt;li&gt;AWS: us-east-1&lt;/li&gt;
+&lt;li&gt;Type: t1.micro&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src=&quot;/img/aws-uname.png&quot; alt=&quot;uname&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/aws-uptime.png&quot; alt=&quot;uptime&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/aws-vnstat.png&quot; alt=&quot;vnstat&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/aws-top.png&quot; alt=&quot;top&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>aws ec2 associate address</title>
+        <published>2016-08-30T12:27:56+02:00</published>
+        <updated>2016-08-30T12:27:56+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/aws-ec2-associate-address/"/>
+        <id>https://nbari.com/aws-ec2-associate-address/</id>
+        
+        <content type="html" xml:base="https://nbari.com/aws-ec2-associate-address/">&lt;p&gt;If doing more than 100 requests implying the AWS CLI &lt;code&gt;associate-address&lt;/code&gt;
+sub-command, subsequent calls will cost &lt;strong&gt;$0.10&lt;/strong&gt; each, so If doing to much
+scale in/out or have a monitoring/automated tool that frecuenly make API calls using
+this sub-command, the bill is not going to be cheap:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Scale in  (remove instances)&lt;/li&gt;
+&lt;li&gt;Scale out (add instances)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src=&quot;/img/aws-ec2-associate-address.png&quot; alt=&quot;additional remap&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Long story short, The &lt;code&gt;associate-address&lt;/code&gt; sub-command, is an idempotent
+operation, if you call &quot;aws ec2 associate-address&quot; with the same combination
+of instance and EIP as the one currently in place, it won&#39;t return an error;
+instead, it will return and count as successful, regardless of whether an actual
+allocation was done or not. Consequently, being it counted as a successful
+request, you&#39;ll be billed accordingly.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Idempotent operations take an important role, basically because you expect
+that operation will not result in different results no matter how many times you
+operate the idempotent operations. (Idempotent = Re-runnable).&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;This can be avoided by using private addresses and Load balancers, but in cases where
+you need to deal with &lt;a rel=&quot;external&quot; href=&quot;http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html&quot;&gt;Elastic IP&#39;s&lt;/a&gt; this maybe an issue, mainly for monitoring scripts or periodic checks, or use the &lt;a rel=&quot;external&quot; href=&quot;http://docs.aws.amazon.com/cli/latest/reference/ec2/describe-addresses.html&quot;&gt;describe-address&lt;/a&gt; and based on the result decide to use or not the &lt;code&gt;associate=address&lt;/code&gt; sub-command&lt;/p&gt;
+&lt;h1 id=&quot;associate-address&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#associate-address&quot; aria-label=&quot;Anchor link for: associate-address&quot;&gt;🔗&lt;/a&gt;associate-address&lt;/h1&gt;
+&lt;p&gt;Associates an Elastic IP address with an instance or a network interface. This
+is an idempotent operation. If you perform the operation more than once, Amazon
+EC2 doesn&#39;t return an error, example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ aws ec2 associate-address --instance-id i-24ea6379 --allocation-id eipalloc-b58d24da&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    &amp;quot;AssociationId&amp;quot;: &amp;quot;eipassoc-b7b117df&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;http://docs.aws.amazon.com/cli/latest/reference/ec2/associate-address.html&lt;/p&gt;
+&lt;p&gt;After running the previous command 100 times, the following requests will cost
+each &lt;code&gt;$0.10 per Elastic IP address remap&lt;/code&gt; either the association didn&#39;t
+succeed or if it was made to an existing IP.&lt;/p&gt;
+&lt;p&gt;Basically this means that if you have something that periodically checks your
+instances and tries to remap or ensure that your elastic IP is pointing you a
+desired instance:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    10.0.1.3 ---&amp;gt; 58.41.28.32&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;After doing 100 calls, the following request will cost &lt;strong&gt;$0.10&lt;/strong&gt; each.&lt;/p&gt;
+&lt;h2 id=&quot;auto-scaling&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#auto-scaling&quot; aria-label=&quot;Anchor link for: auto-scaling&quot;&gt;🔗&lt;/a&gt;Auto scaling&lt;/h2&gt;
+&lt;p&gt;While creating an auto-scaling group, could be the need to map each of the
+instances to use an Elastic IP&#39;s, based on the scaling in/out policies
+this would imply that after reaching the 100 limit, each reboot will cost
+&lt;strong&gt;$0.10&lt;/strong&gt;.&lt;/p&gt;
+&lt;h1 id=&quot;example-of-how-to-use-the-associate-address-from-a-startup-script&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#example-of-how-to-use-the-associate-address-from-a-startup-script&quot; aria-label=&quot;Anchor link for: example-of-how-to-use-the-associate-address-from-a-startup-script&quot;&gt;🔗&lt;/a&gt;Example of how to use the &lt;code&gt;associate-address&lt;/code&gt; from a startup script&lt;/h1&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#!/bin/sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# KEYWORD: firstboot&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# PROVIDE: set_hostname&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# REQUIRE: NETWORKING&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# BEFORE:  SERVERS&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /etc/rc.subr&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;name&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;set_hostname&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rcvar&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;set_hostname_enable&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;start_cmd&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;set_hostname_run&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;stop_cmd&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;export&lt;/span&gt;&lt;span&gt; AWS_ACCESS_KEY_ID&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;aws_access_key_id&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;export&lt;/span&gt;&lt;span&gt; AWS_SECRET_ACCESS_KEY&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;aws_secret_access_key&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;export&lt;/span&gt;&lt;span&gt; AWS_DEFAULT_REGION&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span&gt;the_region&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;TAG_NAME&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Salt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;INSTANCE_ID&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=$(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;/usr/local/bin/curl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -s http://169.254.169.254/latest/meta-data/instance-id&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;REGION&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=$(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;/usr/local/bin/curl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -s http://169.254.169.254/latest/meta-data/placement/availability-zone&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; sed&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;s/.$//&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;TAG_VALUE&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=$(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;/usr/local/bin/aws&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ec2 describe-tags --filters&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Name=resource-id,Values=&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;INSTANCE_ID&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Name=key,Values=&lt;/span&gt;&lt;span&gt;$TAG_NAME&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --region&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;REGION&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --output=text&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; cut&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -f5&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;set_hostname_run&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;	hostname&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;INSTANCE_ID&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;	sysrc&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; hostname=&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;${&lt;/span&gt;&lt;span&gt;INSTANCE_ID&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;	sysrc&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; salt_minion_enable=&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;YES&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;	echo&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;INSTANCE_ID&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;} &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /usr/local/etc/salt/minion_id&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;	pw&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; usermod root -c&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;root on &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;INSTANCE_ID&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;	if&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; [ ! -z &amp;quot;${&lt;/span&gt;&lt;span&gt;TAG_VALUE&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&amp;quot; ];&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; then&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;		echo&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;node_type: &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;TAG_VALUE&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&amp;quot; &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /usr/local/etc/salt/grains&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;	fi&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;	# allocate IP X.X.X.X&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;	/usr/local/bin/aws&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ec2 associate-address --instance-id&lt;/span&gt;&lt;span&gt; $INSTANCE_ID&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --allocation-id eipalloc-xxxxxxxx&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;load_rc_config&lt;/span&gt;&lt;span&gt; $name&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;run_rc_command&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot; z-i&quot;&gt;$1&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>AWS VPC</title>
+        <published>2016-06-18T19:44:31+02:00</published>
+        <updated>2016-06-18T19:44:31+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/aws-vpc/"/>
+        <id>https://nbari.com/aws-vpc/</id>
+        
+        <content type="html" xml:base="https://nbari.com/aws-vpc/">&lt;blockquote&gt;
+&lt;p&gt;Amazon Virtual Private Cloud (Amazon VPC) enables you to launch Amazon Web
+Services (AWS) resources into a virtual network that you&#39;ve defined. This
+virtual network closely resembles a traditional network that you&#39;d operate in
+your own data center, with the benefits of using the scalable infrastructure of
+AWS.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;img src=&quot;/img/vpc.png&quot; alt=&quot;VPC&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;h1 id=&quot;things-to-keep-in-mind&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#things-to-keep-in-mind&quot; aria-label=&quot;Anchor link for: things-to-keep-in-mind&quot;&gt;🔗&lt;/a&gt;Things to keep in mind.&lt;/h1&gt;
+&lt;h2 id=&quot;normalize-your-network&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#normalize-your-network&quot; aria-label=&quot;Anchor link for: normalize-your-network&quot;&gt;🔗&lt;/a&gt;Normalize your network&lt;/h2&gt;
+&lt;p&gt;First of all, do not invent IP&#39;s, please use and
+create a normalized range using the private ranges:
+https://en.wikipedia.org/wiki/Classful_network#Introduction_of_address_classes&lt;/p&gt;
+&lt;p&gt;If you chose something like &lt;code&gt;10.0.0.0/16&lt;/code&gt; (class A),
+create your segments in ascending order, for example for the
+&lt;strong&gt;public&lt;/strong&gt; segment (color yellow in the above image) in where instances can get an
+[Elastic IP Address](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses -eip.html)
+create small segments, something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;10.0.0.0/24&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;10.0.1.0/24&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;10.0.2.0/24&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;mask 24 gives you 254 available IP&#39;s&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;For the &lt;strong&gt;private&lt;/strong&gt; segment (color green) in where instances need
+&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Network_address_translation&quot;&gt;NAT&lt;/a&gt; you can crate
+bigger segments (2046 hosts per segment):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;10.0.8.0/21&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;10.0.16.0/21&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;10.0.24.0/21&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;mask 21 gives you 2046 available IP&#39;s&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://jodies.de/ipcalc&quot;&gt;IPCalc&lt;/a&gt; can help you get going while setting your network:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ brew install ipcalc&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;avoid-using-an-ssh-bastion-host&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#avoid-using-an-ssh-bastion-host&quot; aria-label=&quot;Anchor link for: avoid-using-an-ssh-bastion-host&quot;&gt;🔗&lt;/a&gt;Avoid using an SSH Bastion Host&lt;/h2&gt;
+&lt;p&gt;If possible, the order of preference instead of having an instance listening for
+ssh connection:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Create a &lt;a rel=&quot;external&quot; href=&quot;http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_VPN.html&quot;&gt;hardware VPN&lt;/a&gt; between your office and AWS.&lt;/li&gt;
+&lt;li&gt;Use a VPN instance with &lt;a rel=&quot;external&quot; href=&quot;https://openvpn.net/&quot;&gt;openvpn&lt;/a&gt; or &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Layer_2_Tunneling_Protocol&quot;&gt;L2TP&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;If you still want to use a Bastion Host, at least chagne the default SSH port, or implement &lt;a href=&quot;/post/portknocking/&quot;&gt;portknocking&lt;/a&gt;.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;To keep it short the whole point of this is security. If you are already setting
+up a VPC, try to stick to it, the idea at the end is to have an infrastructure
+capable of scaling and running your applications as easy as possible but keeping
+in mind security.&lt;/p&gt;
+&lt;h2 id=&quot;nat-gateway&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#nat-gateway&quot; aria-label=&quot;Anchor link for: nat-gateway&quot;&gt;🔗&lt;/a&gt;NAT GATEWAY&lt;/h2&gt;
+&lt;p&gt;You can only have NAT GATEWAY for all subnets, just be sure to attach it to the public segment.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/nat-gateway-diagram.png&quot; alt=&quot;nat gateway&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;h1 id=&quot;network-segments&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#network-segments&quot; aria-label=&quot;Anchor link for: network-segments&quot;&gt;🔗&lt;/a&gt;Network segments&lt;/h1&gt;
+&lt;p&gt;Based on the &lt;a rel=&quot;external&quot; href=&quot;http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html&quot;&gt;availability zones&lt;/a&gt; (&lt;strong&gt;A-Z&lt;/strong&gt;) the public segment is partitioned in small subnets of 255 hosts:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;public A segment &lt;code&gt;10.10.0.0/24&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;public B segment &lt;code&gt;10.10.1.0/24&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If you were using EU(Ireland) you could add a &lt;code&gt;public C&lt;/code&gt; segment:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;public C segment &lt;code&gt;10.10.2.0/24&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Within &lt;code&gt;10.10.0.0/21&lt;/code&gt; you can create up to 8 subnets of 254 hosts each (a, b, c, d, e, f, g, h) so it gives plenty of space for the public segment.&lt;/p&gt;
+&lt;h2 id=&quot;private-segment&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#private-segment&quot; aria-label=&quot;Anchor link for: private-segment&quot;&gt;🔗&lt;/a&gt;Private segment&lt;/h2&gt;
+&lt;p&gt;Same as the &lt;strong&gt;public&lt;/strong&gt; segment the &lt;strong&gt;private&lt;/strong&gt; segment is created based on the availability zones, with the main difference that segments are bigger (mask 21 - 2046 hosts), this is because  almost all the instances reside in the private segments.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;private A segment &lt;code&gt;10.10.8.0/21&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;private B segment &lt;code&gt;10.10.16.0/21&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;segments-based-on-the-availability-zones&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#segments-based-on-the-availability-zones&quot; aria-label=&quot;Anchor link for: segments-based-on-the-availability-zones&quot;&gt;🔗&lt;/a&gt;Segments based on the availability zones&lt;/h2&gt;
+&lt;p&gt;When you create the subnets you are available to chose a &lt;code&gt;zone&lt;/code&gt; or to chose &lt;code&gt;No preference&lt;/code&gt; the idea in this case of specifying a zone is that when doing &lt;a rel=&quot;external&quot; href=&quot;https://aws.amazon.com/autoscaling/&quot;&gt;autoscaling&lt;/a&gt; you can have more control and prevent in advance in case of a failure happens. For example you could create an Load balancer and attach 2 instances each in one zone (A, B) in case of a failure in zone A, you still having an instance in zone B so your application still up and running.&lt;/p&gt;
+&lt;h2 id=&quot;why-public-and-private-segments&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#why-public-and-private-segments&quot; aria-label=&quot;Anchor link for: why-public-and-private-segments&quot;&gt;🔗&lt;/a&gt;Why public and private segments&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Public&lt;/strong&gt; segments are the ones don&#39;t use a &lt;a rel=&quot;external&quot; href=&quot;http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/vpc-nat-gateway.html&quot;&gt;NAT gateway&lt;/a&gt; and need an &lt;a rel=&quot;external&quot; href=&quot;http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html&quot;&gt;elastic/public IP&lt;/a&gt; to be available to operate, therefore this segment is used for load balancer(ELB, HAproxy), vpn/bastion hosts or instances that need to be exposed and reached directly outside the VPN.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Private&lt;/strong&gt; segments require a NAT gateway and can not be reached from the outside, if you attach/allocate a public IP to an instance located within the private segment, it simple will not work.&lt;/p&gt;
+&lt;p&gt;Some of the benefits with this approach:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Inherit security from VPC (no need to create multiple security groups).&lt;/li&gt;
+&lt;li&gt;Less use of elastic IP&#39;s.&lt;/li&gt;
+&lt;li&gt;Common IP&#39;s for all outgoing requests.&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+</feed>

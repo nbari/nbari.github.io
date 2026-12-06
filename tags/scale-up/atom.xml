@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - scale up</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/scale-up/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-12-18T11:09:35+01:00</updated>
+    <id>https://nbari.com/tags/scale-up/atom.xml</id>
+    <entry xml:lang="en">
+        <title>scale</title>
+        <published>2016-12-18T11:09:35+01:00</published>
+        <updated>2016-12-18T11:09:35+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/scale/"/>
+        <id>https://nbari.com/scale/</id>
+        
+        <content type="html" xml:base="https://nbari.com/scale/">&lt;h2 id=&quot;scale-out-horizontal-scaling&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#scale-out-horizontal-scaling&quot; aria-label=&quot;Anchor link for: scale-out-horizontal-scaling&quot;&gt;🔗&lt;/a&gt;scale out (horizontal scaling)&lt;/h2&gt;
+&lt;p&gt;Refers to adding more servers with less processors and RAM. This is
+usually cheaper overall and can literally scale infinitely&lt;/p&gt;
+&lt;p&gt;Pros:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Much cheaper than scaling vertically&lt;/li&gt;
+&lt;li&gt;Easier to run fault-tolerance&lt;/li&gt;
+&lt;li&gt;Easy to upgrade&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Cons:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Bigger footprint in the Data Center&lt;/li&gt;
+&lt;li&gt;Higher utility cost (Electricity and cooling)&lt;/li&gt;
+&lt;li&gt;Possible need for more networking equipment (switches/routers)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;scale-in-vertical-scaling&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#scale-in-vertical-scaling&quot; aria-label=&quot;Anchor link for: scale-in-vertical-scaling&quot;&gt;🔗&lt;/a&gt;scale in (vertical scaling)&lt;/h2&gt;
+&lt;p&gt;Refers to adding more processors and RAM, buying a more expensive and robust
+server.&lt;/p&gt;
+&lt;p&gt;Pros:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Less power consumption than running multiple servers&lt;/li&gt;
+&lt;li&gt;Generally less challenging to implement&lt;/li&gt;
+&lt;li&gt;Uses less network hardware than scaling horizontally&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Cons:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Price&lt;/li&gt;
+&lt;li&gt;Greater risk of hardware failure causing bigger outages&lt;/li&gt;
+&lt;li&gt;Generally severe vendor lock-in and limited upgradeability in the future&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+</feed>

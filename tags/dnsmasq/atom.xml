@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - dnsmasq</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/dnsmasq/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-09-30T12:27:32+02:00</updated>
+    <id>https://nbari.com/tags/dnsmasq/atom.xml</id>
+    <entry xml:lang="en">
+        <title>dnsmasq</title>
+        <published>2016-09-30T12:27:32+02:00</published>
+        <updated>2016-09-30T12:27:32+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/dnsmasq/"/>
+        <id>https://nbari.com/dnsmasq/</id>
+        
+        <content type="html" xml:base="https://nbari.com/dnsmasq/">&lt;h1 id=&quot;dnsmasq-forwarding-zones&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#dnsmasq-forwarding-zones&quot; aria-label=&quot;Anchor link for: dnsmasq-forwarding-zones&quot;&gt;🔗&lt;/a&gt;dnsmasq forwarding zones&lt;/h1&gt;
+&lt;p&gt;If you are using &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Dnsmasq&quot;&gt;dnsmasq&lt;/a&gt;
+and need to forward a DNS zone to a specific DNS server,
+add this to your &lt;code&gt;/etc/dnsmasq.conf&lt;/code&gt;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;server=/test/10.10.0.4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;server=/sopas/10.20.0.4&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If you don&#39;t have the file &lt;code&gt;/etc/dnsmasq.conf&lt;/code&gt; check for directory
+&lt;code&gt;/etc/dnsmasq.d&lt;/code&gt; and there create a file named &lt;code&gt;/etc/dnsmasq.d/my-zones&lt;/code&gt;
+with the content of your zones&lt;/p&gt;
+&lt;p&gt;That means that requests made do &lt;code&gt;*.test&lt;/code&gt; will be forwarded to 10.10.0.4
+for &lt;code&gt;*.sopas&lt;/code&gt; to 10.20.0.4 and so on&lt;/p&gt;
+&lt;p&gt;In case you have the file &lt;code&gt;/etc/resolv.conf&lt;/code&gt; it probably contains a like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nameserver 127.0.0.1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;That means that you &quot;probably&quot; you are using dnsmasq.&lt;/p&gt;
+&lt;h2 id=&quot;dnsmasq-test&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#dnsmasq-test&quot; aria-label=&quot;Anchor link for: dnsmasq-test&quot;&gt;🔗&lt;/a&gt;dnsmasq --test&lt;/h2&gt;
+&lt;p&gt;To check configuration file(s) syntax, execute:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ dnsmasq --test&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;After doing this, you can test by doing a ping or dig, example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dig @127.0.0.1 my-app.test +short&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;assuming 127.0.0.1 is running dnsmasq&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;To test that your domain can be resolved from the specified DNS&#39;s:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dig @10.10.0.4 domain.test +short&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;A full &lt;code&gt;/etc/dnsmasq.conf&lt;/code&gt; example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# send &amp;#39;domain=home.lan&amp;#39; in DHCP response so that machines&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# configured through DHCP will come under &amp;#39;home.lan&amp;#39; domain.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;domain=home.lan&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# will not read /etc/resolv.conf to get upsteram nameservers&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;no-resolv&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Tells dnsmasq to forward anything with the domain of test to dns server 10.10.0.4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;server=/test/10.10.0.4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# upstream nameserver&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;server=4.2.2.2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;server=8.8.8.8&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Listen to requests only coming from the local machine&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;listen-address=127.0.0.1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# cache 1000 names&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cache-size=1000&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;find-the-conf-dir&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#find-the-conf-dir&quot; aria-label=&quot;Anchor link for: find-the-conf-dir&quot;&gt;🔗&lt;/a&gt;Find the &lt;code&gt;--conf-dir&lt;/code&gt;&lt;/h2&gt;
+&lt;p&gt;In some systems the &lt;code&gt;dnsmasq.conf&lt;/code&gt; in not located in &lt;code&gt;/etc/dnsmasq.conf&lt;/code&gt; to find
+what &lt;code&gt;--config-dir&lt;/code&gt; is used, you can try to do this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ps -ef | grep -i dnsmasq&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nbody    3655  1056  0 09:00 ?        00:00:00 /usr/sbin/dnsmasq --no-resolv --keep-in-foreground --no-hosts --bind-interfaces --pid-file=/var/run/NetworkManager/dnsmasq.pid --listen-address=127.0.1.1 --cache-size=0 --conf-file=/dev/null --proxy-dnssec --enable-dbus=org.freedesktop.NetworkManager.dnsmasq --conf-dir=/etc/NetworkManager/dnsmasq.d&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In this example the configuration directory is:  &lt;code&gt;--conf-dir=/etc/NetworkManager/dnsmasq.d&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;For getting the command line arguments passed to a running process this can be used:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ps -fp &amp;lt;pid&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or  if you have a &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Procfs&quot;&gt;procfs&lt;/a&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ cat /proc/&amp;lt;pid&amp;gt;/cmdline&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

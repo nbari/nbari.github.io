@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ipv6 tunnelbroker &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/ipv6-tunnelbroker/">
+    <meta property="og:url" content="https://nbari.com/ipv6-tunnelbroker/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ipv6 tunnelbroker">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">ipv6 tunnelbroker</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2016-12-01">December 01, 2016</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ipv6/">#ipv6</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/he/">#he</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/freebsd/">#freebsd</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+    <details class="post-toc">
+        <summary>Contents</summary>
+        <ul>
+            
+            <li>
+                <a href="https://nbari.com/ipv6-tunnelbroker/#6in4">6in4</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/ipv6-tunnelbroker/#seting-ip-on-freebsd">seting IP on FreeBSD</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/ipv6-tunnelbroker/#mac-os-x-setup">mac os X setup</a>
+                
+            </li>
+            
+        </ul>
+    </details>
+    
+
+    <div class="post-content">
+        <h1 id="6in4"><a class="zola-anchor" href="#6in4" aria-label="Anchor link for: 6in4">🔗</a>6in4</h1>
+<blockquote>
+<p>6in4 uses tunneling to encapsulate IPv6 traffic over explicitly-configured
+IPv4 links. The 6in4 traffic is sent over the IPv4 Internet inside IPv4 packets
+whose IP headers have the IP protocol number set to 41.
+https://en.wikipedia.org/wiki/6in4</p>
+</blockquote>
+<p><img src="/img/6in4.gif" alt="6in4" loading="lazy" decoding="async" /></p>
+<p>"6to4" is a tunneling method that is only interesting for reaching IPv6-only
+services. And 6to4 makes sense only if one has a public IPv4 address. As a rule,
+you only need to enable "6to4" if you want to access services that are only
+IPv6. http://www.elektronik-kompendium.de/sites/net/1904031.htm</p>
+<p>Create an account on https://tunnelbroker.net/</p>
+<h1 id="seting-ip-on-freebsd"><a class="zola-anchor" href="#seting-ip-on-freebsd" aria-label="Anchor link for: seting-ip-on-freebsd">🔗</a>seting IP on FreeBSD</h1>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>ifconfig gif0 create</span></span>
+<span class="giallo-l"><span>ifconfig gif0 tunnel 1.2.3.4 Y.Y.Y.Y</span></span>
+<span class="giallo-l"><span>ifconfig gif0 inet6 2001:470:1c:35e::2</span></span>
+<span class="giallo-l"><span>route -n add -inet6 default 2001:470:1c:35e::1</span></span>
+<span class="giallo-l"><span>ifconfig gif0 up</span></span></code></pre>
+<p>Where <code>Y.Y.Y.Y</code> is the Server IPv4 Address and <code>1.2.3.4</code> is your lan.</p>
+<h1 id="mac-os-x-setup"><a class="zola-anchor" href="#mac-os-x-setup" aria-label="Anchor link for: mac-os-x-setup">🔗</a>mac os X setup</h1>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>ifconfig gif0 create</span></span>
+<span class="giallo-l"><span>ifconfig gif0 tunnel 56.189.27.100 216.77.86.114</span></span>
+<span class="giallo-l"><span>ifconfig gif0 inet6 2001:470:6c:387::2 2001:470:6c:387::1 prefixlen 128</span></span>
+<span class="giallo-l"><span>route -n add -inet6 default 2001:470:6c:387::1</span></span></code></pre>
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/postgres/">postgres</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/ipv6-off/">ipv6 off</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

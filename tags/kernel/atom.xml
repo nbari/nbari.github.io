@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - kernel</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/kernel/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2021-09-05T20:44:01+02:00</updated>
+    <id>https://nbari.com/tags/kernel/atom.xml</id>
+    <entry xml:lang="en">
+        <title>DTrace</title>
+        <published>2021-09-05T20:44:01+02:00</published>
+        <updated>2021-09-05T20:44:01+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/dtrace/"/>
+        <id>https://nbari.com/dtrace/</id>
+        
+        <content type="html" xml:base="https://nbari.com/dtrace/">&lt;p&gt;To enable ensure kernel is compiled with:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;makeoptions     DEBUG=-g                # Build kernel with gdb(1) debug symbols&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;makeoptions     WITH_CTF=1              # Run ctfconvert(1) for DTrace support&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;options         KDTRACE_FRAME           # Ensure frames are compiled in&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;options         KDTRACE_HOOKS           # Kernel DTrace hooks&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;options         DDB_CTF                 # Kernel ELF linker loads CTF data&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Build kernel, reboot:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;kldload dtraceall&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To check for example &lt;code&gt;redis-server&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dtrace -x ustackframes=100 -n &amp;#39;profile-197 /execname == &amp;quot;redis-server&amp;quot; &amp;amp;&amp;amp; arg1/ {@[ustack()] = count(); } tick-60s { exit(0); }&amp;#39; -o out.stacks&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;if you do a &lt;code&gt;dtrace -l&lt;/code&gt; will find:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;47296    profile    profile-197&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;47297    profile    tick-60s&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;47298    profile    tick-10s&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;47299    profile    profile-99&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;arg1&lt;/code&gt; is for user land, &lt;code&gt;arg0&lt;/code&gt; for the kernel.&lt;/p&gt;
+&lt;p&gt;To sample the kernel:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dtrace -x stackframes=100 -n &amp;#39;profile-197 /arg0/ { @[stack()] = count(); } tick-60s { exit(0); }&amp;#39; -o out.stacks&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;to create a flame graph:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;git clone https://github.com/brendangregg/FlameGraph&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cd FlameGraph&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;./stackcollapse.pl out.stacks &amp;gt; out.folded&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;./flamegraph.pl out.folded &amp;gt; out.svg&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Check https://www.brendangregg.com/FlameGraphs/cpuflamegraphs.html&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>kld_list</title>
+        <published>2018-06-15T09:46:25+02:00</published>
+        <updated>2018-06-15T09:46:25+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/kld-list/"/>
+        <id>https://nbari.com/kld-list/</id>
+        
+        <content type="html" xml:base="https://nbari.com/kld-list/">&lt;p&gt;To load kernel modules after local disks are mounted add this to &lt;code&gt;/etc/rc.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;kld_list=&amp;quot;fuse&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;in this case module fuse will be loaded&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+        
+    </entry>
+</feed>

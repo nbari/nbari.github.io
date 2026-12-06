@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - find</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/find/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-03-12T20:41:19+01:00</updated>
+    <id>https://nbari.com/tags/find/atom.xml</id>
+    <entry xml:lang="en">
+        <title>ssh permissions are too open</title>
+        <published>2018-03-12T20:41:19+01:00</published>
+        <updated>2018-03-12T20:41:19+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ssh-permissions-are-too-open/"/>
+        <id>https://nbari.com/ssh-permissions-are-too-open/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ssh-permissions-are-too-open/">&lt;p&gt;To set mode &lt;code&gt;0400&lt;/code&gt; to all your ssh keys:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ find ~/.ssh/* -type f -name &amp;quot;id*&amp;quot; -not -iname &amp;quot;*.pub&amp;quot; -exec chmod 0400 {} \+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Find and replace recursive</title>
+        <published>2018-01-17T10:08:38+01:00</published>
+        <updated>2018-01-17T10:08:38+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/find-and-replace-recursive/"/>
+        <id>https://nbari.com/find-and-replace-recursive/</id>
+        
+        <content type="html" xml:base="https://nbari.com/find-and-replace-recursive/">&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; Do not run this command on a folder including a git repo - changes to
+.git could corrupt your get index.&lt;/p&gt;
+&lt;p&gt;For example to replace an IP on multiple files:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;find /tmp/path -type f -exec sed -i &amp;#39;&amp;#39; &amp;#39;s/193.111.141.1/82.14.220.137/g&amp;#39; {} +&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Multiple AMI&#39;s&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;find . -type f -name &amp;quot;variables.tf&amp;quot; -exec sed -i &amp;#39;s/ami-0e4168a4236171887/ami-00bec4c01ec9355e2/g&amp;#39; {} +&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;On BSD, MAC by passing an empty string to sed&#39;s -i args will create no backup&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;perl-pi-e&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#perl-pi-e&quot; aria-label=&quot;Anchor link for: perl-pi-e&quot;&gt;🔗&lt;/a&gt;perl -pi -e&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;perl -pi -e &amp;#39;s/replace_this/with_this/&amp;#39; files-*&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This is useful when you don&#39;t want to change the file ending like in &lt;code&gt;sed&lt;/code&gt; that
+adds an &lt;code&gt;\n&lt;/code&gt; ad the end of the file&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

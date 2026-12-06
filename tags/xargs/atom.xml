@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - xargs</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/xargs/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-04-26T15:18:01+02:00</updated>
+    <id>https://nbari.com/tags/xargs/atom.xml</id>
+    <entry xml:lang="en">
+        <title>parallel xargs</title>
+        <published>2018-04-26T15:18:01+02:00</published>
+        <updated>2018-04-26T15:18:01+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/parallel-xargs/"/>
+        <id>https://nbari.com/parallel-xargs/</id>
+        
+        <content type="html" xml:base="https://nbari.com/parallel-xargs/">&lt;p&gt;To run a script in parallel using  &lt;code&gt;xargs&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;printf %d\\n {0..9} | xargs -n 1 -P8 sleep&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In this case sleep is going to be call 8 times &lt;code&gt;(-P8)&lt;/code&gt; using has the input an
+int from 0 to 9.&lt;/p&gt;
+&lt;p&gt;From the man:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-P maxprocs&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Parallel mode: run at most maxprocs invocations of utility at once.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

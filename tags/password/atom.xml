@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - password</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/password/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2021-04-14T17:03:59+02:00</updated>
+    <id>https://nbari.com/tags/password/atom.xml</id>
+    <entry xml:lang="en">
+        <title>ssh only password</title>
+        <published>2021-04-14T17:03:59+02:00</published>
+        <updated>2021-04-14T17:03:59+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ssh-only-password/"/>
+        <id>https://nbari.com/ssh-only-password/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ssh-only-password/">&lt;p&gt;When using &lt;code&gt;ssh&lt;/code&gt; if you only need to use password (no keys):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ssh -o PreferredAuthentications=password -o PubkeyAuthentication=no &amp;lt;host&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>urandom</title>
+        <published>2017-03-08T15:04:59+01:00</published>
+        <updated>2017-03-08T15:04:59+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/urandom/"/>
+        <id>https://nbari.com/urandom/</id>
+        
+        <content type="html" xml:base="https://nbari.com/urandom/">&lt;h1 id=&quot;dev-urandom&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#dev-urandom&quot; aria-label=&quot;Anchor link for: dev-urandom&quot;&gt;🔗&lt;/a&gt;/dev/urandom&lt;/h1&gt;
+&lt;p&gt;To generate a random string/password of 32 chars using &lt;code&gt;/dev/urandom&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ base64 /dev/urandom | head -c 32&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

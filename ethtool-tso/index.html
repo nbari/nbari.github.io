@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ethtool tso offloading &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/ethtool-tso/">
+    <meta property="og:url" content="https://nbari.com/ethtool-tso/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ethtool tso offloading">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">ethtool tso offloading</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2025-03-07">March 07, 2025</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>If you are experiencing slow network performance on a Linux server, it might be
+due to offloading features of the network card. Offloading is a technique used
+by network cards to offload the processing of network traffic from the CPU to
+the network card. This can improve performance by reducing the load on the CPU,
+but it can also cause problems if the network card is not properly configured.</p>
+<p>To check the current offloading settings of a network card, you can use:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ethool</span><span class="z-7"> -k eth0</span></span></code></pre>
+<p>To disable offloading features, you can use:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ethtool</span><span class="z-7"> -K eth1 tso off gso off gro off</span></span></code></pre>
+<p>To enable them again, you can use:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ethtool</span><span class="z-7"> -K eth1 tso on gso on gro on</span></span></code></pre>
+<p>For example, this is the output of <code>iperf3</code> with offloading enabled:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>-----------------------------------------------------------</span></span>
+<span class="giallo-l"><span>[ ID] Interval           Transfer     Bitrate</span></span>
+<span class="giallo-l"><span>[  5]   0.00-1.00   sec  83.4 MBytes   700 Mbits/sec</span></span>
+<span class="giallo-l"><span>[  5]   1.00-2.00   sec  82.5 MBytes   692 Mbits/sec</span></span>
+<span class="giallo-l"><span>[  5]   2.00-3.00   sec  82.5 MBytes   692 Mbits/sec</span></span>
+<span class="giallo-l"><span>[  5]   3.00-4.00   sec  82.5 MBytes   692 Mbits/sec</span></span>
+<span class="giallo-l"><span>[  5]   4.00-5.00   sec  82.5 MBytes   692 Mbits/sec</span></span>
+<span class="giallo-l"><span>[  5]   5.00-6.00   sec  82.6 MBytes   693 Mbits/sec</span></span>
+<span class="giallo-l"><span>[  5]   6.00-7.00   sec  82.5 MBytes   692 Mbits/sec</span></span>
+<span class="giallo-l"><span>[  5]   7.00-8.00   sec  82.5 MBytes   692 Mbits/sec</span></span>
+<span class="giallo-l"><span>[  5]   8.00-9.00   sec  82.5 MBytes   692 Mbits/sec</span></span>
+<span class="giallo-l"><span>[  5]   9.00-10.00  sec  82.4 MBytes   691 Mbits/sec</span></span>
+<span class="giallo-l"><span>[  5]  10.00-10.00  sec   191 KBytes   691 Mbits/sec</span></span>
+<span class="giallo-l"><span>- - - - - - - - - - - - - - - - - - - - - - - - -</span></span>
+<span class="giallo-l"><span>[ ID] Interval           Transfer     Bitrate</span></span>
+<span class="giallo-l"><span>[  5]   0.00-10.00  sec   826 MBytes   693 Mbits/sec                  receiver</span></span>
+<span class="giallo-l"><span>-----------------------------------------------------------</span></span>
+<span class="giallo-l"><span>Server listening on 5201 (test #3)</span></span>
+<span class="giallo-l"></span></code></pre>
+<p>And after disabling offloading:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>[ ID] Interval           Transfer     Bitrate         Retr  Cwnd</span></span>
+<span class="giallo-l"><span>[  5]   0.00-1.00   sec   113 MBytes   948 Mbits/sec    0    379 KBytes</span></span>
+<span class="giallo-l"><span>[  5]   1.00-2.00   sec   113 MBytes   945 Mbits/sec    0    379 KBytes</span></span>
+<span class="giallo-l"><span>[  5]   2.00-3.00   sec   112 MBytes   942 Mbits/sec    0    397 KBytes</span></span>
+<span class="giallo-l"><span>[  5]   3.00-4.00   sec   112 MBytes   942 Mbits/sec    0    414 KBytes</span></span>
+<span class="giallo-l"><span>[  5]   4.00-5.00   sec   112 MBytes   939 Mbits/sec    0    414 KBytes</span></span>
+<span class="giallo-l"><span>[  5]   5.00-6.00   sec   112 MBytes   941 Mbits/sec    0    414 KBytes</span></span>
+<span class="giallo-l"><span>[  5]   6.00-7.00   sec   112 MBytes   943 Mbits/sec    0    414 KBytes</span></span>
+<span class="giallo-l"><span>[  5]   7.00-8.00   sec   112 MBytes   941 Mbits/sec    0    414 KBytes</span></span>
+<span class="giallo-l"><span>[  5]   8.00-9.00   sec   112 MBytes   942 Mbits/sec    0    414 KBytes</span></span>
+<span class="giallo-l"><span>[  5]   9.00-10.00  sec   112 MBytes   939 Mbits/sec    0    414 KBytes</span></span>
+<span class="giallo-l"><span>- - - - - - - - - - - - - - - - - - - - - - - - -</span></span>
+<span class="giallo-l"><span>[ ID] Interval           Transfer     Bitrate         Retr</span></span>
+<span class="giallo-l"><span>[  5]   0.00-10.00  sec  1.10 GBytes   942 Mbits/sec    0             sender</span></span>
+<span class="giallo-l"><span>[  5]   0.00-10.00  sec  1.10 GBytes   941 Mbits/sec                  receiver</span></span></code></pre>
+<p>if you disable offloading you may notice more CPU usage, but the network performance should be better.</p>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/pdf-merge/">pdf merge</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/dropbox/">dropbox-cli No module named &#39;gi&#39;</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

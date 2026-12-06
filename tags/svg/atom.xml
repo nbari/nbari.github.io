@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - svg</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/svg/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2019-09-15T17:50:26+02:00</updated>
+    <id>https://nbari.com/tags/svg/atom.xml</id>
+    <entry xml:lang="en">
+        <title>convert svg</title>
+        <published>2019-09-15T17:50:26+02:00</published>
+        <updated>2019-09-15T17:50:26+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/convert-svg/"/>
+        <id>https://nbari.com/convert-svg/</id>
+        
+        <content type="html" xml:base="https://nbari.com/convert-svg/">&lt;p&gt;Convert &lt;code&gt;svg&lt;/code&gt; to &lt;code&gt;png&lt;/code&gt; having transparent background:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ convert -background none -density 1200 in.svg out.png&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;brew install imagemagick librsvg&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+        
+    </entry>
+</feed>

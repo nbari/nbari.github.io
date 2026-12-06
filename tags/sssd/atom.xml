@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - sssd</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/sssd/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-02-21T15:38:30+01:00</updated>
+    <id>https://nbari.com/tags/sssd/atom.xml</id>
+    <entry xml:lang="en">
+        <title>ldap_auth_disable_tls_never_use_in_production</title>
+        <published>2018-02-21T15:38:30+01:00</published>
+        <updated>2018-02-21T15:38:30+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ldap-auth-disable-tls-never-use-in-production/"/>
+        <id>https://nbari.com/ldap-auth-disable-tls-never-use-in-production/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ldap-auth-disable-tls-never-use-in-production/">&lt;p&gt;To use &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/System_Security_Services_Daemon&quot;&gt;sssd&lt;/a&gt;
+disabling TLS ( sssd doesn&#39;t work without TLS but there is this undocumented
+option you can use ):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ldap_auth_disable_tls_never_use_in_production = true&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In case you get this error:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Attribute &amp;#39;ldap_auth_disable_tls_never_use_in_production&amp;#39; is not allowed in section&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Try running this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;authconfig --enablemkhomedir --enablesssdauth --updateall&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;enablemkhomedir&lt;/code&gt; is a plus&lt;/p&gt;
+&lt;p&gt;If when running &lt;code&gt;authconfig&lt;/code&gt; your &lt;code&gt;/etc/sssd/sssd.conf&lt;/code&gt; gets overwritten, set to
+no this options:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;USELDAP=no&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;USELDAPAUTH=no&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

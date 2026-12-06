@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeBSD dedibox setup &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/freebsd-zfs-dedibox/">
+    <meta property="og:url" content="https://nbari.com/freebsd-zfs-dedibox/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="FreeBSD dedibox setup">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">FreeBSD dedibox setup</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2022-08-27">August 27, 2022</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/freebsd/">#freebsd</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/zfs/">#zfs</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/dedibox/">#dedibox</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>Boot server in rescue mode and select FreeBSD rescue image, after login fetch sources:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span># cd /tmp</span></span>
+<span class="giallo-l"><span># fetch http://ftp.freebsd.org/pub/FreeBSD/releases/amd64/13.1-RELEASE/base.txz</span></span>
+<span class="giallo-l"><span># fetch http://ftp.freebsd.org/pub/FreeBSD/releases/amd64/13.1-RELEASE/kernel.txz</span></span></code></pre>
+<p>Destroy existing partitions, for example:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>gpart destroy -F ada0</span></span></code></pre>
+<p>Install using something like this:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-1 z-i">#!/bin/sh</span></span>
+<span class="giallo-l"><span>PASSWORD</span><span class="z-3">=</span><span class="z-7">fabrik</span></span>
+<span class="giallo-l"><span>USER</span><span class="z-3">=</span><span class="z-7">devops</span></span>
+<span class="giallo-l"><span>ZPOOL</span><span class="z-3">=</span><span class="z-7">zroot</span></span>
+<span class="giallo-l"><span>mddev</span><span class="z-3">=</span><span class="z-7">ada0</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12">gpart</span><span class="z-7"> create -s gpt</span><span class="z-3"> ${</span><span>mddev</span><span class="z-3">}</span></span>
+<span class="giallo-l"><span class="z-12">gpart</span><span class="z-7"> add -a 4k -s 512k -t freebsd-boot</span><span class="z-3"> ${</span><span>mddev</span><span class="z-3">}</span></span>
+<span class="giallo-l"><span class="z-12">gpart</span><span class="z-7"> bootcode -b /boot/pmbr -p /boot/gptzfsboot -i</span><span class="z-10"> 1</span><span class="z-3"> ${</span><span>mddev</span><span class="z-3">}</span></span>
+<span class="giallo-l"><span class="z-12">gpart</span><span class="z-7"> add -a 1m -t freebsd-zfs -l disk0</span><span class="z-3"> ${</span><span>mddev</span><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12">sysctl</span><span class="z-7"> vfs.zfs.min_auto_ashift=</span><span class="z-10">12</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-2">set</span><span class="z-7"> -v</span></span>
+<span class="giallo-l"><span class="z-12">zpool</span><span class="z-7"> create -o cachefile=/tmp/</span><span class="z-3">${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">.cache -o altroot=/mnt -o autoexpand=on -O compress=lz4 -O atime=off</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7"> /dev/gpt/disk0</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -V 1G -o org.freebsd:swap=on -o checksum=off -o compression=off -o dedup=off -o sync=disabled -o primarycache=none</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/swap</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o mountpoint=none</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/ROOT</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o mountpoint=/</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/ROOT/default</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o mountpoint=/tmp -o exec=off -o setuid=off</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/tmp</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o mountpoint=/usr -o canmount=off</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/usr</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o exec=off -o setuid=off -o compression=lz4</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/usr/doc</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/usr/home</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/usr/obj</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/usr/local</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o setuid=off -o compression=lz4</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/usr/ports</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o setuid=off -o compression=off</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/usr/ports/distfiles</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o setuid=off -o compression=off</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/usr/ports/packages</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o exec=off -o setuid=off -o compression=lz4</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/usr/src</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o mountpoint=/var -o canmount=off</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/var</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o exec=off -o setuid=off</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/var/audit</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o exec=off -o setuid=off -o compression=lz4</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/var/crash</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/var/db</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o setuid=off -o compression=lz4</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/var/db/pkg</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o exec=off -o setuid=off -o compression=lz4</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/var/log</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o exec=off -o setuid=off -o readonly=on</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/var/empty</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o atime=on -o exec=off -o setuid=off -o compression=gzip</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/var/mail</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/var/spool</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o exec=off -o setuid=off -o compression=gzip</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/var/spool/clientmqueue</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o setuid=off -o compression=lz4</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/var/tmp</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/var/ports</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o mountpoint=/jails</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/jails</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/jails/base</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create -o exec=off -o setuid=off</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/jails/base/tmp</span></span>
+<span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> set quota=10G</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/jails/base</span></span>
+<span class="giallo-l"><span class="z-12">zpool</span><span class="z-7"> set bootfs=</span><span class="z-3">${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">/ROOT/default</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12">/usr/bin/tar</span><span class="z-7"> -C /mnt -x -f /tmp/base.txz</span></span>
+<span class="giallo-l"><span class="z-12">/usr/bin/tar</span><span class="z-7"> -C /mnt -x -f /tmp/kernel.txz</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12">chroot</span><span class="z-7"> /mnt pw useradd</span><span class="z-3"> ${</span><span>USER</span><span class="z-3">}</span><span class="z-7"> -m -G wheel -s /bin/csh -h</span><span class="z-10"> 0</span><span class="z-3"> &lt;&lt;EOP</span></span>
+<span class="giallo-l"><span class="z-3">${</span><span>PASSWORD</span><span class="z-3">}</span></span>
+<span class="giallo-l"><span class="z-3">EOP</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12">touch</span><span class="z-7"> /mnt/etc/fstab</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-1 z-i"># /boot/loader.conf</span></span>
+<span class="giallo-l"><span class="z-12">cat</span><span class="z-3"> &lt;&lt; EOF &gt;</span><span class="z-7"> /mnt/boot/loader.conf</span></span>
+<span class="giallo-l"><span class="z-7">autoboot_delay=&quot;-1&quot;</span></span>
+<span class="giallo-l"><span class="z-7">beastie_disable=&quot;YES&quot;</span></span>
+<span class="giallo-l"><span class="z-7">boot_multicons=&quot;YES&quot;</span></span>
+<span class="giallo-l"><span class="z-7">console=&quot;comconsole,vidconsole&quot;</span></span>
+<span class="giallo-l"><span class="z-7">hw.broken_txfifo=&quot;1&quot;</span></span>
+<span class="giallo-l"><span class="z-7">hw.memtest.test=&quot;0&quot;</span></span>
+<span class="giallo-l"><span class="z-7">hw.vtnet.mq_disable=&quot;1&quot;</span></span>
+<span class="giallo-l"><span class="z-7">kern.geom.label.disk_ident.enable=&quot;0&quot;</span></span>
+<span class="giallo-l"><span class="z-7">kern.geom.label.gptid.enable=&quot;0&quot;</span></span>
+<span class="giallo-l"><span class="z-7">zfs_load=&quot;YES&quot;</span></span>
+<span class="giallo-l"><span class="z-3">EOF</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-1 z-i"># /etc/rc.conf</span></span>
+<span class="giallo-l"><span class="z-12">cat</span><span class="z-3"> &lt;&lt; EOF &gt;</span><span class="z-7"> /mnt/etc/rc.conf</span></span>
+<span class="giallo-l"><span class="z-7">zfs_enable=&quot;YES&quot;</span></span>
+<span class="giallo-l"><span class="z-7">gateway_enable=&quot;YES&quot;</span></span>
+<span class="giallo-l"><span class="z-7">hostname=&quot;fabrik&quot; # change to your desired hostname</span></span>
+<span class="giallo-l"><span class="z-7">ifconfig_DEFAULT=&quot;SYNCDHCP&quot;</span></span>
+<span class="giallo-l"><span class="z-7">clear_tmp_enable=&quot;YES&quot;</span></span>
+<span class="giallo-l"><span class="z-7">dumpdev=&quot;NO&quot;</span></span>
+<span class="giallo-l"><span class="z-7">ntpd_enable=&quot;YES&quot;</span></span>
+<span class="giallo-l"><span class="z-7">ntpd_sync_on_start=&quot;YES&quot;</span></span>
+<span class="giallo-l"><span class="z-7">sendmail_enable=&quot;NONE&quot;</span></span>
+<span class="giallo-l"><span class="z-7">sshd_enable=&quot;YES&quot;</span></span>
+<span class="giallo-l"><span class="z-7">syslogd_flags=&quot;-ssC&quot;</span></span>
+<span class="giallo-l"><span class="z-3">EOF</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12">cp</span><span class="z-7"> /tmp/</span><span class="z-3">${</span><span>ZPOOL</span><span class="z-3">}</span><span class="z-7">.cache /mnt/boot/zfs/zpool.cache</span></span>
+<span class="giallo-l"><span class="z-12">zpool</span><span class="z-7"> export</span><span class="z-3"> ${</span><span>ZPOOL</span><span class="z-3">}</span></span></code></pre>
+<p>Reboot and in the https://panel.op-net.com/ set server back to boot in normal mode</p>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/mi-nas/">mi 360 2K (NAS)</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/vm-bhyve-inuc/">vm-bhyve inuc</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

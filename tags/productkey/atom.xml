@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - productkey</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/productkey/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-04-26T15:45:05+02:00</updated>
+    <id>https://nbari.com/tags/productkey/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Find Windows Product Key</title>
+        <published>2018-04-26T15:45:05+02:00</published>
+        <updated>2018-04-26T15:45:05+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/find-windows-product-key/"/>
+        <id>https://nbari.com/find-windows-product-key/</id>
+        
+        <content type="html" xml:base="https://nbari.com/find-windows-product-key/">&lt;p&gt;To retrive the windows product key you can run this within a windows power
+shell:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;PS C:\Users\Monkey&amp;gt; (Get-WmiObject -query &amp;#39;select * from SoftwareLicensingService&amp;#39;).OA3xOriginalProductKey&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;xxxxx-xxxxx-xxxxx-xxxxx-xxxxx&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

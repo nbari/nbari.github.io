@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - 5242</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/5242/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-11-16T17:21:16+01:00</updated>
+    <id>https://nbari.com/tags/5242/atom.xml</id>
+    <entry xml:lang="en">
+        <title>rsyslog 2 syslog-ng</title>
+        <published>2017-11-16T17:21:16+01:00</published>
+        <updated>2017-11-16T17:21:16+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/rsyslog2syslog-ng/"/>
+        <id>https://nbari.com/rsyslog2syslog-ng/</id>
+        
+        <content type="html" xml:base="https://nbari.com/rsyslog2syslog-ng/">&lt;p&gt;To forward all logs from &lt;code&gt;rsyslog&lt;/code&gt; to &lt;code&gt;syslog-ng&lt;/code&gt;, add at the end of file &lt;code&gt;/etc/rsyslog.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;*.* @@(o)log.server.tld:601;RSYSLOG_SyslogProtocol23Format&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;@@&lt;/code&gt; is for sending logs via TCP on port 601&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;(o)&lt;/code&gt; configures proper framing&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;&lt;code&gt;RSYSLOG_SyslogProtocol23Format&lt;/code&gt; adds the RFC5424 template&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Using the RFC5424 syslog protocol with plain TCP between rsyslog and syslog-ng: https://www.balabit.com/blog/using-rfc5424-syslog-protocol-plain-tcp-rsyslog-syslog-ng/&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

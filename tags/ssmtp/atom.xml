@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - ssmtp</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/ssmtp/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2021-05-22T19:49:23+02:00</updated>
+    <id>https://nbari.com/tags/ssmtp/atom.xml</id>
+    <entry xml:lang="en">
+        <title>mail.rc</title>
+        <published>2021-05-22T19:49:23+02:00</published>
+        <updated>2021-05-22T19:49:23+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mail-rc/"/>
+        <id>https://nbari.com/mail-rc/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mail-rc/">&lt;p&gt;When using AWS SES if trying to send mail to root you could get something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;554 Transaction failed: Missiong final &amp;#39;@domain&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;AWS requires that the FROM and TO have a @domain so need to modify
+&lt;code&gt;/etc/mail.rc&lt;/code&gt; and add the alias like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;alias root root&amp;lt;root@your.tld&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

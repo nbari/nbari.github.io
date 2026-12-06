@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - set</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/set/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-08-11T11:28:20+02:00</updated>
+    <id>https://nbari.com/tags/set/atom.xml</id>
+    <entry xml:lang="en">
+        <title>/bin/sh shell set</title>
+        <published>2016-08-11T11:28:20+02:00</published>
+        <updated>2016-08-11T11:28:20+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/shell-set/"/>
+        <id>https://nbari.com/shell-set/</id>
+        
+        <content type="html" xml:base="https://nbari.com/shell-set/">&lt;p&gt;The Bourne shell (sh) is a shell, or command-line interpreter, for computer operating systems.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;The Bourne shell was the default shell for Unix Version 7. Most Unix-like
+systems continue to have /bin/sh—which will be the Bourne shell, or a symbolic
+link or hard link to a compatible shell even when other shells are used by most
+users. https://en.wikipedia.org/wiki/Bourne_shell&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&quot;set-options&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#set-options&quot; aria-label=&quot;Anchor link for: set-options&quot;&gt;🔗&lt;/a&gt;set options&lt;/h1&gt;
+&lt;p&gt;In &lt;strong&gt;sh&lt;/strong&gt;, the set built-in command has the following options:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;option&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;--&lt;/td&gt;&lt;td&gt;An option of a double-dash (&quot;--&quot;) signifies the end of an option list. This is primarily useful when values listed after the options will start with a dash themselves.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-a&lt;/td&gt;&lt;td&gt;Mark variables which are modified or created for &quot;export&quot;; environment variables set in this way will be passed on to the environments of any subsequent commands.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-e&lt;/td&gt;&lt;td&gt;Exit immediately if a command exits with a non-zero exit status.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-f&lt;/td&gt;&lt;td&gt;Disable file name generation (globbing).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-h&lt;/td&gt;&lt;td&gt;Locate and remember function commands as functions are defined (function commands are normally located when the function is executed).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-n&lt;/td&gt;&lt;td&gt;Read commands but do not execute them.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-t&lt;/td&gt;&lt;td&gt;Exit after reading and executing one command.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-u&lt;/td&gt;&lt;td&gt;Treat unset variables as an error when substituting.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-v&lt;/td&gt;&lt;td&gt;Print shell input lines as they are read.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-x&lt;/td&gt;&lt;td&gt;Print commands and their arguments as they are executed.&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Using &lt;code&gt;+&lt;/code&gt; rather than &lt;code&gt;-&lt;/code&gt; causes these flags to be turned off.&lt;/p&gt;
+&lt;p&gt;Example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#!/bin/sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -e&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -x&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;test&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -eq&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;echo&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;never printed&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

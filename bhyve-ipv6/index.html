@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhyve + IPv6 &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/bhyve-ipv6/">
+    <meta property="og:url" content="https://nbari.com/bhyve-ipv6/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Bhyve + IPv6">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">Bhyve + IPv6</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-10-20">October 20, 2017</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>bhyve + ipv6</p>
+<p>This is how to set assign IPv6 addresses to guest within
+<a rel="external" href="http://bhyve.org/">bhyve</a> on a server with one single network card, the trick
+to make this to work is to assign the/handle the IPs within the bridge in
+<code>auto_linklocal</code> mode.</p>
+<p>The <code>rc.conf</code> file:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span>ifconfig_igb0</span><span class="z-3">=&quot;</span><span class="z-7">inet X.X.X.X netmask 255.255.255.XXX</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>defaultrouter</span><span class="z-3">=&quot;</span><span class="z-7">X.X.X.X</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>gateway_enable</span><span class="z-3">=&quot;</span><span class="z-7">YES</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>ipv6_activate_all_interfaces</span><span class="z-3">=&quot;</span><span class="z-7">YES</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>ipv6_defaultrouter</span><span class="z-3">=&quot;</span><span class="z-7">fe80::1%bridge0</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>ipv6_gateway_enable</span><span class="z-3">=&quot;</span><span class="z-7">YES</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>cloned_interfaces</span><span class="z-3">=&quot;</span><span class="z-7">bridge0 tap0</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>autobridge_interfaces</span><span class="z-3">=&quot;</span><span class="z-7">bridge0</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>autobridge_bridge0</span><span class="z-3">=&quot;</span><span class="z-7">tap* igb0</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>ifconfig_bridge0</span><span class="z-3">=&quot;</span><span class="z-7">addm igb0 addm tap0 up description bhyve</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>ifconfig_bridge0_ipv6</span><span class="z-3">=&quot;</span><span class="z-7">inet6 2a01:4f8:350:84ec::1 prefixlen 64 auto_linklocal</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>rtadvd_enable</span><span class="z-3">=&quot;</span><span class="z-7">YES</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>rtadvd_interfaces</span><span class="z-3">=&quot;</span><span class="z-7">bridge0</span><span class="z-3">&quot;</span></span></code></pre>
+<p>The <code>rtadvd.conf</code> file:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">bridge0:\</span></span>
+<span class="giallo-l"><span class="z-7">    :addr=</span><span class="z-3">&quot;</span><span class="z-7">2a01:4f8:350:84ec::</span><span class="z-3">&quot;</span><span class="z-7">:prefixlen#64:</span><span>\</span></span>
+<span class="giallo-l"><span class="z-7">    :rdnss=</span><span class="z-3">&quot;</span><span class="z-7">2a01:4f8:350:84ec::1</span><span class="z-3">&quot;</span><span class="z-7">:</span><span>\</span></span>
+<span class="giallo-l"><span class="z-7">    :dnssl=</span><span class="z-3">&quot;</span><span class="z-7">nbari.com</span><span class="z-3">&quot;</span><span class="z-7">:</span></span></code></pre>
+<p>By doing this, the bhyve guest VM's can ping the main host, and use local
+services like unbound for DNS resolution.</p>
+<p>In the logs you will notice something like this:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>bridge0: IPv6 addresses on igb0 have been removed before adding it as a member to prevent IPv6 address scope violation.</span></span></code></pre>
+<p>This can be avoided by using:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>sysctl net.link.bridge.allow_llz_overlap=1</span></span></code></pre>
+<p>But will cause in terms that the guests may get an IP but not the router gateway.</p>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/netstat-bytes-in-out/">netstat Bytes in Out</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/plex-jail/">Plex within a FreeBSD jail</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

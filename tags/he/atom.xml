@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - he</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/he/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-12-01T16:50:30+01:00</updated>
+    <id>https://nbari.com/tags/he/atom.xml</id>
+    <entry xml:lang="en">
+        <title>ipv6 tunnelbroker</title>
+        <published>2016-12-01T16:50:30+01:00</published>
+        <updated>2016-12-01T16:50:30+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ipv6-tunnelbroker/"/>
+        <id>https://nbari.com/ipv6-tunnelbroker/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ipv6-tunnelbroker/">&lt;h1 id=&quot;6in4&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#6in4&quot; aria-label=&quot;Anchor link for: 6in4&quot;&gt;🔗&lt;/a&gt;6in4&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;6in4 uses tunneling to encapsulate IPv6 traffic over explicitly-configured
+IPv4 links. The 6in4 traffic is sent over the IPv4 Internet inside IPv4 packets
+whose IP headers have the IP protocol number set to 41.
+https://en.wikipedia.org/wiki/6in4&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;img src=&quot;/img/6in4.gif&quot; alt=&quot;6in4&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&quot;6to4&quot; is a tunneling method that is only interesting for reaching IPv6-only
+services. And 6to4 makes sense only if one has a public IPv4 address. As a rule,
+you only need to enable &quot;6to4&quot; if you want to access services that are only
+IPv6. http://www.elektronik-kompendium.de/sites/net/1904031.htm&lt;/p&gt;
+&lt;p&gt;Create an account on https://tunnelbroker.net/&lt;/p&gt;
+&lt;h1 id=&quot;seting-ip-on-freebsd&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#seting-ip-on-freebsd&quot; aria-label=&quot;Anchor link for: seting-ip-on-freebsd&quot;&gt;🔗&lt;/a&gt;seting IP on FreeBSD&lt;/h1&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 create&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 tunnel 1.2.3.4 Y.Y.Y.Y&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 inet6 2001:470:1c:35e::2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;route -n add -inet6 default 2001:470:1c:35e::1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 up&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Where &lt;code&gt;Y.Y.Y.Y&lt;/code&gt; is the Server IPv4 Address and &lt;code&gt;1.2.3.4&lt;/code&gt; is your lan.&lt;/p&gt;
+&lt;h1 id=&quot;mac-os-x-setup&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#mac-os-x-setup&quot; aria-label=&quot;Anchor link for: mac-os-x-setup&quot;&gt;🔗&lt;/a&gt;mac os X setup&lt;/h1&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 create&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 tunnel 56.189.27.100 216.77.86.114&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig gif0 inet6 2001:470:6c:387::2 2001:470:6c:387::1 prefixlen 128&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;route -n add -inet6 default 2001:470:6c:387::1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

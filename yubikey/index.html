@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>yubikey &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/yubikey/">
+    <meta property="og:url" content="https://nbari.com/yubikey/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="yubikey">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">yubikey</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2022-05-28">May 28, 2022</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/gpg/">#gpg</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/yubico/">#Yubico</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/yubikey/">#yubikey</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>Install ykman:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">brew</span><span class="z-7"> install ykman</span></span></code></pre>
+<p>Configure your 2 slot for static password:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ykman</span><span class="z-7"> otp static</span><span class="z-10"> 2</span><span class="z-7"> --keyboard-layout US</span></span></code></pre>
+<p>This will prompt you to enter the password you want to store in the slot but default adding the enter key at the end of the password. If you want to avoid that just add <code>--no-enter</code> flag, for example you can use:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ykman</span><span class="z-7"> otp static</span><span class="z-10"> 2</span><span class="z-7"> --keyboard-layout US</span><span class="z-3"> &quot;</span><span class="z-7">your password</span><span class="z-3">&quot;</span><span class="z-7"> --no-enter</span></span></code></pre>
+<blockquote>
+<p>The <code>--keyboard-layout US</code> is to prevent getting <code>Error: Unsupported character: xxx</code></p>
+</blockquote>
+<p>You can also use the <code>--pacing</code> flag to add a delay between each character, for example:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ykman</span><span class="z-7"> otp settings</span><span class="z-10"> 2</span><span class="z-7"> --pacing</span><span class="z-10"> 60</span></span></code></pre><h2 id="reset-pin"><a class="zola-anchor" href="#reset-pin" aria-label="Anchor link for: reset-pin">🔗</a>reset pin</h2>
+<p>To reset all data:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">$</span><span class="z-7"> ykman piv reset</span></span>
+<span class="giallo-l"><span class="z-12">WARNING!</span><span class="z-7"> This will delete all stored PIV data and restore factory settings. Proceed?</span><span> [y/N]: y</span></span>
+<span class="giallo-l"><span class="z-12">Resetting</span><span class="z-7"> PIV data...</span></span>
+<span class="giallo-l"><span class="z-12">Success!</span><span class="z-7"> All PIV data have been cleared from the YubiKey.</span></span>
+<span class="giallo-l"><span class="z-12">Your</span><span class="z-7"> YubiKey now has the default PIN, PUK and Management Key:</span></span>
+<span class="giallo-l"><span class="z-12">        PIN:</span><span class="z-10">    123456</span></span>
+<span class="giallo-l"><span class="z-12">        PUK:</span><span class="z-10">    12345678</span></span>
+<span class="giallo-l"><span class="z-12">        Management</span><span class="z-7"> Key:</span><span class="z-10"> 010203040506070801020304050607080102030405060708</span></span></code></pre>
+<p>Change the PIN from 123456 to 654321:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ykman</span><span class="z-7"> piv access change-pin --pin</span><span class="z-10"> 123456</span><span class="z-7"> --new-pin</span><span class="z-10"> 654321</span></span></code></pre>
+<p>Change the PUK</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ykman</span><span class="z-7"> piv change-puk</span></span></code></pre>
+<p>Generate a random management key and store it on the device, protected with the PIN.</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ykman</span><span class="z-7"> piv change-management-key --generate --protect</span></span></code></pre><h2 id="gpg"><a class="zola-anchor" href="#gpg" aria-label="Anchor link for: gpg">🔗</a>GPG</h2>
+<p>To reset all GPG data:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ykman</span><span class="z-7"> openpgp reset</span></span></code></pre>
+<p>Set the Admin and pin using:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">$</span><span class="z-7"> gpg --edit-card</span></span>
+<span class="giallo-l"><span class="z-12">gpg/card</span><span>&gt;</span><span class="z-7"> admin</span></span>
+<span class="giallo-l"><span class="z-12">Admin</span><span class="z-7"> commands are allowed</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12">gpg/card</span><span>&gt;</span><span class="z-7">passwd</span></span></code></pre>
+<p>To use the key in another system just import the public key and trust it:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">$</span><span class="z-7"> curl -sSL https://github.com/nbari.gpg</span><span class="z-3"> |</span><span class="z-12"> gpg</span><span class="z-7"> --import</span></span>
+<span class="giallo-l"><span class="z-12">$</span><span class="z-7"> gpg --edit-key nbari@tequila.io</span></span>
+<span class="giallo-l"><span class="z-12">trust</span></span>
+<span class="giallo-l"><span class="z-12">5</span></span>
+<span class="giallo-l"><span class="z-12">save</span></span></code></pre>
+<p>Restart the gpg-agent:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">gpgconf</span><span class="z-7"> --kill gpg-agent</span></span>
+<span class="giallo-l"><span class="z-12">gpgconf</span><span class="z-7"> --kill scdaemon</span></span></code></pre>
+<blockquote>
+<p>Remove password from gpg key to import it to yubikey.</p>
+</blockquote>
+<p>Check: https://developers.yubico.com/PGP/Importing_keys.html</p>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/aws-vault/">aws-vault</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/mysql-disable-binlog/">mysql disable binary logs</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - vim</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/vim/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2023-05-21T20:10:44+00:00</updated>
+    <id>https://nbari.com/tags/vim/atom.xml</id>
+    <entry xml:lang="en">
+        <title>vim-python</title>
+        <published>2023-05-21T20:10:44+00:00</published>
+        <updated>2023-05-21T20:10:44+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/vim-python/"/>
+        <id>https://nbari.com/vim-python/</id>
+        
+        <content type="html" xml:base="https://nbari.com/vim-python/">&lt;p&gt;If you get:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Warning: vim has no support for python, but it is required to run the formateter !&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Update/Install python with &lt;code&gt;pyenv&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pyenv install 3.11.3&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Clone the Vim repository:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; clone https://github.com/vim/vim.git&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Configure with python support:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;./configure --with-features=huge --enable-multibyte --enable-python3interp&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Build and install:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;make &amp;amp;&amp;amp; sudo make install&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Test running from vim:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;:echo has(&amp;#39;python3&amp;#39;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;pytuple-type&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#pytuple-type&quot; aria-label=&quot;Anchor link for: pytuple-type&quot;&gt;🔗&lt;/a&gt;PyTuple_Type&lt;/h2&gt;
+&lt;p&gt;If get an error about &lt;code&gt;PyTuple_Type&lt;/code&gt;,  use the system python (not &lt;code&gt;pyenv&lt;/code&gt;)&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>removing the ^M character</title>
+        <published>2020-02-07T19:47:46+01:00</published>
+        <updated>2020-02-07T19:47:46+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/m-character-windows/"/>
+        <id>https://nbari.com/m-character-windows/</id>
+        
+        <content type="html" xml:base="https://nbari.com/m-character-windows/">&lt;p&gt;In vim, to remove the &lt;code&gt;^M&lt;/code&gt; character you could do:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;:e ++ff=dos&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;:e ++ff=dos&lt;/code&gt; command tells Vim to read the file again, forcing dos file
+format. Vim will remove CRLF and LF-only line endings, leaving only the text of
+each line in the buffer.&lt;/p&gt;
+&lt;p&gt;Then set filetype to unix:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;:set ff=unix&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And save the file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;:x&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>E437 terminal capability cm required</title>
+        <published>2016-09-28T22:02:37+02:00</published>
+        <updated>2016-09-28T22:02:37+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/e437-terminal-capability-cm-required/"/>
+        <id>https://nbari.com/e437-terminal-capability-cm-required/</id>
+        
+        <content type="html" xml:base="https://nbari.com/e437-terminal-capability-cm-required/">&lt;p&gt;When trying to open vi/vim the following message could appear:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;quot;E437: terminal capability &amp;quot;cm&amp;quot; required&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To fix it type:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ export TERM=xterm&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>vim</title>
+        <published>2016-08-08T11:27:26+02:00</published>
+        <updated>2016-08-08T11:27:26+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/vim/"/>
+        <id>https://nbari.com/vim/</id>
+        
+        <content type="html" xml:base="https://nbari.com/vim/">&lt;h2 id=&quot;quote-unquote-words&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#quote-unquote-words&quot; aria-label=&quot;Anchor link for: quote-unquote-words&quot;&gt;🔗&lt;/a&gt;Quote/unquote words:&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ciw&amp;#39;Ctrl+r&amp;quot;&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ciw &amp;#39;&amp;#39; Esc p&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;p&lt;/code&gt; paste after the cursor, &lt;code&gt;P&lt;/code&gt; will paste before the cursor.&lt;/p&gt;
+&lt;h2 id=&quot;search-matches-gn-with-the-dot-command&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#search-matches-gn-with-the-dot-command&quot; aria-label=&quot;Anchor link for: search-matches-gn-with-the-dot-command&quot;&gt;🔗&lt;/a&gt;Search matches (gn with the dot command)&lt;/h2&gt;
+&lt;p&gt;Suppose that we have a document containing several occurrences of the word
+‘Normal’ and we’d like to change each occurrence to ‘Visual’. We can run &lt;code&gt;/Normal&lt;/code&gt;
+to search for the word ‘Normal’, then type &lt;code&gt;cgnVisual&amp;lt;Esc&amp;gt;&lt;/code&gt; to change the next
+match to the word ‘Visual’ and by pressing &lt;code&gt;.&lt;/code&gt; it will change the next match.
+No need to use &lt;code&gt;n.&lt;/code&gt; (http://vimcasts.org/episodes/operating-on-search-matches-using-gn/)&lt;/p&gt;
+&lt;h2 id=&quot;habit-breaking&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#habit-breaking&quot; aria-label=&quot;Anchor link for: habit-breaking&quot;&gt;🔗&lt;/a&gt;Habit breaking&lt;/h2&gt;
+&lt;p&gt;Moving your Vim cursor around using the arrow keys is a bad habit, and like many
+bad habits it’s a difficult one to break! Putting these lines into your vimrc can
+help:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nnoremap &amp;lt;up&amp;gt;    &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nnoremap &amp;lt;down&amp;gt;  &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nnoremap &amp;lt;left&amp;gt;  &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nnoremap &amp;lt;right&amp;gt; &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;inoremap &amp;lt;up&amp;gt;    &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;inoremap &amp;lt;down&amp;gt;  &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;inoremap &amp;lt;left&amp;gt;  &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;inoremap &amp;lt;right&amp;gt; &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This snippet causes each of the arrow keys to execute no operation, or in other
+words: it disables them.&lt;/p&gt;
+&lt;h2 id=&quot;traversing-test-in-insert-mode&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#traversing-test-in-insert-mode&quot; aria-label=&quot;Anchor link for: traversing-test-in-insert-mode&quot;&gt;🔗&lt;/a&gt;Traversing test in insert mode&lt;/h2&gt;
+&lt;p&gt;While in insert mode, use &lt;code&gt;Ctrl-O&lt;/code&gt; to go to normal mode for just one command&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-o h  move cursor left&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-o l  move cursor right&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-o j  move cursor down&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-o k  move cursor up&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-w    delete word to the left of cursor&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-o D  delete everything to the right of cursor&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-u    delete everything to the left of cursor&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-h    backspace/delete&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-j    insert newline (easier than reaching for the return key)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-t    indent current line&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-d    un-indent current line&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;vim-tmux-layout&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#vim-tmux-layout&quot; aria-label=&quot;Anchor link for: vim-tmux-layout&quot;&gt;🔗&lt;/a&gt;vim + tmux layout&lt;/h2&gt;
+&lt;p&gt;Screen shot while playing with immortal&lt;/p&gt;
+&lt;p&gt;![vim screen shot](/img/Screen Shot 2016-08-21 at 02.18.15.png)&lt;/p&gt;
+&lt;p&gt;No Axis&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/vim-clean-no-axis.png&quot; alt=&quot;vim screen shot clean&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>brew macos</title>
+        <published>2016-07-30T16:35:57+02:00</published>
+        <updated>2016-07-30T16:35:57+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/brew/"/>
+        <id>https://nbari.com/brew/</id>
+        
+        <content type="html" xml:base="https://nbari.com/brew/">&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;http://brew.sh&quot;&gt;Homebrew&lt;/a&gt; installs the stuff you need that Apple didn’t.&lt;/p&gt;
+&lt;p&gt;For example to update python and avoid many SSL warnings:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install python&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To use an updated version of git on mac use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install git --whitout-completion&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To update vim:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install vim --with-override-system-vi&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Updating zsh:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# check the zsh info&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew info zsh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# install zsh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install zsh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# add shell path&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo vim /etc/shells&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# add the following line into the very end of the file(/etc/shells)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;/usr/local/bin/zsh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# change default shell&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;chsh -s /usr/local/bin/zsh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Install some extra packages in oneline:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install tree colordiff ack autossh ipcalc iperf par pstree git-flow-avh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To list all installed packges:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew list&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - mail</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/mail/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-01-03T10:50:58+01:00</updated>
+    <id>https://nbari.com/tags/mail/atom.xml</id>
+    <entry xml:lang="en">
+        <title>attachments from console</title>
+        <published>2018-01-03T10:50:58+01:00</published>
+        <updated>2018-01-03T10:50:58+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/attachments-from-console/"/>
+        <id>https://nbari.com/attachments-from-console/</id>
+        
+        <content type="html" xml:base="https://nbari.com/attachments-from-console/">&lt;p&gt;To send attachments within the terminal/console:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; $ uuencode file.bz2 attach-name.bz2 | mail -s &amp;quot;attachment&amp;quot; foo@bar.com&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

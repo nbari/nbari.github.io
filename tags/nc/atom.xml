@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - nc</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/nc/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2020-05-11T13:43:01+02:00</updated>
+    <id>https://nbari.com/tags/nc/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Bypass AllowTcpForwarding</title>
+        <published>2020-05-11T13:43:01+02:00</published>
+        <updated>2020-05-11T13:43:01+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/bypass-allowtcpforwarding/"/>
+        <id>https://nbari.com/bypass-allowtcpforwarding/</id>
+        
+        <content type="html" xml:base="https://nbari.com/bypass-allowtcpforwarding/">&lt;p&gt;To bypass &lt;code&gt;AllowTcpForwarding no&lt;/code&gt; try using &lt;code&gt;socat&lt;/code&gt; and &lt;code&gt;nc&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;socat TCP-LISTEN:&amp;lt;local port&amp;gt;,reuseaddr,fork &amp;quot;EXEC:ssh &amp;lt;server&amp;gt; nc localhost &amp;lt;remote port&amp;gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For example from your desktop run:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;socat TCP-LISTEN:8080,reuseaddr,fork &amp;quot;EXEC:ssh 1.2.3.4 nc 10.0.0.1 3000&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This will listen on local port &lt;code&gt;8080&lt;/code&gt; connect via ssh to &lt;code&gt;1.2.3.4&lt;/code&gt; and use &lt;code&gt;nc&lt;/code&gt;
+to connect &lt;code&gt;10.0.1.1:3000&lt;/code&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>netcat</title>
+        <published>2017-11-10T20:50:51+01:00</published>
+        <updated>2017-11-10T20:50:51+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/netcat/"/>
+        <id>https://nbari.com/netcat/</id>
+        
+        <content type="html" xml:base="https://nbari.com/netcat/">&lt;p&gt;As a replacement to telnet now that has been removed from macOS,
+&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Netcat&quot;&gt;netcat&lt;/a&gt; can be used.&lt;/p&gt;
+&lt;p&gt;To test the response from a web server:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;echo -en &amp;quot;GET / HTTP/1.0\n\n\n&amp;quot; | nc google.com 80&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If using HTTP/1.1 the host will be required:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;echo -en &amp;quot;GET / HTTP/1.1\nHost: google.com\n\n&amp;quot; | nc google.com 80&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Test to see if port accepts connections:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; nc -vz google.com&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 80&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;found&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; associations&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;found&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; connections:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;     1:&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; flags=&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;82&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;CONNECTED,PREFERRE&lt;/span&gt;&lt;span&gt;D&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        outif&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; en1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        src&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 192.168.1.100&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; port&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 50532&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        dst&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 216.58.211.110&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; port&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 80&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        rank&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; info not available&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        TCP&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; aux info available&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Connection&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; to google.com port&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 80&lt;/span&gt;&lt;span&gt; [tcp/http] succeeded&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;!&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The -z option is specifies that &lt;code&gt;nc&lt;/code&gt; should just scan for listening daemons,
+without sending any data to them. If using just -v it will keep connection open
+and &lt;code&gt;ctrl + c&lt;/code&gt; could be used to close the connection.&lt;/p&gt;
+&lt;h3 id=&quot;like-telnet&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#like-telnet&quot; aria-label=&quot;Anchor link for: like-telnet&quot;&gt;🔗&lt;/a&gt;like telnet&lt;/h3&gt;
+&lt;p&gt;To send data instead like where in telnet use the option &lt;code&gt;-t&lt;/code&gt; which causes &lt;code&gt;nc&lt;/code&gt;
+to send RFC 854 DON&#39;T and WON&#39;T responses to RFC 854 DO and WILL requests. This
+makes it possible to use &lt;code&gt;nc&lt;/code&gt; to script telnet sessions.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; nc -vt google.com&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 80&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;found&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; associations&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;found&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; connections:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;     1:&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; flags=&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;82&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;CONNECTED,PREFERRE&lt;/span&gt;&lt;span&gt;D&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        outif&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; en1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        src&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 192.168.1.100&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; port&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 50532&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        dst&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 216.58.211.110&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; port&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 80&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        rank&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; info not available&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        TCP&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; aux info available&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Connection&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; to google.com port&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 80&lt;/span&gt;&lt;span&gt; [tcp/http] succeeded&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;GET&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;   &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;------- you write this&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;scan&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#scan&quot; aria-label=&quot;Anchor link for: scan&quot;&gt;🔗&lt;/a&gt;scan&lt;/h3&gt;
+&lt;p&gt;To scan a range of ports:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nc -zvn your-target.tld 1-1000&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;The &lt;code&gt;-n&lt;/code&gt; option is to avoid doing any DNS or service lookups&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;To print the TPC banner of the running service this could be used:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;echo &amp;quot;&amp;quot; | nc -vn -w1 -G1 your-target.tld -r 1-1000&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;-w1&lt;/code&gt; is for waiting no more than 1 second if the connection and stdin are
+idle, the &lt;code&gt;echo &quot;&quot;&lt;/code&gt; send a black string to the open port and print out any
+banner received in response.&lt;/p&gt;
+&lt;p&gt;The &lt;code&gt;-G1&lt;/code&gt; sets the ctp connection timeout to 1 second.&lt;/p&gt;
+&lt;p&gt;The &lt;code&gt;-r&lt;/code&gt; specifies that the source and/or destination ports should chosen
+randomly instead of sequentially.&lt;/p&gt;
+&lt;p&gt;https://docs.saltstack.com/en/latest/topics/mine/&lt;/p&gt;
+&lt;h3 id=&quot;listen-for-connections&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#listen-for-connections&quot; aria-label=&quot;Anchor link for: listen-for-connections&quot;&gt;🔗&lt;/a&gt;listen for connections&lt;/h3&gt;
+&lt;p&gt;To open a port and keep listening on it, useful for testing incoming
+connections:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nc -lk 8080&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To test you can connect to the opened port by doing:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nc -vt 0 8080&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;0 stands for localhost but you could use the IP (192.168.X.X) for example&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h3 id=&quot;transfer-a-file&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#transfer-a-file&quot; aria-label=&quot;Anchor link for: transfer-a-file&quot;&gt;🔗&lt;/a&gt;transfer a file&lt;/h3&gt;
+&lt;p&gt;On the server where you want to store the file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nc -l 8080 &amp;gt;  outfile&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On the client where you have the file that you want to send:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nc X.X.X.X 8080 &amp;lt; infile&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Port knocking</title>
+        <published>2016-06-19T01:02:10+02:00</published>
+        <updated>2016-06-19T01:02:10+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/portknocking/"/>
+        <id>https://nbari.com/portknocking/</id>
+        
+        <content type="html" xml:base="https://nbari.com/portknocking/">&lt;blockquote&gt;
+&lt;p&gt;In computer networking, port knocking is a method of externally opening ports on
+a firewall by generating a connection attempt on a set of prespecified closed
+ports. Once a correct sequence of connection attempts is received, the firewall
+rules are dynamically modified to allow the host which sent the connection
+attempts to connect over specific port(s).&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;For example, Using &lt;a rel=&quot;external&quot; href=&quot;https://www.freebsd.org/doc/handbook/firewalls-pf.html&quot;&gt;PF&lt;/a&gt; on &lt;a rel=&quot;external&quot; href=&quot;http://www.freebsd.org&quot;&gt;FreeBSD&lt;/a&gt; to only open &lt;code&gt;port 22&lt;/code&gt; after X number of
+attempts to connect on &lt;code&gt;port 1234&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Table for allowed IPs - gets auto populated via portknocking&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;table&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;portknock_ss&lt;/span&gt;&lt;span&gt;h&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; persist&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;block&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; drop&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; # block policy&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Allow everyone to hit &amp;#39;any&amp;#39; on port &amp;#39;1234&amp;#39; - pf proxies tcp connection&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#  [if not using &amp;#39;synproxy&amp;#39;, the connection is never established to&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#    &amp;#39;overload&amp;#39; the rule]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#  5 attempts in 15 seconds&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;pass&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; in log quick proto tcp from any to any port {&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1234&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;} synproxy state&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (max-src-conn-rate&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; 5/15, overload&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;portknock_ss&lt;/span&gt;&lt;span&gt;h&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#Allow IPs that have been &amp;#39;overload&amp;#39;ed into the portknock_ssh table&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;pass&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; in log quick proto tcp from {&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;portknock_ss&lt;/span&gt;&lt;span&gt;h&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;} to any port {ssh}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Allow out trafic&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;pass&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; out all&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In case you want to use this on an AWS instance using also VPN (NAT):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;table &amp;lt;portknock_ssh&amp;gt; persist&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;scrub in all&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nat on xn0 from !xn0:0 to any -&amp;gt; (xn0)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;set skip on {lo0, tun0, ng0}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pass in log quick proto tcp from any to any port {1234} synproxy state \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (max-src-conn-rate 5/15, overload &amp;lt;portknock_ssh&amp;gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pass in log quick proto tcp from {&amp;lt;portknock_ssh&amp;gt;} to any port {ssh}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;block in quick on xn0 proto tcp to port ssh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pass all&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;An entry in &lt;code&gt;/etc/crontab&lt;/code&gt; or a expiretable could be used to expire all IP&#39;s
+in that table that have not been referenced in 60 seconds:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;* * * * *       root    /sbin/pfctl -vt portknock_ssh -T expire 60&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;how-to-nock&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#how-to-nock&quot; aria-label=&quot;Anchor link for: how-to-nock&quot;&gt;🔗&lt;/a&gt;how to nock&lt;/h1&gt;
+&lt;p&gt;Via terminal:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ for i in {1..10}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nc -z host.tld 1234&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Connection to host.tld port 1234 [tcp/search-agent] succeeded!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Connection to host.tld port 1234 [tcp/search-agent] succeeded!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Connection to host.tld port 1234 [tcp/search-agent] succeeded!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Connection to host.tld port 1234 [tcp/search-agent] succeeded!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Connection to host.tld port 1234 [tcp/search-agent] succeeded!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;..&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On the server to see the current IP on the &lt;code&gt;portknock_ssh&lt;/code&gt; table:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ pfctl -t portknock_ssh -T show&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;96.129.22.100&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;10.0.2.34&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

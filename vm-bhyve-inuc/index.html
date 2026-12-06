@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vm-bhyve inuc &middot; IT notes</title>
+    <meta name="description" content="Install vm-bhyve:
+pkg install vm-bhyve">
+    
+    <link rel="canonical" href="https://nbari.com/vm-bhyve-inuc/">
+    <meta property="og:url" content="https://nbari.com/vm-bhyve-inuc/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="vm-bhyve inuc">
+    <meta property="og:description" content="Install vm-bhyve:
+pkg install vm-bhyve">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">vm-bhyve inuc</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2022-09-30">September 30, 2022</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">2 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/vm/">#vm</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/bhyve/">#bhyve</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/inuc/">#inuc</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+    <details class="post-toc">
+        <summary>Contents</summary>
+        <ul>
+            
+            <li>
+                <a href="https://nbari.com/vm-bhyve-inuc/#booting-debian">Booting debian</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/vm-bhyve-inuc/#add-datastore">Add datastore</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/vm-bhyve-inuc/#console">console</a>
+                
+            </li>
+            
+        </ul>
+    </details>
+    
+
+    <div class="post-content">
+        <p>Install <code>vm-bhyve</code>:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>pkg install vm-bhyve</span></span></code></pre><span id="continue-reading"></span>
+<p>Add to <code>/etc/rc.conf</code>:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span>vm_enable</span><span class="z-3">=&quot;</span><span class="z-7">YES</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>vm_dir</span><span class="z-3">=&quot;</span><span class="z-7">zfs:zroot/vms</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>vm_list</span><span class="z-3">=&quot;&quot;</span></span>
+<span class="giallo-l"><span>vm_delay</span><span class="z-3">=&quot;</span><span class="z-7">5</span><span class="z-3">&quot;</span></span></code></pre>
+<p>Create <code>/vms</code>:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>zfs create -o mountpoint=/vms zroot/vms</span></span></code></pre>
+<p>Change the ZFS recordsize property from its default value of 128K to 64K:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>zfs set recordsize=64K zroot/vms</span></span></code></pre>
+<blockquote>
+<p>https://klarasystems.com/articles/from-0-to-bhyve-on-freebsd-13-1/</p>
+</blockquote>
+<p>Initialize <code>vm</code>:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> init</span></span></code></pre>
+<p>crete the switch:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> switch create -i em0 -n</span><span class="z-10"> 20</span><span class="z-7"> public</span></span></code></pre>
+<blockquote>
+<p>I am using interface em0 and vlan 20</p>
+</blockquote>
+<p>Create ubuntu template: <code>/vms/.templates/ubuntu.conf</code>:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span>loader</span><span class="z-3">=&quot;</span><span class="z-7">uefi</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>cpu</span><span class="z-3">=</span><span class="z-7">2</span></span>
+<span class="giallo-l"><span>memory</span><span class="z-3">=</span><span class="z-7">2G</span></span>
+<span class="giallo-l"><span>network0_type</span><span class="z-3">=&quot;</span><span class="z-7">virtio-net</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>network0_switch</span><span class="z-3">=&quot;</span><span class="z-7">public</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>disk0_name</span><span class="z-3">=&quot;</span><span class="z-7">disk0</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>disk0_dev</span><span class="z-3">=&quot;</span><span class="z-7">sparse-zvol</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>disk0_type</span><span class="z-3">=&quot;</span><span class="z-7">virtio-blk</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>graphics</span><span class="z-3">=&quot;</span><span class="z-7">yes</span><span class="z-3">&quot;</span></span></code></pre>
+<p>Download ubuntu:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> iso https://releases.ubuntu.com/22.04.1/ubuntu-22.04.1-live-server-amd64.iso</span></span></code></pre>
+<p>Create VM using template ubuntu:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> create -t ubuntu -s 40G m1</span></span></code></pre>
+<p>Install VM using the iso</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> install m1 ubuntu-22.04.1-live-server-amd64.iso</span></span></code></pre>
+<blockquote>
+<p>Use VNC client :5900</p>
+</blockquote>
+<p>To stop/start:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> stop m1</span></span>
+<span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> start m1</span></span></code></pre>
+<p>or using <code>bhyvectl</code>:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">bhyvectl</span><span class="z-7"> --destroy --vm=m1</span></span></code></pre>
+<p>To enable on boot the VM:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">sysrc</span><span class="z-7"> vm_list=</span><span class="z-3">&quot;</span><span class="z-7">m1</span><span class="z-3">&quot;</span></span></code></pre>
+<p>If you have multiple VM's:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">sysrc</span><span class="z-7"> vm_list=</span><span class="z-3">&quot;</span><span class="z-7">m1 m2 m3</span><span class="z-3">&quot;</span></span></code></pre>
+<p>To get a list of VM's:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> list</span></span></code></pre>
+<p>To create more VM's using an existing one, create an image with:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> image create -d debian</span><span class="z-3"> &lt;</span><span class="z-7">name of existing V</span><span>M</span><span class="z-3">&gt;</span></span></code></pre>
+<blockquote>
+<p>use <code>-u</code> for not compressing the image</p>
+</blockquote>
+<p>Create the VM:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> image provision ced71c04-a971-11ed-b840-649d99b18002</span><span class="z-3"> &lt;</span><span class="z-7">name for new V</span><span>M</span><span class="z-3">&gt;</span></span></code></pre>
+<p>You can check the size of volume with:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> get volsize tank/vms/</span><span class="z-3">&lt;</span><span class="z-7">name of v</span><span>m</span><span class="z-3">&gt;</span><span class="z-7">/disk0</span></span></code></pre>
+<p>And resize if required with:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> set volsize=100G tank/vms/</span><span class="z-3">&lt;</span><span class="z-7">name of v</span><span>m</span><span class="z-3">&gt;</span><span class="z-7">/disk0</span></span></code></pre>
+<p>Configure values for new created VM:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> configure</span><span class="z-3"> &lt;</span><span class="z-7">name of V</span><span>M</span><span class="z-3">&gt;</span></span></code></pre><h2 id="booting-debian"><a class="zola-anchor" href="#booting-debian" aria-label="Anchor link for: booting-debian">🔗</a>Booting debian</h2>
+<p>If can't boot after the first reboot exit the SHELL:</p>
+<ol>
+<li>Enter exit get out of the UEFI Shell (you will come to BHYVE panel)</li>
+<li>Choose Boot Maintenance Manager</li>
+<li>(In the Boot Maintenance Manager ) Choose Boot From File</li>
+<li>(In File Explorer) NO VOLUME LABEL, [PciRoot(0x0)/ Pci()]  press Enter</li>
+<li>(Still in the File Explorer) Choose <EFI></li>
+<li>(Still in the File Explorer) Choose debian</li>
+<li>(Still in the File Explorer) Choose grubx64.efi</li>
+<li>Then you will get into the system</li>
+</ol>
+<p>Then:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-1 z-i"># cd /boot/efi</span></span>
+<span class="giallo-l"><span class="z-1 z-i"># mkdir -p EFI/BOOT</span></span>
+<span class="giallo-l"><span class="z-1 z-i"># cp EFI/debian/grubx64.efi EFI/BOOT/bootx64.efi</span></span></code></pre>
+<blockquote>
+<p>https://record99.blogspot.com/2021/12/bdsdex-failed-to-load-boot0001-uefi-bhyve-sata-disk.html</p>
+</blockquote>
+<h2 id="add-datastore"><a class="zola-anchor" href="#add-datastore" aria-label="Anchor link for: add-datastore">🔗</a>Add datastore</h2>
+<p>To add a new datastore, fore example a pool of <code>SATA</code> disks:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> datastore add sata zfs:bhyve/vms</span></span></code></pre>
+<p>Then use it like this:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> create -d sata my-new-vm</span></span></code></pre><h2 id="console"><a class="zola-anchor" href="#console" aria-label="Anchor link for: console">🔗</a>console</h2>
+<p>To access the VM, if <code>VNC</code> is not available, you can either use <code>cu</code> or
+<code>vm console</code> for example:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>cu -l /dev/nmdm-poudriere.1B</span></span></code></pre>
+<p>or</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> console poudriere</span></span></code></pre>
+<p>Type <code>~ + Ctrl-D</code> to exit back to your host</p>
+<p>To get more info about the console type do:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">cat</span><span class="z-7"> /vms/</span><span class="z-3">&lt;</span><span class="z-7">name of v</span><span>m</span><span class="z-3">&gt;</span><span class="z-7">/console</span></span>
+<span class="giallo-l"><span>com1</span><span class="z-3">=</span><span class="z-7">/dev/nmdm-</span><span class="z-3">&lt;</span><span class="z-7">name</span><span class="z-12"> of</span><span class="z-7"> v</span><span>m</span><span class="z-3">&gt;</span><span class="z-7">.1B</span></span>
+<span class="giallo-l"><span>vnc</span><span class="z-3">=</span><span class="z-7">0.0.0.0:5902</span></span></code></pre>
+<p>I am using <code>/vms/</code> because of the `vm_dir="zfs:tank/vms"</p>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/freebsd-zfs-dedibox/">FreeBSD dedibox setup</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/terraform-debug/">terraform-debug</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

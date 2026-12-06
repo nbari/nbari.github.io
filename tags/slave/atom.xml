@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - slave</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/slave/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-02-10T13:47:24+01:00</updated>
+    <id>https://nbari.com/tags/slave/atom.xml</id>
+    <entry xml:lang="en">
+        <title>rds slave from external master</title>
+        <published>2017-02-10T13:47:24+01:00</published>
+        <updated>2017-02-10T13:47:24+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/rds-slave-from-external-master/"/>
+        <id>https://nbari.com/rds-slave-from-external-master/</id>
+        
+        <content type="html" xml:base="https://nbari.com/rds-slave-from-external-master/">&lt;h2 id=&quot;setup-aws-mysql-rds-instance-as-slave-of-an-external-master&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#setup-aws-mysql-rds-instance-as-slave-of-an-external-master&quot; aria-label=&quot;Anchor link for: setup-aws-mysql-rds-instance-as-slave-of-an-external-master&quot;&gt;🔗&lt;/a&gt;Setup AWS MySQL RDS instance as slave of an external master&lt;/h2&gt;
+&lt;p&gt;Configure external mysql to become master:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;server-id=1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;binlog-format= mixed&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;log-bin=mysql-bin&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;binlog-do-db=databasename&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Setup the master replica user:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; create user `replica`@`%` identified by &amp;#39;PASSWORD&amp;#39;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; grant replication slave on *.* to &amp;#39;replica&amp;#39;@&amp;#39;%&amp;#39;;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Use the following command to ensure that nothing can write to the master
+database during a database dump. Also note the filename and position of the
+binary log because you will need these values to complete the replication
+configuration:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; FLUSH TABLES WITH READ LOCK;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; show master status;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+-------------------+-----------+--------------+--------------------------------------------------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;| File              | Position  | Binlog_Do_DB | Binlog_Ignore_DB                                 |&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+-------------------+-----------+--------------+--------------------------------------------------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;| mysqld-bin.000205 | 207450664 | epazote      | test,information_schema,performance_schema,mysql |&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;+-------------------+-----------+--------------+--------------------------------------------------+&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;1 row in set (0.00 sec)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If this is a replica do this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; show slave status\G&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And look for:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Master_Log_File: mysql-bin-changelog.023713&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Read_Master_Log_Pos: 1934704&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Within AWS RDS you can also do:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_stop_replication;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; show slave status\G&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Take a dump:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysqldump -h host.tld --user=&amp;#39;user&amp;#39; --password=&amp;#39;secret&amp;#39; --add-drop-database --compress --hex-blob --opt --skip-comments --skip-lock-tables --single-transaction db_name &amp;gt; out.sql&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;to dump all databases use &lt;code&gt;--all-databases&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;To get the the log position this can be used:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;--master-data=1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysqldump -h host.tld --master-data=1 --compress --hex-blob --opt --skip-comments --skip-lock-tables --single-transaction db_name -u user -p &amp;gt; out.sql&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then, lift the read lock from the master:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; UNLOCK TABLES;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or within AWS use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_start_replication;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;If you get a Last_IO_Error: Got fatal error 1236..., if you can afford it, don&#39;t unlock/start the replication after having the dump&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Load the dump:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql --compress -h host.tld -u user database &amp;lt; out.sql&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;--compress seems to improve the speed&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;After loading a full dump to RDS, Call the stored procedure &lt;a rel=&quot;external&quot; href=&quot;http://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/mysql_rds_set_external_master.html&quot;&gt;mysql.rds_set_external_master&lt;/a&gt; like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_set_external_master (&amp;#39;servername&amp;#39;, port, &amp;#39;user&amp;#39;, &amp;#39;password&amp;#39;, &amp;#39;binlog-file&amp;#39;, binlog-offset, 0);&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_set_external_master (&amp;#39;10.10.3.2&amp;#39;, 3306, &amp;#39;replica&amp;#39;, &amp;#39;password&amp;#39;, &amp;#39;mysql-bin-changelog.122&amp;#39;, 108433, 0);&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then start the replication by doing:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_start_replication;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Check if slave is running:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; show slave status;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;promote-rds-to-master&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#promote-rds-to-master&quot; aria-label=&quot;Anchor link for: promote-rds-to-master&quot;&gt;🔗&lt;/a&gt;Promote RDS to master&lt;/h2&gt;
+&lt;p&gt;This will promote the slave to become master:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_stop_replication;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; call mysql.rds_reset_external_master;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;mysql-rds-set-configuration&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#mysql-rds-set-configuration&quot; aria-label=&quot;Anchor link for: mysql-rds-set-configuration&quot;&gt;🔗&lt;/a&gt;mysql.rds_set_configuration&lt;/h2&gt;
+&lt;p&gt;In Amazon RDS, The default value of binlog retention hours is NULL (do not
+retain binary logs), to keep logs for 7 days use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;call mysql.rds_set_configuration(&amp;#39;binlog retention hours&amp;#39;, 168);&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This could help to prevent getting the error:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Got fatal error 1236 from master when reading data from binary log: &amp;#39;Could not find first log file name in binary log index file&amp;#39;, Error_code: 1236&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

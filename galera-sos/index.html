@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>galera SOS &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/galera-sos/">
+    <meta property="og:url" content="https://nbari.com/galera-sos/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="galera SOS">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">galera SOS</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2019-04-10">April 10, 2019</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">3 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/galera/">#galera</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/cluster/">#cluster</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/mysql/">#mysql</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/mariadb/">#mariadb</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>Check status of cluster: https://nbari.com/post/galera/</p>
+<p>Find process list not sleeping:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>SELECT user, time, state, info FROM information_schema.processlist WHERE command != &#39;Sleep&#39; AND time &gt;= 2 ORDER BY time DESC, id;</span></span></code></pre>
+<p>Doing a heavy <code>DDL</code> (<code>ALTER</code>):</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>SELECT * FROM information_schema.processlist WHERE command != &#39;Sleep&#39; AND info LIKE &#39;alter%&#39; AND time &gt;= 2 ORDER BY time DESC, id LIMIT 1;</span></span></code></pre>
+<blockquote>
+<p>DDL stands for data definition language. It is a set of SQL statements that work on the database as a whole, rather than an individual table or row. Create, alter, and drop are elements of this language.</p>
+</blockquote>
+<p>Get locked tables:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>show open tables where in_use &gt; 0;</span></span></code></pre>
+<p>Finding locks:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>show engine innodb status;</span></span></code></pre>
+<p>At the end:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>---TRANSACTION 1135701157, ACTIVE 6768 sec</span></span>
+<span class="giallo-l"><span>MySQL thread id 5208136, OS thread handle 0x7f2982e91700, query id 882213399 xxxIPxxx 82.235.36.49 my_user cleaning up</span></span></code></pre>
+<p>kill the transaction thread:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span> KILL 5208136;</span></span></code></pre>
+<p>Information about all locks transactions are waiting for:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>select * from information_schema.innodb_lock_waits;</span></span></code></pre>
+<p>A list of blocking transactions:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>SELECT * FROM information_schema.INNODB_LOCKS WHERE LOCK_TRX_ID IN (SELECT BLOCKING_TRX_ID FROM INNODB_LOCK_WAITS);</span></span></code></pre>
+<p>Or:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>SELECT INNODB_LOCKS.* FROM information_schema.INNODB_LOCKS JOIN INNODB_LOCK_WAITS ON (INNODB_LOCKS.LOCK_TRX_ID = INNODB_LOCK_WAITS.BLOCKING_TRX_ID);</span></span></code></pre>
+<p>A list of transactions waiting for locks:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>SELECT TRX_ID, TRX_REQUESTED_LOCK_ID, TRX_MYSQL_THREAD_ID, TRX_QUERY FROM information_schema.INNODB_TRX WHERE TRX_STATE = &#39;LOCK WAIT&#39;;</span></span></code></pre>
+<p>To check logs with <code>pt-query-digest</code>, first get the binlog and do:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>mysqlbinlog --start-datetime=&quot;2019-04-10 10:40:00&quot; --stop-datetime=&quot;2019-04-10 11:00:00&quot; mysql-bin.0013* &gt; out.sql</span></span></code></pre>
+<p>Then:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>pt-query-digest --type binlog --group-by fingerprint --limit &quot;100%&quot; out.sql &gt; report.txt</span></span></code></pre>
+<blockquote>
+<p>in macOS if getting a segmentation fault use the full path
+<code>/usr/local/Cellar/percona-toolkit/3.0.13/libexec/bin/pt-query-digest</code> or download
+the lates version from https://www.percona.com/get/pt-query-digest</p>
+</blockquote>
+<p>Get all table sizes for specific database in MB:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>SELECT</span></span>
+<span class="giallo-l"><span>    table_schema &#39;Database Name&#39;,</span></span>
+<span class="giallo-l"><span>    SUM(data_length + index_length) &#39;Size in Bytes&#39;,</span></span>
+<span class="giallo-l"><span>    ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) &#39;Size in MiB&#39;</span></span>
+<span class="giallo-l"><span>FROM information_schema.tables</span></span>
+<span class="giallo-l"><span>GROUP BY table_schema</span></span>
+<span class="giallo-l"><span>ORDER BY 2 DESC limit 10;</span></span></code></pre>
+<p>For a specific database:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>SELECT</span></span>
+<span class="giallo-l"><span>    table_schema &#39;Database Name&#39;,</span></span>
+<span class="giallo-l"><span>    SUM(data_length + index_length) &#39;Size in Bytes&#39;,</span></span>
+<span class="giallo-l"><span>    ROUND(SUM(data_length + index_length) / 1024 / 1024, 2) &#39;Size in MiB&#39;</span></span>
+<span class="giallo-l"><span>FROM information_schema.tables</span></span>
+<span class="giallo-l"><span>WHERE table_schema = &#39;your_db_name&#39;;</span></span></code></pre>
+<p>Get a specific table size for a database in MB:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>SELECT table_name AS &quot;Table&quot;,</span></span>
+<span class="giallo-l"><span>ROUND(((data_length + index_length) / 1024 / 1024), 2) AS &quot;Size (MB)&quot;</span></span>
+<span class="giallo-l"><span>FROM information_schema.TABLES</span></span>
+<span class="giallo-l"><span>WHERE table_schema = &quot;database_name&quot;</span></span>
+<span class="giallo-l"><span>ORDER BY (data_length + index_length) DESC;</span></span></code></pre>
+<p>How to calculate a good InnoDB log file size: (http://code.openark.org/blog/mysql/how-to-calculate-a-good-innodb-log-file-size-recap)</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>SELECT</span></span>
+<span class="giallo-l"><span>  innodb_os_log_written_per_minute*60</span></span>
+<span class="giallo-l"><span>    AS estimated_innodb_os_log_written_per_hour,</span></span>
+<span class="giallo-l"><span>  CONCAT(ROUND(innodb_os_log_written_per_minute*60/1024/1024, 1), &#39;MB&#39;)</span></span>
+<span class="giallo-l"><span>    AS estimated_innodb_os_log_written_per_hour_mb</span></span>
+<span class="giallo-l"><span>FROM</span></span>
+<span class="giallo-l"><span>  (SELECT SUM(value) AS innodb_os_log_written_per_minute FROM (</span></span>
+<span class="giallo-l"><span>    SELECT -VARIABLE_VALUE AS value</span></span>
+<span class="giallo-l"><span>      FROM INFORMATION_SCHEMA.GLOBAL_STATUS</span></span>
+<span class="giallo-l"><span>      WHERE VARIABLE_NAME = &#39;innodb_os_log_written&#39;</span></span>
+<span class="giallo-l"><span>    UNION ALL</span></span>
+<span class="giallo-l"><span>    SELECT SLEEP(60)</span></span>
+<span class="giallo-l"><span>      FROM DUAL</span></span>
+<span class="giallo-l"><span>    UNION ALL</span></span>
+<span class="giallo-l"><span>    SELECT VARIABLE_VALUE</span></span>
+<span class="giallo-l"><span>      FROM INFORMATION_SCHEMA.GLOBAL_STATUS</span></span>
+<span class="giallo-l"><span>      WHERE VARIABLE_NAME = &#39;innodb_os_log_written&#39;</span></span>
+<span class="giallo-l"><span>  ) s1</span></span>
+<span class="giallo-l"><span>) s2;</span></span></code></pre>
+<p>Find if a <code>mysqldump</code> is running:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>SELECT * FROM information_schema.processlist WHERE info LIKE &#39;SELECT /*!40001 SQL_NO_CACHE */%&#39;;</span></span></code></pre>
+<p>Free some space in case <code>--log-bin</code> is enabled:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>PURGE BINARY LOGS BEFORE NOW();</span></span></code></pre>
+<p>Or for an specific date:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>PURGE BINARY LOGS BEFORE &#39;20XX-01-01 00:00:00&#39;;</span></span></code></pre>
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/pigz/">pigz</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/delete-file/">delete file</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

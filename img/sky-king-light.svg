@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 680" width="1160" height="680" role="img" aria-label="Sky King A4 paper airplane blueprint showing exact crease map, 3D aerodynamic anatomy, rear Y-shape dihedral check, and launch trajectory">
+  <defs>
+    <marker id="sk-arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b76a3"/>
+    </marker>
+    <marker id="sk-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="sk-arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="sk-arr-dim" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/>
+    </marker>
+    <filter id="sk-paper-shadow" x="-6%" y="-4%" width="116%" height="114%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <linearGradient id="sk-sky-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0f7fc"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="sk-wing-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e8f1f8"/>
+    </linearGradient>
+    <linearGradient id="sk-wing-far" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dbeafe"/>
+      <stop offset="100%" stop-color="#bfdbfe"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+  </style>
+
+  <!-- Outer Canvas -->
+  <rect x="0" y="0" width="1160" height="680" rx="14" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="580" y="38" text-anchor="middle" font-size="23" font-weight="800" fill="#0f172a">Sky King &#8212; World-Record A4 Paper Airplane Blueprint</text>
+  <text x="580" y="60" text-anchor="middle" font-size="13" font-weight="500" fill="#475569">Inspired by Takuo Toda&#8217;s endurance glider &#183; 1 A4 Sheet (210 &#215; 297 mm) &#183; No Tape, No Scissors</text>
+
+  <!-- ==================== LEFT PANEL: A4 CREASE PATTERN ==================== -->
+  <rect x="36" y="82" width="498" height="524" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.25"/>
+  <text x="54" y="106" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#475569">A4 CREASE MAP (EXACT 210 &#215; 297 mm SCALE)</text>
+
+  <!-- Top Dimension Ruler (210 mm) -->
+  <line x1="135" y1="130" x2="433" y2="130" stroke="#94a3b8" stroke-width="1.2" marker-start="url(#sk-arr-dim)" marker-end="url(#sk-arr-dim)"/>
+  <line x1="135" y1="123" x2="135" y2="139" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="433" y1="123" x2="433" y2="139" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="252" y="120" width="64" height="19" rx="4" fill="#f8fafc"/>
+  <text x="284" y="133" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#475569">210 mm</text>
+
+  <!-- Left Dimension Ruler (297 mm) -->
+  <line x1="106" y1="150" x2="106" y2="572" stroke="#94a3b8" stroke-width="1.2" marker-start="url(#sk-arr-dim)" marker-end="url(#sk-arr-dim)"/>
+  <line x1="99" y1="150" x2="115" y2="150" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="99" y1="572" x2="115" y2="572" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="78" y="334" width="38" height="54" rx="4" fill="#f8fafc"/>
+  <text x="98" y="361" text-anchor="middle" class="mono" font-size="10.5" font-weight="700" fill="#475569" transform="rotate(-90 98 361)">297 mm</text>
+
+  <!-- A4 Paper Sheet (298 x 422 px at 1.42 px/mm) -->
+  <g filter="url(#sk-paper-shadow)">
+    <rect x="135" y="150" width="298" height="422" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  </g>
+
+  <!-- Shaded Functional Regions on Paper -->
+  <!-- Step 2 Roof Triangle -->
+  <polygon points="284,150 135,299 433,299" fill="#2b76a3" fill-opacity="0.06"/>
+  <!-- Keel Strip (22 mm each side = 31 px) -->
+  <rect x="253" y="343" width="62" height="229" fill="#15803d" fill-opacity="0.06"/>
+  <!-- Winglet Strips (18 mm = 25 px from edges) -->
+  <polygon points="135,492 160,467 160,572 135,572" fill="#15803d" fill-opacity="0.11"/>
+  <polygon points="433,492 408,467 408,572 433,572" fill="#15803d" fill-opacity="0.11"/>
+  <!-- Nose Lock Tab (31 mm triangle peeking out below y=241 -> y=492..536) -->
+  <polygon points="240,492 328,492 284,536" fill="#d97706" fill-opacity="0.20" stroke="#b45309" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+  <!-- Exact Crease Lines -->
+  <!-- Center Spine (Step 1 guide -> Step 6 Mountain Fold) -->
+  <line x1="284" y1="150" x2="284" y2="572" stroke="#b45309" stroke-width="2" stroke-dasharray="10 4 2 4"/>
+
+  <!-- Step 2: Top Corners (45 deg) -->
+  <line x1="284" y1="150" x2="135" y2="299" stroke="#2b76a3" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <line x1="284" y1="150" x2="433" y2="299" stroke="#2b76a3" stroke-width="1.8" stroke-dasharray="6 4"/>
+
+  <!-- Step 3: Horizontal Fold Down (y = 136 mm -> 343 px) -->
+  <line x1="135" y1="343" x2="433" y2="343" stroke="#2b76a3" stroke-width="1.9" stroke-dasharray="6 4"/>
+
+  <!-- Step 4: Second Corners (45 deg from (284,343) to (135/433, 492)) -->
+  <line x1="284" y1="343" x2="135" y2="492" stroke="#2b76a3" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <line x1="284" y1="343" x2="433" y2="492" stroke="#2b76a3" stroke-width="1.8" stroke-dasharray="6 4"/>
+
+  <!-- Step 5: Nose Lock Hinge (y = 241 mm -> 492 px) -->
+  <line x1="240" y1="492" x2="328" y2="492" stroke="#b45309" stroke-width="2.1"/>
+
+  <!-- Step 7: Wing Folds (x = 253 and 315, y = 343..572) -->
+  <line x1="253" y1="343" x2="253" y2="572" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <line x1="315" y1="343" x2="315" y2="572" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6 4"/>
+
+  <!-- Step 8: Winglet Folds (x = 160 and 408, y = 467..572) -->
+  <line x1="160" y1="467" x2="160" y2="572" stroke="#15803d" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <line x1="408" y1="467" x2="408" y2="572" stroke="#15803d" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+  <!-- Clean In-Paper Labels -->
+  <text x="284" y="252" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d5a80">NOSE LAYER (45&#176;)</text>
+  <text x="284" y="424" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#15803d">KEEL</text>
+  <text x="284" y="437" text-anchor="middle" class="mono" font-size="9" fill="#15803d">22 mm</text>
+  <text x="284" y="514" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="#92400e">LOCK TAB</text>
+  <text x="148" y="538" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#15803d" transform="rotate(-90 148 538)">18 mm</text>
+  <text x="421" y="538" text-anchor="middle" class="mono" font-size="8.5" font-weight="700" fill="#15803d" transform="rotate(-90 421 538)">18 mm</text>
+
+  <!-- Right-Margin Step Callouts -->
+  <g font-size="10" font-weight="600" fill="#334155">
+    <line x1="436" y1="224" x2="448" y2="224" stroke="#2b76a3" stroke-width="1.2"/>
+    <text x="453" y="228" fill="#1d5a80">Step 2</text>
+    <text x="453" y="240" font-size="9" font-weight="500" fill="#64748b">Top corners</text>
+
+    <line x1="436" y1="343" x2="448" y2="343" stroke="#2b76a3" stroke-width="1.2"/>
+    <text x="453" y="347" fill="#1d5a80">Step 3</text>
+    <text x="453" y="359" font-size="9" font-weight="500" fill="#64748b">Fold nose down</text>
+
+    <line x1="436" y1="422" x2="448" y2="422" stroke="#2b76a3" stroke-width="1.2"/>
+    <text x="453" y="426" fill="#1d5a80">Step 4</text>
+    <text x="453" y="438" font-size="9" font-weight="500" fill="#64748b">2nd corners</text>
+
+    <line x1="436" y1="492" x2="448" y2="492" stroke="#b45309" stroke-width="1.2"/>
+    <text x="453" y="496" fill="#92400e">Step 5</text>
+    <text x="453" y="508" font-size="9" font-weight="500" fill="#64748b">Flip lock tab up</text>
+
+    <!-- 25 mm bottom gap bracket -->
+    <path d="M 439 536 L 446 536 L 446 572 L 439 572" fill="none" stroke="#b45309" stroke-width="1.3"/>
+    <text x="453" y="553" class="mono" font-size="9.5" font-weight="700" fill="#92400e">25 mm</text>
+    <text x="453" y="565" font-size="9" font-weight="500" fill="#64748b">~2 fingers gap</text>
+  </g>
+
+  <!-- ==================== TOP-RIGHT PANEL: 3D FINISHED GLIDER ==================== -->
+  <rect x="554" y="82" width="570" height="320" rx="10" fill="url(#sk-sky-bg)" stroke="#e2e8f0" stroke-width="1.25"/>
+  <text x="574" y="106" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.06em" fill="#475569">FINISHED SKY KING &#183; AERODYNAMIC ANATOMY</text>
+
+  <!-- Subtle Flight Arc Behind Plane -->
+  <path d="M 594 358 Q 730 278 996 176" fill="none" stroke="#2b76a3" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <!-- Isometric Sky King Paper Glider -->
+  <g filter="url(#sk-paper-shadow)">
+    <!-- Far Left Wing -->
+    <polygon points="996,178 784,158 686,198 748,256" fill="url(#sk-wing-far)" stroke="#1e3a5f" stroke-width="1.7" stroke-linejoin="round"/>
+    <!-- Far Left Vertical Winglet -->
+    <polygon points="784,158 686,198 678,172 776,134" fill="#eff6ff" stroke="#1e3a5f" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Center Keel / Fuselage -->
+    <polygon points="996,178 748,256 764,302" fill="#cbd5e1" stroke="#1e3a5f" stroke-width="1.7" stroke-linejoin="round"/>
+    <!-- Locked Nose Clamp Indicator on Keel -->
+    <polygon points="950,192 894,210 914,234" fill="#fbbf24" fill-opacity="0.45" stroke="#b45309" stroke-width="1.4" stroke-linejoin="round"/>
+    <!-- Near Right Wing -->
+    <polygon points="996,178 748,256 824,332 922,286" fill="url(#sk-wing-top)" stroke="#1e3a5f" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Near Right Vertical Winglet -->
+    <polygon points="922,286 824,332 818,303 916,258" fill="#dbeafe" stroke="#1e3a5f" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Subtle inner nose reinforcement crease on near wing -->
+    <line x1="996" y1="178" x2="884" y2="262" stroke="#64748b" stroke-width="1.1" stroke-dasharray="4 3"/>
+    <!-- Trailing-Edge Up-Elevator Highlight -->
+    <line x1="752" y1="258" x2="821" y2="328" stroke="#15803d" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="690" y1="199" x2="745" y2="253" stroke="#15803d" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Callout 1: Heavy Locked Nose -->
+  <circle cx="996" cy="178" r="3.5" fill="#b45309"/>
+  <polyline points="996,178 1014,142 1024,142" fill="none" stroke="#b45309" stroke-width="1.4"/>
+  <text x="1028" y="139" font-size="11.5" font-weight="700" fill="#92400e">Locked Nose</text>
+  <text x="1028" y="153" font-size="10" fill="#475569">Front weight,</text>
+  <text x="1028" y="165" font-size="10" fill="#475569">zero tape</text>
+
+  <!-- Callout 2: Vertical Winglets -->
+  <circle cx="728" cy="156" r="3.5" fill="#2b76a3"/>
+  <polyline points="728,156 704,134 690,134" fill="none" stroke="#2b76a3" stroke-width="1.4"/>
+  <text x="684" y="132" text-anchor="end" font-size="11.5" font-weight="700" fill="#1d5a80">Vertical Winglets</text>
+  <text x="684" y="146" text-anchor="end" font-size="10" fill="#475569">1.8 cm tall &#183; stops wobble</text>
+
+  <!-- Callout 3: Sturdy Body Keel -->
+  <circle cx="764" cy="292" r="3.5" fill="#334155"/>
+  <polyline points="764,292 732,340 718,340" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <text x="712" y="338" text-anchor="end" font-size="11.5" font-weight="700" fill="#1e293b">2 cm Body Keel</text>
+  <text x="712" y="352" text-anchor="end" font-size="10" fill="#475569">Pinch here to throw</text>
+
+  <!-- Callout 4: Up-Elevators -->
+  <circle cx="792" cy="298" r="3.5" fill="#15803d"/>
+  <polyline points="792,298 928,358 942,358" fill="none" stroke="#15803d" stroke-width="1.4"/>
+  <text x="948" y="355" font-size="11.5" font-weight="700" fill="#15803d">Mini Up-Elevators</text>
+  <text x="948" y="369" font-size="10" fill="#475569">Curl back edge up 2 mm</text>
+
+  <!-- ==================== BOTTOM-RIGHT-LEFT: REAR Y-SHAPE VIEW ==================== -->
+  <rect x="554" y="418" width="277" height="188" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.25"/>
+  <text x="572" y="442" class="mono" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#475569">REAR VIEW &#183; CHECK THE &#8220;Y&#8221; SHAPE</text>
+
+  <!-- Level reference line -->
+  <line x1="590" y1="532" x2="796" y2="532" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <!-- Plane rear profile (slight upward dihedral Y + vertical winglets) -->
+  <polyline points="602,482 602,510 693,532 784,510 784,482" fill="none" stroke="#1e3a5f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="693" y1="532" x2="693" y2="564" stroke="#1e3a5f" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Dihedral angle hint arcs -->
+  <path d="M 744 532 A 52 52 0 0 0 742 520" fill="none" stroke="#15803d" stroke-width="1.6"/>
+  <text x="752" y="529" class="mono" font-size="9.5" font-weight="700" fill="#15803d">~10&#176;</text>
+  <text x="602" y="473" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#2b76a3">90&#176;</text>
+  <text x="784" y="473" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#2b76a3">90&#176;</text>
+  <text x="693" y="592" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Wings tilt gently UP (never droop!)</text>
+
+  <!-- ==================== BOTTOM-RIGHT-RIGHT: LAUNCH TRAJECTORY ==================== -->
+  <rect x="847" y="418" width="277" height="188" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.25"/>
+  <text x="865" y="442" class="mono" font-size="10" font-weight="700" letter-spacing="0.06em" fill="#475569">HOW TO LAUNCH &#183; LONG GLIDE</text>
+
+  <!-- Smooth upward toss & glide curve -->
+  <path d="M 874 558 Q 936 472 1002 478 T 1102 512" fill="none" stroke="#2b76a3" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#sk-arr-blue)"/>
+  <!-- Launch angle reference -->
+  <line x1="874" y1="558" x2="936" y2="558" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <path d="M 904 558 A 30 30 0 0 0 894 536" fill="none" stroke="#b45309" stroke-width="1.6"/>
+  <text x="912" y="553" class="mono" font-size="9.5" font-weight="700" fill="#b45309">30&#176;&#8211;45&#176;</text>
+  <!-- Mini glider climbing -->
+  <g transform="translate(944,492) rotate(-24)">
+    <polygon points="18,0 -16,-7 -10,0 -16,7" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="18" y1="0" x2="-10" y2="0" stroke="#2b76a3" stroke-width="1.2"/>
+  </g>
+  <!-- Peak label -->
+  <text x="1028" y="472" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">Levels out &amp; glides!</text>
+  <text x="985" y="592" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Smooth upward toss &#8212; don&#8217;t throw hard</text>
+
+  <!-- ==================== BOTTOM LEGEND BAR ==================== -->
+  <rect x="36" y="622" width="1088" height="42" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <line x1="60" y1="643" x2="96" y2="643" stroke="#2b76a3" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <text x="106" y="647" font-size="11.5" font-weight="600" fill="#334155">Valley Fold (fold toward you)</text>
+
+  <line x1="330" y1="643" x2="366" y2="643" stroke="#b45309" stroke-width="2.2" stroke-dasharray="10 4 2 4"/>
+  <text x="376" y="647" font-size="11.5" font-weight="600" fill="#334155">Mountain Fold (fold away from you)</text>
+
+  <line x1="636" y1="643" x2="672" y2="643" stroke="#15803d" stroke-width="2.2" stroke-dasharray="6 4"/>
+  <text x="682" y="647" font-size="11.5" font-weight="600" fill="#334155">Wings &amp; Winglets</text>
+
+  <rect x="854" y="635" width="16" height="16" rx="3" fill="#fbbf24" fill-opacity="0.35" stroke="#b45309" stroke-width="1.4"/>
+  <text x="878" y="647" font-size="11.5" font-weight="600" fill="#334155">Self-Locking Nose Tab (no tape!)</text>
+</svg>

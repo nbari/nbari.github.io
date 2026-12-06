@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Policy Access by IP &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/aws-policy-access-by-ip/">
+    <meta property="og:url" content="https://nbari.com/aws-policy-access-by-ip/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AWS Policy Access by IP">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">AWS Policy Access by IP</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-09-15">September 15, 2017</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/aws/">#aws</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ip/">#ip</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/policy/">#policy</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>Policy to restrict <a rel="external" href="http://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html#Condition">IAM</a> AWS API requests to a specific set of IP addresses.</p>
+<pre class="giallo z-code" ><code data-lang="json"><span class="giallo-l"><span class="z-3">{</span></span>
+<span class="giallo-l"><span class="z-3">    &quot;</span><span class="z-8">Version</span><span class="z-3">&quot;: &quot;</span><span class="z-7">2012-10-17</span><span class="z-3">&quot;,</span></span>
+<span class="giallo-l"><span class="z-3">    &quot;</span><span class="z-8">Statement</span><span class="z-3">&quot;: {</span></span>
+<span class="giallo-l"><span class="z-3">        &quot;</span><span class="z-12">Effect</span><span class="z-3">&quot;: &quot;</span><span class="z-7">Deny</span><span class="z-3">&quot;,</span></span>
+<span class="giallo-l"><span class="z-3">        &quot;</span><span class="z-12">Action</span><span class="z-3">&quot;: &quot;</span><span class="z-7">*</span><span class="z-3">&quot;,</span></span>
+<span class="giallo-l"><span class="z-3">        &quot;</span><span class="z-12">Resource</span><span class="z-3">&quot;: &quot;</span><span class="z-7">*</span><span class="z-3">&quot;,</span></span>
+<span class="giallo-l"><span class="z-3">        &quot;</span><span class="z-12">Condition</span><span class="z-3">&quot;: {</span></span>
+<span class="giallo-l"><span class="z-3">            &quot;</span><span class="z-10">NotIpAddress</span><span class="z-3">&quot;: {</span></span>
+<span class="giallo-l"><span class="z-3">                &quot;</span><span class="z-9">aws:SourceIp</span><span class="z-3">&quot;: [</span></span>
+<span class="giallo-l"><span class="z-3">                    &quot;</span><span class="z-7">10.13.0.0/16</span><span class="z-3">&quot;,</span></span>
+<span class="giallo-l"><span class="z-3">                    &quot;</span><span class="z-7">72.55.175.70/32</span><span class="z-3">&quot;,</span></span>
+<span class="giallo-l"><span class="z-3">                    &quot;</span><span class="z-7">10.100.0.0/16</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">                ]</span></span>
+<span class="giallo-l"><span class="z-3">            }</span></span>
+<span class="giallo-l"><span class="z-3">        }</span></span>
+<span class="giallo-l"><span class="z-3">    }</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span></code></pre>
+<p>After applying this policy others may need to be applied or in case all in one
+required, something like this can be used:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>{</span></span>
+<span class="giallo-l"><span>    &quot;Version&quot;: &quot;2012-10-17&quot;,</span></span>
+<span class="giallo-l"><span>    &quot;Statement&quot;: [{</span></span>
+<span class="giallo-l"><span>        &quot;Effect&quot;: &quot;Deny&quot;,</span></span>
+<span class="giallo-l"><span>        &quot;Action&quot;: &quot;*&quot;,</span></span>
+<span class="giallo-l"><span>        &quot;Resource&quot;: &quot;*&quot;,</span></span>
+<span class="giallo-l"><span>        &quot;Condition&quot;: {</span></span>
+<span class="giallo-l"><span>            &quot;NotIpAddress&quot;: {</span></span>
+<span class="giallo-l"><span>                &quot;aws:SourceIp&quot;: [</span></span>
+<span class="giallo-l"><span>                    &quot;10.13.0.0/16&quot;,</span></span>
+<span class="giallo-l"><span>                    &quot;72.55.175.70/32&quot;,</span></span>
+<span class="giallo-l"><span>                    &quot;10.100.0.0/16&quot;</span></span>
+<span class="giallo-l"><span>                ]</span></span>
+<span class="giallo-l"><span>            }</span></span>
+<span class="giallo-l"><span>        }</span></span>
+<span class="giallo-l"><span>    }, {</span></span>
+<span class="giallo-l"><span>        &quot;Effect&quot;: &quot;Allow&quot;,</span></span>
+<span class="giallo-l"><span>        &quot;Action&quot;: &quot;*&quot;,</span></span>
+<span class="giallo-l"><span>        &quot;Resource&quot;: &quot;*&quot;</span></span>
+<span class="giallo-l"><span>    }]</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>The expected error when policy is applied is similar to:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>Error loading state: AccessDenied: Access Denied</span></span>
+<span class="giallo-l"><span>status code: 403, request id: 5A14AE35A2D7CD1B, host id: ROyNOfAiBNojw7VTJ6tLsZeBjQ5YHILbjfubWg/D8R/C+4HORHGqcIw5ByyTr/HyOP3TWK8Ogbs=</span></span></code></pre>
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/time-wait/">Time wait</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/zip-archive/">zip -r</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

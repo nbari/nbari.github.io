@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ciphers supported &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/ciphers-supported/">
+    <meta property="og:url" content="https://nbari.com/ciphers-supported/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="ciphers supported">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">ciphers supported</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2018-01-08">January 08, 2018</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/nmap/">#nmap</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssl/">#ssl</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/tls/">#tls</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/scanssl/">#scanssl</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>List ciphers supported by an HTTP server:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>nmap --script ssl-enum-ciphers -p 443 www.nbari.com</span></span></code></pre>
+<p>Example of output:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">PORT</span><span class="z-7">    STATE SERVICE</span></span>
+<span class="giallo-l"><span class="z-12">443/tcp</span><span class="z-7"> open  https</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12"> ssl-enum-ciphers:</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">   TLSv1.1:</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">     ciphers:</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA</span><span> (secp256r1) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA</span><span> (secp256r1) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_RSA_WITH_AES_256_CBC_SHA</span><span> (rsa</span><span class="z-10"> 2048</span><span>) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_RSA_WITH_AES_128_CBC_SHA</span><span> (rsa</span><span class="z-10"> 2048</span><span>) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">     compressors:</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       NULL</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">     cipher</span><span class="z-7"> preference: server</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">   TLSv1.2:</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">     ciphers:</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256</span><span> (secp256r1) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256</span><span> (secp256r1) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA</span><span> (secp256r1) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384</span><span> (secp256r1) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384</span><span> (secp256r1) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA</span><span> (secp256r1) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_RSA_WITH_AES_128_GCM_SHA256</span><span> (rsa</span><span class="z-10"> 2048</span><span>) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_RSA_WITH_AES_256_GCM_SHA384</span><span> (rsa</span><span class="z-10"> 2048</span><span>) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_RSA_WITH_AES_128_CBC_SHA256</span><span> (rsa</span><span class="z-10"> 2048</span><span>) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_RSA_WITH_AES_256_CBC_SHA</span><span> (rsa</span><span class="z-10"> 2048</span><span>) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       TLS_RSA_WITH_AES_128_CBC_SHA</span><span> (rsa</span><span class="z-10"> 2048</span><span>) - A</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">     compressors:</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">       NULL</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">     cipher</span><span class="z-7"> preference: server</span></span>
+<span class="giallo-l"><span class="z-3">|</span><span class="z-12">_</span><span class="z-7">  least strength: A</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12">Nmap</span><span class="z-7"> done:</span><span class="z-10"> 1</span><span class="z-7"> IP address</span><span> (1</span><span class="z-7"> host up</span><span>) scanned in 9.18 seconds</span></span></code></pre>
+<p>Also check <code>sslscan</code>:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>brew install sslscan</span></span></code></pre>
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/attachments-from-console/">attachments from console</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/find-and-replace-recursive/">Find and replace recursive</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

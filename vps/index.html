@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vps &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/vps/">
+    <meta property="og:url" content="https://nbari.com/vps/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="vps">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">vps</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2016-12-04">December 04, 2016</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/raw/">#raw</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/images/">#images</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/vps/">#vps</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ipv6/">#ipv6</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/tso/">#tso</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+    <details class="post-toc">
+        <summary>Contents</summary>
+        <ul>
+            
+            <li>
+                <a href="https://nbari.com/vps/#google-cloud-only-ipv4">Google cloud (only ipv4)</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/vps/#amazon-aws-only-ipv4">Amazon AWS (only ipv4)</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/vps/#ipv6-support">IPV6 support</a>
+                
+                <ul>
+                    
+                    <li><a href="https://nbari.com/vps/#vultr">vultr</a></li>
+                    
+                    <li><a href="https://nbari.com/vps/#netcup-avoid-warning">netcup (avoid ⚠️ )</a></li>
+                    
+                    <li><a href="https://nbari.com/vps/#lunanode">lunanode</a></li>
+                    
+                </ul>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/vps/#script-to-create-images">script to create images:</a>
+                
+            </li>
+            
+        </ul>
+    </details>
+    
+
+    <div class="post-content">
+        <p>VPS providers that allow use your own image/kernel</p>
+<h2 id="google-cloud-only-ipv4"><a class="zola-anchor" href="#google-cloud-only-ipv4" aria-label="Anchor link for: google-cloud-only-ipv4">🔗</a>Google cloud (only ipv4)</h2>
+<p>Allows to upload compreses raw images:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>tar --format=gnutar -Szcf disk.tar.gz disk.raw</span></span></code></pre>
+<p><a rel="external" href="https://en.wikipedia.org/wiki/Maximum_transmission_unit">MTU</a>
+needs to be set to 1460 and in some cases disable the
+<a href="/post/checksum-offload/">checksum offload</a></p>
+<h2 id="amazon-aws-only-ipv4"><a class="zola-anchor" href="#amazon-aws-only-ipv4" aria-label="Anchor link for: amazon-aws-only-ipv4">🔗</a>Amazon AWS (only ipv4)</h2>
+<p>Images can't be uploaded compressed, ans disabling <a rel="external" href="https://en.wikipedia.org/wiki/Large_segment_offload">TSO</a> is required:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>ifconfig_DEFAULT=&quot;SYNCDHCP -tso&quot;</span></span></code></pre><h1 id="ipv6-support"><a class="zola-anchor" href="#ipv6-support" aria-label="Anchor link for: ipv6-support">🔗</a>IPV6 support</h1>
+<h2 id="vultr"><a class="zola-anchor" href="#vultr" aria-label="Anchor link for: vultr">🔗</a>vultr</h2>
+<p>https://www.vultr.com/</p>
+<p>Instead of uploading the raw images, they will be fetched, a URL needs to be
+provider from where the image can be downloaded.</p>
+<h2 id="netcup-avoid-warning"><a class="zola-anchor" href="#netcup-avoid-warning" aria-label="Anchor link for: netcup-avoid-warning">🔗</a>netcup (avoid ⚠️ )</h2>
+<p>https://www.netcup.eu/</p>
+<p>Very good prices, Images need to be uploaded via FTP.</p>
+<p>There is an issue while rebooting instances due a bug on QEMU/KVM.</p>
+<ul>
+<li>https://redmine.pfsense.org/issues/4377</li>
+<li>https://bugs.launchpad.net/qemu/+bug/1329956</li>
+</ul>
+<p>To replicate once login is up and running just reboot and later will stuck in
+the booting process like this:</p>
+<p><img src="/img/usbus0-netcup.png" alt="usb2-netcup" loading="lazy" decoding="async" /></p>
+<p>To fix this, the virtual machine needs to be moved to another updated server.</p>
+<blockquote>
+<p>headsup about German Provider Policies</p>
+</blockquote>
+<h2 id="lunanode"><a class="zola-anchor" href="#lunanode" aria-label="Anchor link for: lunanode">🔗</a>lunanode</h2>
+<p>https://lunanode.com</p>
+<p>Similar to netcup but only IPv4 and with "Floating IPs"</p>
+<p>Images need to be in QCOW2 format</p>
+<h1 id="script-to-create-images"><a class="zola-anchor" href="#script-to-create-images" aria-label="Anchor link for: script-to-create-images">🔗</a>script to create images:</h1>
+<p>https://fabrik.red</p>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/ipv6-off/">ipv6 off</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/lshw/">lshw</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

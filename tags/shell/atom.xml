@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - shell</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/shell/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-09-06T13:41:33+02:00</updated>
+    <id>https://nbari.com/tags/shell/atom.xml</id>
+    <entry xml:lang="en">
+        <title>LS_COLORS</title>
+        <published>2018-09-06T13:41:33+02:00</published>
+        <updated>2018-09-06T13:41:33+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ls-colors/"/>
+        <id>https://nbari.com/ls-colors/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ls-colors/">&lt;p&gt;To remove the blinking of symbolic links when doing &lt;code&gt;ls&lt;/code&gt; in Linux:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;LS_COLORS=&amp;quot;ln=35&amp;quot; export LS_COLORS&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;That will set the &lt;code&gt;ln=35&lt;/code&gt; symbolic links to color purple.&lt;/p&gt;
+&lt;p&gt;Params for &lt;code&gt;LS_COLORS&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;di  Directory&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;fi  File&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ln  Symbolic Link&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pi  Fifo file&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;so  Socket file&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;bd  Block (buffered) special file&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cd  Character (unbuffered) special file&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;or  Symbolic Link pointing to a non-existent file (orphan)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mi  Non-existent file pointed to by a symbolic link (visible when you type ls -l)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ex  File which is executable (ie. has &amp;#39;x&amp;#39; set in permissions).&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Another way is to edit &lt;code&gt;~/.dircolors&lt;/code&gt;  and replace the &lt;code&gt;05&lt;/code&gt; (blinking) for example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ORPHAN  05;37;45&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;MISSING 05;37;45&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Change to:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ORPHAN  35&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;MISSING 35&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>No history</title>
+        <published>2018-08-11T15:59:53+02:00</published>
+        <updated>2018-08-11T15:59:53+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/no-history/"/>
+        <id>https://nbari.com/no-history/</id>
+        
+        <content type="html" xml:base="https://nbari.com/no-history/">&lt;p&gt;To avoid having command in history just prefix them with an empty space:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$⎵ uname&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If using &lt;code&gt;zsh&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ echo &amp;quot;&amp;quot; &amp;gt; ~/.zsh_history &amp;amp; exec $SHELL -l&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>exec</title>
+        <published>2018-05-14T11:46:01+02:00</published>
+        <updated>2018-05-14T11:46:01+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/exec/"/>
+        <id>https://nbari.com/exec/</id>
+        
+        <content type="html" xml:base="https://nbari.com/exec/">&lt;p&gt;&lt;strong&gt;exec&lt;/strong&gt; is a functionality of an operating system that runs an executable
+file in the context of an already existing process, replacing the previous
+executable. https://en.wikipedia.org/wiki/Exec_(system_call)&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;exec&lt;/code&gt; replaces the current program in the current process, without &lt;code&gt;fork&lt;/code&gt;ing a
+new process.&lt;/p&gt;
+&lt;p&gt;Examples to use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;exec csh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;This will just replace the existing shell with &lt;code&gt;csh&lt;/code&gt; and only need to type
+&lt;code&gt;exit&lt;/code&gt; once&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Within a script to startup python scripts, for example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#!/bin/sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ENV_FOO=$(uname -a)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;exec gunicorn&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In this case the &lt;code&gt;exec&lt;/code&gt; tells sh to replace itself with &lt;code&gt;gunicorn&lt;/code&gt; this helps to
+send signals directly to &lt;code&gt;gunicorn&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;When using &lt;code&gt;exec&lt;/code&gt; if command is not specified, any redirections take effect in the current shell:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#!/bin/sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;exec 2&amp;gt;&amp;amp;1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;command&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If then calling the script:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ./script 1&amp;gt; out 2&amp;gt; err&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;All the output will be combined in &lt;code&gt;out&lt;/code&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>/bin/sh shell set</title>
+        <published>2016-08-11T11:28:20+02:00</published>
+        <updated>2016-08-11T11:28:20+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/shell-set/"/>
+        <id>https://nbari.com/shell-set/</id>
+        
+        <content type="html" xml:base="https://nbari.com/shell-set/">&lt;p&gt;The Bourne shell (sh) is a shell, or command-line interpreter, for computer operating systems.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;The Bourne shell was the default shell for Unix Version 7. Most Unix-like
+systems continue to have /bin/sh—which will be the Bourne shell, or a symbolic
+link or hard link to a compatible shell even when other shells are used by most
+users. https://en.wikipedia.org/wiki/Bourne_shell&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&quot;set-options&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#set-options&quot; aria-label=&quot;Anchor link for: set-options&quot;&gt;🔗&lt;/a&gt;set options&lt;/h1&gt;
+&lt;p&gt;In &lt;strong&gt;sh&lt;/strong&gt;, the set built-in command has the following options:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;option&lt;/th&gt;&lt;th&gt;Description&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;--&lt;/td&gt;&lt;td&gt;An option of a double-dash (&quot;--&quot;) signifies the end of an option list. This is primarily useful when values listed after the options will start with a dash themselves.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-a&lt;/td&gt;&lt;td&gt;Mark variables which are modified or created for &quot;export&quot;; environment variables set in this way will be passed on to the environments of any subsequent commands.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-e&lt;/td&gt;&lt;td&gt;Exit immediately if a command exits with a non-zero exit status.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-f&lt;/td&gt;&lt;td&gt;Disable file name generation (globbing).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-h&lt;/td&gt;&lt;td&gt;Locate and remember function commands as functions are defined (function commands are normally located when the function is executed).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-n&lt;/td&gt;&lt;td&gt;Read commands but do not execute them.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-t&lt;/td&gt;&lt;td&gt;Exit after reading and executing one command.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-u&lt;/td&gt;&lt;td&gt;Treat unset variables as an error when substituting.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-v&lt;/td&gt;&lt;td&gt;Print shell input lines as they are read.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;-x&lt;/td&gt;&lt;td&gt;Print commands and their arguments as they are executed.&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;Using &lt;code&gt;+&lt;/code&gt; rather than &lt;code&gt;-&lt;/code&gt; causes these flags to be turned off.&lt;/p&gt;
+&lt;p&gt;Example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#!/bin/sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -e&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -x&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;test&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -eq&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;echo&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;never printed&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

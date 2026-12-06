@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - n26</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/n26/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-08-08T23:50:29+02:00</updated>
+    <id>https://nbari.com/tags/n26/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Why is unit testing important?</title>
+        <published>2016-08-08T23:50:29+02:00</published>
+        <updated>2016-08-08T23:50:29+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/unit-testing-important/"/>
+        <id>https://nbari.com/unit-testing-important/</id>
+        
+        <content type="html" xml:base="https://nbari.com/unit-testing-important/">&lt;h1 id=&quot;why-is-unit-testing-important&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#why-is-unit-testing-important&quot; aria-label=&quot;Anchor link for: why-is-unit-testing-important&quot;&gt;🔗&lt;/a&gt;Why is unit testing important?&lt;/h1&gt;
+&lt;p&gt;Short answer, to avoid something like this:&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://n26.com&quot;&gt;&lt;img src=&quot;/img/n26.png&quot; alt=&quot;n26&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;The links are inverted&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Because of that error, people may not be available to download or install the proper app and therefore will lost credibility of the service.&lt;/p&gt;
+&lt;h1 id=&quot;what-is-unit-testing&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#what-is-unit-testing&quot; aria-label=&quot;Anchor link for: what-is-unit-testing&quot;&gt;🔗&lt;/a&gt;What is Unit Testing?&lt;/h1&gt;
+&lt;p&gt;In computer programming, unit testing is a software testing method by which
+individual units of source code, sets of one or more computer program
+modules together with associated control data, usage procedures, and
+operating procedures, are tested to determine whether they are fit for use.
+(https://en.wikipedia.org/wiki/Unit_testing)&lt;/p&gt;
+&lt;h1 id=&quot;the-bottom-line&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-bottom-line&quot; aria-label=&quot;Anchor link for: the-bottom-line&quot;&gt;🔗&lt;/a&gt;The bottom line&lt;/h1&gt;
+&lt;p&gt;If unit testing is written and performed properly and consistently, software
+projects are a lot more effective at delivering the correct solution in a
+predictable and managed way.&lt;/p&gt;
+&lt;p&gt;http://bfy.tw/77kx&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

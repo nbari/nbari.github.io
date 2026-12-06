@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nginx Reverse Proxy Cache &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/nginx-reverse-proxy-cache/">
+    <meta property="og:url" content="https://nbari.com/nginx-reverse-proxy-cache/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Nginx Reverse Proxy Cache">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">Nginx Reverse Proxy Cache</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-08-10">August 10, 2017</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>This is the full configuration for <code>nginx.conf</code>:</p>
+<pre class="giallo z-code" ><code data-lang="nginx"><span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-3">user</span><span> www www</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">worker_processes</span><span>  auto</span><span class="z-3">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">events</span><span> {</span></span>
+<span class="giallo-l"><span class="z-3">    use kqueue;</span></span>
+<span class="giallo-l"><span class="z-3">    worker_connections</span><span class="z-10">  1024</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">http</span><span> {</span></span>
+<span class="giallo-l"><span class="z-3">    include</span><span>       mime.types</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">    default_type</span><span>  application/octet-stream</span><span class="z-3">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-3">    sendfile on;</span></span>
+<span class="giallo-l"><span class="z-3">    tcp_nopush on;</span></span>
+<span class="giallo-l"><span class="z-3">    tcp_nodelay on;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-3">    client_max_body_size</span><span class="z-10"> 30M</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">    keepalive_timeout</span><span class="z-10">    10 10</span><span class="z-3">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-3">    gzip            on;</span></span>
+<span class="giallo-l"><span class="z-3">    gzip_static     on;</span></span>
+<span class="giallo-l"><span class="z-3">    gzip_vary       on;</span></span>
+<span class="giallo-l"><span class="z-3">    gzip_min_length</span><span class="z-10"> 0</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">    gzip_comp_level</span><span class="z-10"> 9</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">    gzip_buffers</span><span class="z-10">    16 8k</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">    gzip_proxied</span><span>    any</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">    gzip_types</span><span> text/plain text/css application/x-javascript text/xml application/xml application/xml+rss text/javascript application/json application/javascript image/svg+xml</span><span class="z-3">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-3">    charset</span><span>   utf-8</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">    server_tokens off;</span></span>
+<span class="giallo-l"><span class="z-3">    server_name_in_redirect off;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-3">    proxy_buffering    on;</span></span>
+<span class="giallo-l"><span class="z-3">    proxy_cache_path</span><span>   /home/cache levels=1:2 keys_zone=rubygems:256m max_size=5g inactive=24h use_temp_path=off</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">    proxy_buffer_size</span><span class="z-10">  8k</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">    proxy_buffers</span><span class="z-10">      8 24k</span><span class="z-3">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">    server</span><span> {</span></span>
+<span class="giallo-l"><span class="z-3">        listen</span><span class="z-10">       80</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">        server_name</span><span>  _</span><span class="z-3">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">        location</span><span class="z-12"> / </span><span>{</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_cache</span><span> rubygems</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_cache_use_stale</span><span> updating </span><span class="z-3">error</span><span> timeout invalid_header http_500 http_502 http_503 http_504</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_cache_revalidate on;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_cache_min_uses</span><span class="z-10"> 1</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_cache_lock on;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_cache_valid</span><span class="z-10"> 200 301 304 2d</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_ignore_headers</span><span> X-Accel-Expires Expires Cache-Control Set-Cookie</span><span class="z-3">;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-3">            proxy_redirect off;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_set_header</span><span> X-Real-IP </span><span class="z-3">$</span><span>remote_addr</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_set_header</span><span> X-Forwarded-For </span><span class="z-3">$</span><span>proxy_add_x_forwarded_for</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_set_header</span><span> X-Forwarded-Proto </span><span class="z-3">$</span><span>scheme</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_set_header</span><span> Host rubygems.org</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_set_header</span><span> Connection </span><span class="z-7">&quot;&quot;</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_http_version</span><span class="z-10"> 1.1</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">            proxy_pass</span><span> https://rubygems.org/</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span>        }</span></span>
+<span class="giallo-l"><span>    }</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>In this case Nginx is used to cache packages from <a rel="external" href="https://rubygems.org">rubygems.org</a>.</p>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/running-multiple-instances-of-the-same-app-in-macos/">Running Multiple Instances of The Same App In MacOS</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/terraform-full-vpc/">Terraform Full Vpc</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

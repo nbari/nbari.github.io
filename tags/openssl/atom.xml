@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - openssl</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/openssl/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2019-03-05T12:34:33+01:00</updated>
+    <id>https://nbari.com/tags/openssl/atom.xml</id>
+    <entry xml:lang="en">
+        <title>openssl SHA1 HMAC</title>
+        <published>2019-03-05T12:34:33+01:00</published>
+        <updated>2019-03-05T12:34:33+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/openssl-sha1-hmac/"/>
+        <id>https://nbari.com/openssl-sha1-hmac/</id>
+        
+        <content type="html" xml:base="https://nbari.com/openssl-sha1-hmac/">&lt;p&gt;To create an &lt;code&gt;HMAC-SHA1&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ echo -n &amp;quot;string&amp;quot; | openssl sha1 -hmac &amp;quot;shared_secret&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ echo -n &amp;quot;string&amp;quot; | openssl dgst -sha1 -hmac &amp;quot;shared_secret&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>htpasswd</title>
+        <published>2018-09-02T11:50:26+02:00</published>
+        <updated>2018-09-02T11:50:26+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/htpasswd/"/>
+        <id>https://nbari.com/htpasswd/</id>
+        
+        <content type="html" xml:base="https://nbari.com/htpasswd/">&lt;p&gt;To create an &lt;code&gt;htpasswd&lt;/code&gt; file (for htaccess &quot;authentication&quot;) using &lt;code&gt;openssl&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ printf &amp;quot;foo:$(openssl passwd -apr1 PASSWORD)\n&amp;quot; &amp;gt;&amp;gt; .htpasswd&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If need to use &lt;code&gt;crypt&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ printf &amp;quot;foo:$(openssl passwd -crypt PASSWORD)\n&amp;quot; &amp;gt;&amp;gt; .htpasswd&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>mysql backup</title>
+        <published>2017-04-11T10:28:49+02:00</published>
+        <updated>2017-04-11T10:28:49+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mysql-backup/"/>
+        <id>https://nbari.com/mysql-backup/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mysql-backup/">&lt;h1 id=&quot;mysqldump-xz-openssl&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#mysqldump-xz-openssl&quot; aria-label=&quot;Anchor link for: mysqldump-xz-openssl&quot;&gt;🔗&lt;/a&gt;mysqldump + xz + openssl&lt;/h1&gt;
+&lt;p&gt;First add to &lt;code&gt;.my.cnf&lt;/code&gt; the proper username/password to avoid getting a warning:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;[&lt;/span&gt;&lt;span&gt;client&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;host&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; = localhost&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;user&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; = dbadmin&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;password&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; = secret&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To take the dump and keep it only for 31 days:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#!/bin/sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;DAY&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=$(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;date&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; +%d&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;mysqldump&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --events --routines --triggers --add-drop-database --compress --hex-blob --opt --skip-comments --single-transaction dbname&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; |&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;xz&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -c&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; |&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;openssl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; smime -encrypt -aes256 -binary -out /safe/path/&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;DAY&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.sql.xz.enc -outform DER /path/to/cert.pem&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;mysqldump&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#mysqldump&quot; aria-label=&quot;Anchor link for: mysqldump&quot;&gt;🔗&lt;/a&gt;mysqldump&lt;/h2&gt;
+&lt;p&gt;The options used:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;mysqldump&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --events --routines --triggers --add-drop-database --compress --hex-blob --opt --skip-comments --single-transaction --databases dbname&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;The --databases option will add the CREATE DATABASE&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Example multiple databases:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;mysqldump&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --events --routines --triggers&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;--add-drop-database&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --compress --hex-blob&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;--opt&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --skip-comments --single-transaction&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;--databases&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; dbname dbname2 dbname3&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;xz&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#xz&quot; aria-label=&quot;Anchor link for: xz&quot;&gt;🔗&lt;/a&gt;xz&lt;/h2&gt;
+&lt;p&gt;Compress the output:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;xz -c&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;-c is to write to stdout&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;openssl-encrypt&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#openssl-encrypt&quot; aria-label=&quot;Anchor link for: openssl-encrypt&quot;&gt;🔗&lt;/a&gt;openssl (encrypt)&lt;/h2&gt;
+&lt;p&gt;Encrypt the backup using asymmetric encryption (key pairs):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;openssl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; smime -encrypt -aes256 -stream -binary -out /safe/path/&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;DAY&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.sql.xz.enc -outform DER /path/to/cert.pem&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Notice the -stream option, it helps to encrypt files bigger than 1.5 GB, and ouput is piped: xz -c |&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;How to create a pair of keys using openssl:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; openssl req -x509 -newkey rsa:4096 -sha256 -nodes -keyout example.key -out example.pem -subj&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/CN=example.com&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -days&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 3650&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;To add password to the key remove the &lt;code&gt;-nodes&lt;/code&gt; (No DES encryption) options. https://security.stackexchange.com/a/106530/54143&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;decrypt&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#decrypt&quot; aria-label=&quot;Anchor link for: decrypt&quot;&gt;🔗&lt;/a&gt;Decrypt&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;openssl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; smime -decrypt -in database.sql.xz.enc -binary -inform DEM -inkey example.key -out database.sql.xz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;un-compress&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#un-compress&quot; aria-label=&quot;Anchor link for: un-compress&quot;&gt;🔗&lt;/a&gt;Un-compress&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;xz&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -d database.sql.xz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ssh rsa public key encryption</title>
+        <published>2016-09-29T15:22:12+02:00</published>
+        <updated>2016-09-29T15:22:12+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ssh-rsa-public-key-encryption/"/>
+        <id>https://nbari.com/ssh-rsa-public-key-encryption/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ssh-rsa-public-key-encryption/">&lt;p&gt;Encrypt a file using ssh public keys.&lt;/p&gt;
+&lt;p&gt;Create ssh public key in PEM format:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; ssh-keygen -f id_rsa.pub -e -m PKCS8 &amp;gt; id_rsa.pem.pub&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Use openssl to encrypt/decrypt&lt;/p&gt;
+&lt;p&gt;Encrypt:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;openssl rsautl -encrypt -pubin -inkey ~/.ssh/id_rsa.pem.pub -ssl -in test.txt -out test.txt.enc&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Decrypt:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;openssl rsautl -decrypt -inkey ~/.ssh/id_rsa -in test.txt.enc -out test.txt.enc.txt&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>openssl cheat sheet</title>
+        <published>2016-06-22T13:37:44+02:00</published>
+        <updated>2016-06-22T13:37:44+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/openssl-cheat-sheet/"/>
+        <id>https://nbari.com/openssl-cheat-sheet/</id>
+        
+        <content type="html" xml:base="https://nbari.com/openssl-cheat-sheet/">&lt;p&gt;To display the contents of a &lt;a rel=&quot;external&quot; href=&quot;http://serverfault.com/a/9717/94862&quot;&gt;PEM&lt;/a&gt; formatted certificate:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl x509 -in the-cert.pm -text&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Connecting to the server:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl s_client -showcerts -connect imap.ejemplo.org:993 &amp;lt; /dev/null&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Test smtp 587:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl s_client -host smtp.gmail.com -port 587 -starttls smtp -crlf&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Checking the Validity Date:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl s_client -showcerts -connect nbari.com:443 2&amp;gt;/dev/null | openssl x509 -noout -dates&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Encode base64 a file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl enc -base64 -in file.txt -out file.txt.enc&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;if no ssl: python -m base64 -d&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Create pair of keys (self signed certificate):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl req -x509 -newkey rsa:4096 -sha256 -nodes -keyout example.key -out example.crt -subj &amp;quot;/CN=example.com&amp;quot; -days 3650&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Test speed of signatures:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl speed sha256 sha512&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Change pass-phrase of a key, you will need to specify the old pass-phrase and
+then spedify a new one:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl rsa -des3 -in example.key -out example.key.new&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;encrypt-decrypt&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#encrypt-decrypt&quot; aria-label=&quot;Anchor link for: encrypt-decrypt&quot;&gt;🔗&lt;/a&gt;encrypt / decrypt&lt;/h2&gt;
+&lt;p&gt;Encrypt:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl aes-256-cbc -a -salt -in file.txt -out file.txt.enc&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Decrypt:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl aes-256-cbc -d -a -in file.txt.enc -out file.txt&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

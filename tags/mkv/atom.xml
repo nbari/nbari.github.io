@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - mkv</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/mkv/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-02-20T20:49:14+01:00</updated>
+    <id>https://nbari.com/tags/mkv/atom.xml</id>
+    <entry xml:lang="en">
+        <title>add subtitles</title>
+        <published>2017-02-20T20:49:14+01:00</published>
+        <updated>2017-02-20T20:49:14+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/add-subtitles/"/>
+        <id>https://nbari.com/add-subtitles/</id>
+        
+        <content type="html" xml:base="https://nbari.com/add-subtitles/">&lt;h1 id=&quot;add-subtitles-to-a-mkv-file&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#add-subtitles-to-a-mkv-file&quot; aria-label=&quot;Anchor link for: add-subtitles-to-a-mkv-file&quot;&gt;🔗&lt;/a&gt;Add subtitles to a mkv file:&lt;/h1&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ffmpeg -i input.mkv -f srt -i input.srt  -map 0:0 -map 0:1 -map 1:0 -c:v copy -c:a copy -c:s srt  output.mkv&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

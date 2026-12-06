@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - nfs</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/nfs/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-05-28T20:26:20+02:00</updated>
+    <id>https://nbari.com/tags/nfs/atom.xml</id>
+    <entry xml:lang="en">
+        <title>mount nfs</title>
+        <published>2017-05-28T20:26:20+02:00</published>
+        <updated>2017-05-28T20:26:20+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mount-nfs/"/>
+        <id>https://nbari.com/mount-nfs/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mount-nfs/">&lt;p&gt;To avoid hanging out the system while mounting &lt;code&gt;NFS&lt;/code&gt; shares on boot time add the
+option &lt;code&gt;bg&lt;/code&gt; to the &lt;code&gt;/etc/fstab&lt;/code&gt;, example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;192.168.1.2:/4T /plex/4T        nfs     rw,bg      0       0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This will help to boot and in background continue trying to mount in case of getting a &quot;time out&quot;&lt;/p&gt;
+&lt;p&gt;From the man page: &lt;code&gt;mount_nfs&lt;/code&gt;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;bg      If an initial attempt to contact the server fails, fork&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        off a child to keep trying the mount in the background.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        Useful for fstab(5), where the file system mount is not&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        critical to multiuser operation.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - protobuf</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/protobuf/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-06-23T20:10:58+02:00</updated>
+    <id>https://nbari.com/tags/protobuf/atom.xml</id>
+    <entry xml:lang="en">
+        <title>grpc</title>
+        <published>2017-06-23T20:10:58+02:00</published>
+        <updated>2017-06-23T20:10:58+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/grpc/"/>
+        <id>https://nbari.com/grpc/</id>
+        
+        <content type="html" xml:base="https://nbari.com/grpc/">&lt;h1 id=&quot;what-is-grpc&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#what-is-grpc&quot; aria-label=&quot;Anchor link for: what-is-grpc&quot;&gt;🔗&lt;/a&gt;What is gRPC?&lt;/h1&gt;
+&lt;p&gt;A remote procedure call
+(&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Remote_procedure_call&quot;&gt;RPC&lt;/a&gt;)
+framework that by default uses
+&lt;a rel=&quot;external&quot; href=&quot;https://developers.google.com/protocol-buffers/docs/overview&quot;&gt;protocol buffers&lt;/a&gt;
+as the Interface Definition Language (IDL). One of the initial benefits is
+the ability to be able to define and codify your service requirements via a
+&lt;strong&gt;.proto&lt;/strong&gt; file.&lt;/p&gt;
+&lt;p&gt;It uses HTTP/2 for transport but &lt;strong&gt;is not yet available for use within the
+browser&lt;/strong&gt;, therefore currently mainly in use for Inter-Process Communication (IPC)
+within microservices.&lt;/p&gt;
+&lt;h1 id=&quot;the-workflow-to-create-a-grpc-service&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-workflow-to-create-a-grpc-service&quot; aria-label=&quot;Anchor link for: the-workflow-to-create-a-grpc-service&quot;&gt;🔗&lt;/a&gt;The workflow to create a gRPC service&lt;/h1&gt;
+&lt;ol&gt;
+&lt;li&gt;Create the service definition and payload structure in the &lt;code&gt;.proto&lt;/code&gt; file.&lt;/li&gt;
+&lt;li&gt;Generate the gRPC code from the &lt;code&gt;.proto&lt;/code&gt; file.&lt;/li&gt;
+&lt;li&gt;Implement the server in one of the supported languages.&lt;/li&gt;
+&lt;li&gt;Create the client that invokes the service thought the Stub.&lt;/li&gt;
+&lt;li&gt;Run the server and client(s).&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h3 id=&quot;proto&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#proto&quot; aria-label=&quot;Anchor link for: proto&quot;&gt;🔗&lt;/a&gt;.proto&lt;/h3&gt;
+&lt;p&gt;The first step when working with protocol buffers is to define the structure for
+the data you want to serialize in a proto file: this is an ordinary text file
+with a &lt;strong&gt;.proto&lt;/strong&gt; extension. Protocol buffer data is structured as messages,
+where each message is a small logical record of information containing a series
+of name-value pairs called fields. Here’s a simple example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;message Person {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  string name = 1;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  int32 id = 2;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  bool has_ponycopter = 3;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Once you have your service defined, you can utilise a command line compiler to
+generate stubs and code in multiple programming languages. So you can generate
+a client and server with the Go programming language, and then using the same
+&lt;strong&gt;.proto&lt;/strong&gt; file generate a client/server with Ruby.&lt;/p&gt;
+&lt;h1 id=&quot;install-grpc&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#install-grpc&quot; aria-label=&quot;Anchor link for: install-grpc&quot;&gt;🔗&lt;/a&gt;Install gRPC&lt;/h1&gt;
+&lt;p&gt;To install this package, you need to install Go and setup your Go workspace on
+your computer. The simplest way to install the library is to run:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ go get -u google.golang.org/grpc&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Next, install the protoc plugin for Go:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ go get -u github.com/golang/protobuf/protoc-gen-go&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;hello-world-service-example&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#hello-world-service-example&quot; aria-label=&quot;Anchor link for: hello-world-service-example&quot;&gt;🔗&lt;/a&gt;Hello World service example&lt;/h1&gt;
+&lt;p&gt;Example of a service definition &lt;code&gt;helloworld.proto&lt;/code&gt; using syntatx &lt;a rel=&quot;external&quot; href=&quot;https://developers.google.com/protocol-buffers/docs/proto3#specifying-field-types&quot;&gt;proto3&lt;/a&gt;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;syntax = &amp;quot;proto3&amp;quot;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;package helloworld;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;// The greeting service definition.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;service Greeter {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  // Sends a greeting&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  rpc SayHello (HelloRequest) returns (HelloReply) {}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;// The request message containing the user&amp;#39;s name.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;message HelloRequest {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  string name = 1;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;// The response message containing the greetings&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;message HelloReply {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  string message = 1;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;The package value is used (conveniently) as the name of the Go package, in this case &quot;helloworld&quot;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;The service &lt;code&gt;Greeter&lt;/code&gt; exposes a method named &lt;code&gt;SayHello&lt;/code&gt; if you would like more
+methods you could do something like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;// The greeting service definition.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;service Greeter {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  rpc SayHello (HelloRequest) returns (HelloReply) {}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  rpc SayHelloAgain (HelloRequest) returns (HelloReply) {}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Now service &lt;code&gt;Greeter&lt;/code&gt; exposes method &lt;code&gt;SayHello&lt;/code&gt; and &lt;code&gt;SayHelloAgain&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;syntax-explanation&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#syntax-explanation&quot; aria-label=&quot;Anchor link for: syntax-explanation&quot;&gt;🔗&lt;/a&gt;Syntax Explanation&lt;/h2&gt;
+&lt;p&gt;Inside the &lt;code&gt;service&lt;/code&gt; statement &lt;code&gt;Greeter&lt;/code&gt; we state that we want a RPC service
+that as a &lt;code&gt;SayHello&lt;/code&gt; method and that method accepts something of type
+&lt;code&gt;HelloRequest&lt;/code&gt; and returns something of type &lt;code&gt;HelloReply&lt;/code&gt;. The &lt;code&gt;message&lt;/code&gt;
+statement defines what &lt;code&gt;HelloRequest&lt;/code&gt; and &lt;code&gt;HelloReply&lt;/code&gt; look like.&lt;/p&gt;
+&lt;p&gt;The numbers assigned to the property (e.g. both &lt;code&gt;name = 1&lt;/code&gt; and &lt;code&gt;message = 1&lt;/code&gt;)
+are known as &#39;tags&#39;. Effectively, tags with a number between 1 and 15 take one
+byte to encode where as tags between 16 and 2047 take two bytes to encode.
+The idea is that you should reserve the tags 1 through 15 for very frequently
+occurring message elements.&lt;/p&gt;
+&lt;h1 id=&quot;create-the-code-protoc&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#create-the-code-protoc&quot; aria-label=&quot;Anchor link for: create-the-code-protoc&quot;&gt;🔗&lt;/a&gt;Create the code protoc&lt;/h1&gt;
+&lt;p&gt;When using go you could keep this per repository in this case the package name
+is &lt;code&gt;helloworld&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ cd $GOPATH/src/github.com/&amp;lt;your thing&amp;gt;/helloworld&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And then:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;protoc -I helloworld/ helloworld/helloworld.proto --go_out=plugins=grpc:helloworld&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This will create go code in a file named
+&lt;a rel=&quot;external&quot; href=&quot;https://github.com/nbari/go-sandbox/blob/master/grpc/helloworld/helloworld.pb.go&quot;&gt;helloworld.pb.go&lt;/a&gt;
+and can be used to create the
+&lt;a rel=&quot;external&quot; href=&quot;https://github.com/nbari/go-sandbox/blob/master/grpc/server/main.go&quot;&gt;server&lt;/a&gt;
+and
+&lt;a rel=&quot;external&quot; href=&quot;https://github.com/nbari/go-sandbox/blob/master/grpc/client/main.go&quot;&gt;client&lt;/a&gt;&lt;/p&gt;
+&lt;h3 id=&quot;when-should-you-use-rest&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#when-should-you-use-rest&quot; aria-label=&quot;Anchor link for: when-should-you-use-rest&quot;&gt;🔗&lt;/a&gt;When should you use REST?&lt;/h3&gt;
+&lt;p&gt;If interoperability is your primary concern, nothing beats REST. There are no
+special technologies needed, and you can leverage all of the widely deployed
+infrastructure and tools that support the modern Web.&lt;/p&gt;
+&lt;h3 id=&quot;when-should-you-use-rpc&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#when-should-you-use-rpc&quot; aria-label=&quot;Anchor link for: when-should-you-use-rpc&quot;&gt;🔗&lt;/a&gt;When should you use RPC?&lt;/h3&gt;
+&lt;p&gt;If performance is your primary concern, RPC can provide an edge by leveraging
+serialized data formats and alternative transport mechanisms.&lt;/p&gt;
+&lt;div class=&quot;video-embed&quot;&gt;
+    &lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/XaMr--wAuSI&quot; title=&quot;YouTube video&quot; loading=&quot;lazy&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+</content>
+        
+    </entry>
+</feed>

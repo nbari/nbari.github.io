@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - go</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/go/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2019-05-14T19:10:27+02:00</updated>
+    <id>https://nbari.com/tags/go/atom.xml</id>
+    <entry xml:lang="en">
+        <title>//+build disable</title>
+        <published>2019-05-14T19:10:27+02:00</published>
+        <updated>2019-05-14T19:10:27+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/build-disable/"/>
+        <id>https://nbari.com/build-disable/</id>
+        
+        <content type="html" xml:base="https://nbari.com/build-disable/">&lt;p&gt;In &lt;a rel=&quot;external&quot; href=&quot;https://golang.org&quot;&gt;go&lt;/a&gt; if need to sketch something and end having &lt;code&gt;func main()&lt;/code&gt; in two files, you could ignore building one by adding at the top of the
+file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;// +build disable&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This is a &lt;a rel=&quot;external&quot; href=&quot;https://golang.org/pkg/go/build/#hdr-Build_Constraints&quot;&gt;build constraint&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;A build constraint, also known as a build tag, is a line comment that begins:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;// +build&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Golang HTTP Timeouts</title>
+        <published>2017-12-01T20:00:24+01:00</published>
+        <updated>2017-12-01T20:00:24+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/golang-http-timeouts/"/>
+        <id>https://nbari.com/golang-http-timeouts/</id>
+        
+        <content type="html" xml:base="https://nbari.com/golang-http-timeouts/">&lt;p&gt;If this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;http: Accept error: accept tcp [::]:80: accept4: too many open files; retrying in 40ms&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Check that your go server is using proper timeouts, example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;go&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;srv&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; := &amp;amp;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;http&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;Server&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        Addr&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;:         &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;:80&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        Handler&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;:&lt;/span&gt;&lt;span&gt;      router&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        ReadTimeout&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  5&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; *&lt;/span&gt;&lt;span&gt; time&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span&gt;Second&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        WriteTimeout&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 10&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; *&lt;/span&gt;&lt;span&gt; time&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span&gt;Second&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;log&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;Fatal&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span&gt;srv&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;ListenAndServe&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;())&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts/&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Go Benchmarking</title>
+        <published>2017-09-24T22:43:18+02:00</published>
+        <updated>2017-09-24T22:43:18+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/go-bench/"/>
+        <id>https://nbari.com/go-bench/</id>
+        
+        <content type="html" xml:base="https://nbari.com/go-bench/">&lt;p&gt;To exclude all the tests and just run the benchmarks:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;go test -run=^$ -bench=.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Profile:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;go test -cpuprofile=cpu.out -benchmem -memprofile=mem.out -run=^$ -bench=&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Using &lt;code&gt;pprof&lt;/code&gt;:&lt;/p&gt;
+&lt;p&gt;CPU:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;go tool pprof &amp;lt;your-binary&amp;gt;.test cpu.out&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;MEM:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;go tool pprof -alloc_objects &amp;lt;your-binary&amp;gt;.test mem.out&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Go Tooling in Action&lt;/p&gt;
+&lt;div class=&quot;video-embed&quot;&gt;
+    &lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/uBjoTxosSys&quot; title=&quot;YouTube video&quot; loading=&quot;lazy&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Webcrypto and Go</title>
+        <published>2017-08-17T18:14:57+02:00</published>
+        <updated>2017-08-17T18:14:57+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/webcrypto-and-go/"/>
+        <id>https://nbari.com/webcrypto-and-go/</id>
+        
+        <content type="html" xml:base="https://nbari.com/webcrypto-and-go/">&lt;p&gt;Encrypt on client side using javascript
+&lt;a rel=&quot;external&quot; href=&quot;https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API&quot;&gt;WebCrypto&lt;/a&gt; and
+decrypt on backend using &lt;a rel=&quot;external&quot; href=&quot;https://golang.org/&quot;&gt;go&lt;/a&gt;:&lt;/p&gt;
+&lt;p&gt;javascript code:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;javascript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;async function&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; aesGcmEncrypt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span class=&quot; z-i&quot;&gt;plaintext&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span class=&quot; z-i&quot;&gt; password&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;) {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; pwUtf8&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; = new&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; TextEncoder&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;()&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;encode&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;password&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                                 // encode password as UTF-8&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; pwHash&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; await&lt;/span&gt;&lt;span&gt; crypto&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span&gt;subtle&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;digest&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;SHA-256&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;,&lt;/span&gt;&lt;span&gt; pwUtf8&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                      // hash the password&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; iv&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; crypto&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;getRandomValues&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;new&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; Uint8Array&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;12&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;))&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                             // get 96-bit random iv&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; alg&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; = {&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt; name&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;: &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;AES-GCM&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;,&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt; iv&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;:&lt;/span&gt;&lt;span&gt; iv&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; };&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                                           // specify algorithm to use&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; key&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; await&lt;/span&gt;&lt;span&gt; crypto&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span&gt;subtle&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;importKey&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;raw&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;,&lt;/span&gt;&lt;span&gt; pwHash&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span&gt; alg&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-11&quot;&gt; false&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;encrypt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;])&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; // generate key from pw&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; ptUint8&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; = new&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; TextEncoder&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;()&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;encode&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;plaintext&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                               // encode plaintext as UTF-8&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; ctBuffer&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; await&lt;/span&gt;&lt;span&gt; crypto&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span&gt;subtle&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;encrypt&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;alg&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span&gt; key&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span&gt; ptUint8&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                   // encrypt plaintext using key&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; ctArray&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; Array&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;from&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;new&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; Uint8Array&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;ctBuffer&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;))&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                              // ciphertext as byte array&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; ctStr&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; ctArray&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;map&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot; z-i&quot;&gt;byte&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span&gt; String&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;fromCharCode&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;byte&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;))&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;join&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;             // ciphertext as string&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; ctBase64&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; btoa&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;ctStr&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                                                      // encode ciphertext as base64&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; ivHex&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; Array&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;from&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;iv&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;map&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot; z-i&quot;&gt;b&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt; (&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;00&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39; +&lt;/span&gt;&lt;span&gt; b&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;toString&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;16&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;))&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;slice&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;-&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;2&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;))&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;join&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; // iv as hex string&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;    return&lt;/span&gt;&lt;span&gt; ivHex&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;+&lt;/span&gt;&lt;span&gt;ctBase64&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                                                             // return iv+ciphertext&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;async function&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; aesGcmDecrypt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span class=&quot; z-i&quot;&gt;ciphertext&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span class=&quot; z-i&quot;&gt; password&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;) {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; pwUtf8&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; = new&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; TextEncoder&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;()&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;encode&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;password&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                                 // encode password as UTF-8&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; pwHash&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; await&lt;/span&gt;&lt;span&gt; crypto&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span&gt;subtle&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;digest&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;SHA-256&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;,&lt;/span&gt;&lt;span&gt; pwUtf8&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                      // hash the password&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; iv&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span&gt; ciphertext&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;slice&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;24&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;match&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;{2}/&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;map&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot; z-i&quot;&gt;byte&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; parseInt&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;byte&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 16&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;))&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;  // get iv from ciphertext&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; alg&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; = {&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt; name&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;: &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;AES-GCM&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;,&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt; iv&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;: new&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; Uint8Array&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;iv&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; };&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                           // specify algorithm to use&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; key&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; await&lt;/span&gt;&lt;span&gt; crypto&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span&gt;subtle&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;importKey&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;raw&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;,&lt;/span&gt;&lt;span&gt; pwHash&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span&gt; alg&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-11&quot;&gt; false&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt; [&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;decrypt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;])&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; // use pw to generate key&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; ctStr&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; atob&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;ciphertext&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;slice&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;24&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;))&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                                          // decode base64 ciphertext&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; ctUint8&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; = new&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; Uint8Array&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;ctStr&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;match&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;/&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;g&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;map&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot; z-i&quot;&gt;ch&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span&gt; ch&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;charCodeAt&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)))&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;     // ciphertext as Uint8Array&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;    // note: why doesn&amp;#39;t ctUint8 = new TextEncoder().encode(ctStr) work?&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; plainBuffer&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; await&lt;/span&gt;&lt;span&gt; crypto&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span&gt;subtle&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;decrypt&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;alg&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span&gt; key&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span&gt; ctUint8&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                // decrypt ciphertext using key&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;    const&lt;/span&gt;&lt;span&gt; plaintext&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; = new&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; TextDecoder&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;()&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;decode&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;plainBuffer&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                           // decode password from UTF-8&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;    return&lt;/span&gt;&lt;span&gt; plaintext&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;                                                                  // return the plaintext&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Backend code:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;package main&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;import (&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	&amp;quot;bytes&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	&amp;quot;crypto/aes&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	&amp;quot;crypto/cipher&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	&amp;quot;crypto/sha256&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	&amp;quot;encoding/base64&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	&amp;quot;encoding/hex&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	&amp;quot;fmt&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	&amp;quot;io&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	&amp;quot;log&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;func main() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	data := &amp;quot;e2f4b56b1961ca12d38031420DVbsv0o5Tux4MUCGG0ZcMUZ7yZHlSWn3DsZJmbg&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	message := bytes.Buffer{}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	iv, err := hex.DecodeString(data[:24])&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	if err != nil {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;		log.Fatal(err)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	message.Write(iv)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	payload, err := base64.StdEncoding.DecodeString(data[24:])&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	if err != nil {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;		fmt.Println(&amp;quot;decode error:&amp;quot;, err)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;		return&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	message.Write(payload)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	h := sha256.New()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	io.WriteString(h, &amp;quot;pw&amp;quot;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	key := h.Sum(nil)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	out, err := Decrypt(key, message.Bytes())&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	if err != nil {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;		fmt.Println(&amp;quot;decode error:&amp;quot;, err)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;		return&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	fmt.Printf(&amp;quot;message: %s\n&amp;quot;, out)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;// Decrypt AES-256 GCM&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;func Decrypt(password, message []byte) ([]byte, error) {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	c, err := aes.NewCipher(password)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	if err != nil {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;		return nil, err&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	gcm, err := cipher.NewGCM(c)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	if err != nil {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;		return nil, err&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	nonce := make([]byte, gcm.NonceSize())&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	copy(nonce, message[:gcm.NonceSize()])&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	out, err := gcm.Open(nil, nonce, message[gcm.NonceSize():], nil)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	if err != nil {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;		return nil, err&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	return out, nil&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Example of web page &lt;code&gt;index.html&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;html&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;!&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;DOCTYPE&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; html&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;html&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;head&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;meta&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; charset&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;UTF-8&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; /&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;meta&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; name&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;viewport&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; content&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;width=device-width&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot; /&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;title&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span&gt;test webcrypto&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;title&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;script&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; src&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;common.js&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&amp;gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;script&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;script&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        (&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;async&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;()&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt; =&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;            const&lt;/span&gt;&lt;span&gt; ciphertext&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; await&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; aesGcmEncrypt&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;my secret text&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;, &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;pw&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;            out&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; =&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; await&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; aesGcmDecrypt&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;ciphertext&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;, &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;pw&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;            console&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;log&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;(&lt;/span&gt;&lt;span&gt;ciphertext&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;,&lt;/span&gt;&lt;span&gt; out&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;        }&lt;/span&gt;&lt;span&gt;)()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;script&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;head&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;body&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;check your console.log&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;body&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;/&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;html&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To test create a directory with &lt;code&gt;index.html&lt;/code&gt; and &lt;code&gt;common.js&lt;/code&gt; and execute command
+&lt;a rel=&quot;external&quot; href=&quot;https://github.com/nbari/www&quot;&gt;www&lt;/a&gt;:&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>dsymutil golang</title>
+        <published>2017-04-04T14:02:14+02:00</published>
+        <updated>2017-04-04T14:02:14+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/dsymutil-golang/"/>
+        <id>https://nbari.com/dsymutil-golang/</id>
+        
+        <content type="html" xml:base="https://nbari.com/dsymutil-golang/">&lt;p&gt;Go executables broken in macOS 10.12.X&lt;/p&gt;
+&lt;p&gt;When compiling and executing this may happen:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ zsh: killed ./main&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Temporary fix:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ln -s /usr/bin/true /usr/local/bin/dsymutil&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>nil pointer</title>
+        <published>2017-03-17T17:03:36+01:00</published>
+        <updated>2017-03-17T17:03:36+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/nil-pointer/"/>
+        <id>https://nbari.com/nil-pointer/</id>
+        
+        <content type="html" xml:base="https://nbari.com/nil-pointer/">&lt;p&gt;To check that &lt;code&gt;x&lt;/code&gt; implements &lt;code&gt;y&lt;/code&gt;, example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;go&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;package&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; main&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;import&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; (&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;fmt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;io&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;os&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;var&lt;/span&gt;&lt;span&gt; _&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; io&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;ReadCloser&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; = (*&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;os&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;File&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)(nil)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;func&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; main&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    fmt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;Println&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Hello, playground&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;https://play.golang.org/p/hoi5_GQEpD&lt;/p&gt;
+&lt;p&gt;To check that &lt;code&gt;os.File&lt;/code&gt; is an &lt;code&gt;io.ReadCloser&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;var _ io.ReadCloser = (*os.File)(nil)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;go&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;package&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; main&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;import&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; (&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;	&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;fmt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;	&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;io&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;	&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;os&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;var&lt;/span&gt;&lt;span&gt; _&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; io&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;ReadCloser&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; = (*&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;os&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;Process&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)(nil)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;func&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; main&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;	fmt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;.&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt;Println&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Hello, playground&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;https://play.golang.org/p/7uHmjn3ggT&lt;/p&gt;
+&lt;p&gt;The error in this case would be:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;main.go:9: cannot use (*os.Process)(nil) (type *os.Process) as type io.ReadCloser in assignment:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;*os.Process does not implement io.ReadCloser (missing Close method)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

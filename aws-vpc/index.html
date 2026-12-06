@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS VPC &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/aws-vpc/">
+    <meta property="og:url" content="https://nbari.com/aws-vpc/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="AWS VPC">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=6554316df99ebc830ece">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">AWS VPC</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2016-06-18">June 18, 2016</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">4 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/aws/">#aws</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/vpc/">#VPC</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <blockquote>
+<p>Amazon Virtual Private Cloud (Amazon VPC) enables you to launch Amazon Web
+Services (AWS) resources into a virtual network that you've defined. This
+virtual network closely resembles a traditional network that you'd operate in
+your own data center, with the benefits of using the scalable infrastructure of
+AWS.</p>
+</blockquote>
+<p><img src="/img/vpc.png" alt="VPC" loading="lazy" decoding="async" /></p>
+<h1 id="things-to-keep-in-mind"><a class="zola-anchor" href="#things-to-keep-in-mind" aria-label="Anchor link for: things-to-keep-in-mind">🔗</a>Things to keep in mind.</h1>
+<h2 id="normalize-your-network"><a class="zola-anchor" href="#normalize-your-network" aria-label="Anchor link for: normalize-your-network">🔗</a>Normalize your network</h2>
+<p>First of all, do not invent IP's, please use and
+create a normalized range using the private ranges:
+https://en.wikipedia.org/wiki/Classful_network#Introduction_of_address_classes</p>
+<p>If you chose something like <code>10.0.0.0/16</code> (class A),
+create your segments in ascending order, for example for the
+<strong>public</strong> segment (color yellow in the above image) in where instances can get an
+[Elastic IP Address](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses -eip.html)
+create small segments, something like:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>10.0.0.0/24</span></span>
+<span class="giallo-l"><span>10.0.1.0/24</span></span>
+<span class="giallo-l"><span>10.0.2.0/24</span></span></code></pre>
+<blockquote>
+<p>mask 24 gives you 254 available IP's</p>
+</blockquote>
+<p>For the <strong>private</strong> segment (color green) in where instances need
+<a rel="external" href="https://en.wikipedia.org/wiki/Network_address_translation">NAT</a> you can crate
+bigger segments (2046 hosts per segment):</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>10.0.8.0/21</span></span>
+<span class="giallo-l"><span>10.0.16.0/21</span></span>
+<span class="giallo-l"><span>10.0.24.0/21</span></span></code></pre>
+<blockquote>
+<p>mask 21 gives you 2046 available IP's</p>
+</blockquote>
+<p><a rel="external" href="http://jodies.de/ipcalc">IPCalc</a> can help you get going while setting your network:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ brew install ipcalc</span></span></code></pre><h2 id="avoid-using-an-ssh-bastion-host"><a class="zola-anchor" href="#avoid-using-an-ssh-bastion-host" aria-label="Anchor link for: avoid-using-an-ssh-bastion-host">🔗</a>Avoid using an SSH Bastion Host</h2>
+<p>If possible, the order of preference instead of having an instance listening for
+ssh connection:</p>
+<ol>
+<li>Create a <a rel="external" href="http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_VPN.html">hardware VPN</a> between your office and AWS.</li>
+<li>Use a VPN instance with <a rel="external" href="https://openvpn.net/">openvpn</a> or <a rel="external" href="https://en.wikipedia.org/wiki/Layer_2_Tunneling_Protocol">L2TP</a>.</li>
+<li>If you still want to use a Bastion Host, at least chagne the default SSH port, or implement <a href="/post/portknocking/">portknocking</a>.</li>
+</ol>
+<p>To keep it short the whole point of this is security. If you are already setting
+up a VPC, try to stick to it, the idea at the end is to have an infrastructure
+capable of scaling and running your applications as easy as possible but keeping
+in mind security.</p>
+<h2 id="nat-gateway"><a class="zola-anchor" href="#nat-gateway" aria-label="Anchor link for: nat-gateway">🔗</a>NAT GATEWAY</h2>
+<p>You can only have NAT GATEWAY for all subnets, just be sure to attach it to the public segment.</p>
+<p><img src="/img/nat-gateway-diagram.png" alt="nat gateway" loading="lazy" decoding="async" /></p>
+<h1 id="network-segments"><a class="zola-anchor" href="#network-segments" aria-label="Anchor link for: network-segments">🔗</a>Network segments</h1>
+<p>Based on the <a rel="external" href="http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html">availability zones</a> (<strong>A-Z</strong>) the public segment is partitioned in small subnets of 255 hosts:</p>
+<ul>
+<li>public A segment <code>10.10.0.0/24</code></li>
+<li>public B segment <code>10.10.1.0/24</code></li>
+</ul>
+<p>If you were using EU(Ireland) you could add a <code>public C</code> segment:</p>
+<ul>
+<li>public C segment <code>10.10.2.0/24</code></li>
+</ul>
+<p>Within <code>10.10.0.0/21</code> you can create up to 8 subnets of 254 hosts each (a, b, c, d, e, f, g, h) so it gives plenty of space for the public segment.</p>
+<h2 id="private-segment"><a class="zola-anchor" href="#private-segment" aria-label="Anchor link for: private-segment">🔗</a>Private segment</h2>
+<p>Same as the <strong>public</strong> segment the <strong>private</strong> segment is created based on the availability zones, with the main difference that segments are bigger (mask 21 - 2046 hosts), this is because  almost all the instances reside in the private segments.</p>
+<ul>
+<li>private A segment <code>10.10.8.0/21</code></li>
+<li>private B segment <code>10.10.16.0/21</code></li>
+</ul>
+<h2 id="segments-based-on-the-availability-zones"><a class="zola-anchor" href="#segments-based-on-the-availability-zones" aria-label="Anchor link for: segments-based-on-the-availability-zones">🔗</a>Segments based on the availability zones</h2>
+<p>When you create the subnets you are available to chose a <code>zone</code> or to chose <code>No preference</code> the idea in this case of specifying a zone is that when doing <a rel="external" href="https://aws.amazon.com/autoscaling/">autoscaling</a> you can have more control and prevent in advance in case of a failure happens. For example you could create an Load balancer and attach 2 instances each in one zone (A, B) in case of a failure in zone A, you still having an instance in zone B so your application still up and running.</p>
+<h2 id="why-public-and-private-segments"><a class="zola-anchor" href="#why-public-and-private-segments" aria-label="Anchor link for: why-public-and-private-segments">🔗</a>Why public and private segments</h2>
+<p><strong>Public</strong> segments are the ones don't use a <a rel="external" href="http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/vpc-nat-gateway.html">NAT gateway</a> and need an <a rel="external" href="http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html">elastic/public IP</a> to be available to operate, therefore this segment is used for load balancer(ELB, HAproxy), vpn/bastion hosts or instances that need to be exposed and reached directly outside the VPN.</p>
+<p><strong>Private</strong> segments require a NAT gateway and can not be reached from the outside, if you attach/allocate a public IP to an instance located within the private segment, it simple will not work.</p>
+<p>Some of the benefits with this approach:</p>
+<ul>
+<li>Inherit security from VPC (no need to create multiple security groups).</li>
+<li>Less use of elastic IP's.</li>
+<li>Common IP's for all outgoing requests.</li>
+</ul>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/hugo-hosting/">Hugo hosting on github using 2 repositories</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

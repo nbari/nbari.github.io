@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - uptime</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/uptime/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-09-27T16:12:36+02:00</updated>
+    <id>https://nbari.com/tags/uptime/atom.xml</id>
+    <entry xml:lang="en">
+        <title>aws uptime</title>
+        <published>2016-09-27T16:12:36+02:00</published>
+        <updated>2016-09-27T16:12:36+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/aws-uptime/"/>
+        <id>https://nbari.com/aws-uptime/</id>
+        
+        <content type="html" xml:base="https://nbari.com/aws-uptime/">&lt;h1 id=&quot;aws-657-days&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#aws-657-days&quot; aria-label=&quot;Anchor link for: aws-657-days&quot;&gt;🔗&lt;/a&gt;AWS &amp;gt;= 657 days&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;OS: FreeBSD 8.2&lt;/li&gt;
+&lt;li&gt;AWS: us-east-1&lt;/li&gt;
+&lt;li&gt;Type: t1.micro&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src=&quot;/img/aws-uname.png&quot; alt=&quot;uname&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/aws-uptime.png&quot; alt=&quot;uptime&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/aws-vnstat.png&quot; alt=&quot;vnstat&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/aws-top.png&quot; alt=&quot;top&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>uptime 1000 days</title>
+        <published>2016-09-21T21:59:28+02:00</published>
+        <updated>2016-09-21T21:59:28+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/1000/"/>
+        <id>https://nbari.com/1000/</id>
+        
+        <content type="html" xml:base="https://nbari.com/1000/">&lt;h1 id=&quot;uptime-1000-days&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#uptime-1000-days&quot; aria-label=&quot;Anchor link for: uptime-1000-days&quot;&gt;🔗&lt;/a&gt;uptime &amp;gt;= 1000 days&lt;/h1&gt;
+&lt;ul&gt;
+&lt;li&gt;OS: FreeBSD + ZFS + Jails&lt;/li&gt;
+&lt;li&gt;Server: Dell PowerEdge 2900 2xE5420 24GB RAM&lt;/li&gt;
+&lt;li&gt;Colocation: https://iweb.com/&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src=&quot;/img/uname-1000.png&quot; alt=&quot;uname&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/uptime-1000.png&quot; alt=&quot;uptime&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/vnstat-1000.png&quot; alt=&quot;vnstat&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/systat-vmstat.png&quot; alt=&quot;systat-vmstat&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/mfiutil-show-drives.png&quot; alt=&quot;mfiutil&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/top-1000.png&quot; alt=&quot;top&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/zpool-1000.png&quot; alt=&quot;zpool&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/dmesg-1000.png&quot; alt=&quot;dmesg&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/fans-1000.png&quot; alt=&quot;fans&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/power-supplies-1000.png&quot; alt=&quot;power-supplies&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/temperatures-1000.png&quot; alt=&quot;temperatures&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/voltages-1000.png&quot; alt=&quot;voltages&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/boot-post5.png&quot; alt=&quot;post-boot&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;
+&lt;img src=&quot;/img/post0-socrates.png&quot; alt=&quot;post-socrates&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Time to reboot after 4 years:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/4-years.png&quot; alt=&quot;4 years&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;I need to rebuild the RAID and can&#39;t mix SAS drives with SATA on an living array:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/SAS-SATA.png&quot; alt=&quot;SAS-SATA&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

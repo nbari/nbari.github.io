@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - deployment</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/deployment/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-03-25T12:28:19+02:00</updated>
+    <id>https://nbari.com/tags/deployment/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Git Web Deployment Workflow</title>
+        <published>2018-03-25T12:28:19+02:00</published>
+        <updated>2018-03-25T12:28:19+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/git-web-deployment-workflow/"/>
+        <id>https://nbari.com/git-web-deployment-workflow/</id>
+        
+        <content type="html" xml:base="https://nbari.com/git-web-deployment-workflow/">&lt;p&gt;The idea behind is to push to a remote repository on the same web/service server
+and a &lt;code&gt;post-receive&lt;/code&gt; hook will checkout the files to the public directory.&lt;/p&gt;
+&lt;h2 id=&quot;configuring-the-server&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#configuring-the-server&quot; aria-label=&quot;Anchor link for: configuring-the-server&quot;&gt;🔗&lt;/a&gt;Configuring the server&lt;/h2&gt;
+&lt;p&gt;Create the repository:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ cd $HOME&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mkdir my-site.git&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ cd my-site.git&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ git init --bare&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The idea of using &lt;code&gt;.git&lt;/code&gt; as a suffix is just to distinguish between other
+directories.&lt;/p&gt;
+&lt;p&gt;Crate the directory where you would like to deploy, for example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mkdir /home/sites/my-site&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;create-a-post-receive-hook&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#create-a-post-receive-hook&quot; aria-label=&quot;Anchor link for: create-a-post-receive-hook&quot;&gt;🔗&lt;/a&gt;Create a post-receive hook&lt;/h3&gt;
+&lt;p&gt;When you create a &lt;strong&gt;bare&lt;/strong&gt; repo, normally you get this structure:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; my-site.git&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── HEAD&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── config&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── description&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── hooks&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   ├── applypatch-msg.sample&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   ├── commit-msg.sample&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   ├── fsmonitor-watchman.sample&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   ├── post-update.sample&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   ├── pre-applypatch.sample&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   ├── pre-commit.sample&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   ├── pre-push.sample&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   ├── pre-rebase.sample&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   ├── pre-receive.sample&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   ├── prepare-commit-msg.sample&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   └── update.sample&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── info&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   └── exclude&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;├── objects&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   ├── info&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;│   └── pack&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;└── refs&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    ├── heads&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    └── tags&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;post-receive&lt;/code&gt; hook (located within the &lt;code&gt;hooks&lt;/code&gt; directory) will
+be called after git has received commits, for example create the file
+&lt;code&gt;$HOME/my-site.git/hooks/post-receive&lt;/code&gt; with this contents:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#!/bin/sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;git --work-tree=/home/sites/my-site checkout -f&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Set &lt;code&gt;exec&lt;/code&gt; permissions to the hook:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;chmod +x hooks/post-receive&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;configure-your-local-machine&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#configure-your-local-machine&quot; aria-label=&quot;Anchor link for: configure-your-local-machine&quot;&gt;🔗&lt;/a&gt;Configure your local machine&lt;/h2&gt;
+&lt;p&gt;Once you have setup your remote repository and the &lt;code&gt;post-receive&lt;/code&gt; hook, you
+could add a second origin, something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ git remote add live ssh://username@your-host.tld/~/my-site.git&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Normally your project already has a remote named &quot;origin&quot; in where you can
+continue pushing your changes, branches etc; this new remote named &lt;code&gt;live&lt;/code&gt; will
+be only used to checkout/publish your changes after receiving a commit.&lt;/p&gt;
+&lt;h2 id=&quot;deploy&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#deploy&quot; aria-label=&quot;Anchor link for: deploy&quot;&gt;🔗&lt;/a&gt;Deploy&lt;/h2&gt;
+&lt;p&gt;Just need to push to your remote named &lt;strong&gt;live&lt;/strong&gt; in this example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ git push live master&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;After doing this, you could check your remote server and check the contents of
+&lt;code&gt;/home/sites/my-site&lt;/code&gt; it should be updated to your latest changes.&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

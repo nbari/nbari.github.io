@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - asciiname</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/asciiname/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-07-20T15:14:28+02:00</updated>
+    <id>https://nbari.com/tags/asciiname/atom.xml</id>
+    <entry xml:lang="en">
+        <title>asciinema</title>
+        <published>2016-07-20T15:14:28+02:00</published>
+        <updated>2016-07-20T15:14:28+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/asciinema/"/>
+        <id>https://nbari.com/asciinema/</id>
+        
+        <content type="html" xml:base="https://nbari.com/asciinema/">&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://asciinema.org/&quot;&gt;asciinema&lt;/a&gt; [as-kee-nuh-muh] is a free and open source solution for recording
+terminal sessions and sharing them on the web.&lt;/p&gt;
+&lt;h2 id=&quot;install&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#install&quot; aria-label=&quot;Anchor link for: install&quot;&gt;🔗&lt;/a&gt;Install&lt;/h2&gt;
+&lt;p&gt;FreeBSD:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pkg install asciiname&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;OS X:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew update &amp;amp;&amp;amp; brew install asciinema&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;recording-tmux-session&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#recording-tmux-session&quot; aria-label=&quot;Anchor link for: recording-tmux-session&quot;&gt;🔗&lt;/a&gt;Recording tmux session&lt;/h2&gt;
+&lt;p&gt;Setup your tmux session create windows, splits, start processes in them:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tmux new -s name&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Detach (prefix+d) and start recording with:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;asciinema rec -c &amp;quot;tmux attach -t name&amp;quot; /tmp/play.json&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;When you&#39;re finished, just detach the session again and play it with:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;asciinema play /tmp/play.json&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;upload&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#upload&quot; aria-label=&quot;Anchor link for: upload&quot;&gt;🔗&lt;/a&gt;upload&lt;/h2&gt;
+&lt;p&gt;To upload the video&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; asciinema upload /tmp/play.json&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To claim ownership:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; asciinema auth&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Example file &lt;a href=&quot;/json/unicorn.json&quot;&gt;unicorn.json&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Video: &lt;a rel=&quot;external&quot; href=&quot;https://asciinema.org/a/85f9a4xefp83wzcw2bmiby2rn&quot;&gt;&lt;img src=&quot;https://asciinema.org/a/85f9a4xefp83wzcw2bmiby2rn.png&quot; alt=&quot;asciicast&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Example file &lt;a href=&quot;/json/immortal.json&quot;&gt;immortal.json&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Video: &lt;a rel=&quot;external&quot; href=&quot;https://asciinema.org/a/eii21k6u0h8oat56a1mrfwgti&quot;&gt;&lt;img src=&quot;https://asciinema.org/a/eii21k6u0h8oat56a1mrfwgti.png&quot; alt=&quot;asciicast&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Example file &lt;a href=&quot;/json/runit.json&quot;&gt;runit.json&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Video: &lt;a rel=&quot;external&quot; href=&quot;https://asciinema.org/a/8avsk45wk62r9ruorsl49nnjj&quot;&gt;&lt;img src=&quot;https://asciinema.org/a/8avsk45wk62r9ruorsl49nnjj.png&quot; alt=&quot;asciicast&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Example file &lt;a href=&quot;/json/immortal-logger.json&quot;&gt;immortal-logger.json&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Video: &lt;a rel=&quot;external&quot; href=&quot;https://asciinema.org/a/80376&quot;&gt;&lt;img src=&quot;https://asciinema.org/a/80376.png&quot; alt=&quot;asciicast&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>
