@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - clock</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/clock/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-10-29T11:35:38+01:00</updated>
+    <id>https://nbari.com/tags/clock/atom.xml</id>
+    <entry xml:lang="en">
+        <title>RF clock setting the time manully</title>
+        <published>2017-10-29T11:35:38+01:00</published>
+        <updated>2017-10-29T11:35:38+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/rf-clock-setting-the-time-manully/"/>
+        <id>https://nbari.com/rf-clock-setting-the-time-manully/</id>
+        
+        <content type="html" xml:base="https://nbari.com/rf-clock-setting-the-time-manully/">&lt;p&gt;&lt;img src=&quot;/img/rf-wall-clock.jpg&quot; alt=&quot;rf clock&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/rf-wall-clock-back.png&quot; alt=&quot;rf clock&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Press and hold the M.SET button for 3 seconds to set the time:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Press the M.SET button for 1 second to advance 1 minute.&lt;/li&gt;
+&lt;li&gt;Press the M.SET button for more than 1 second to auto advance the minute hand.&lt;/li&gt;
+&lt;li&gt;If the M.SET button is not pressed for 8 seconds, or press REC button, the clock is set.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;start-manual-reception&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#start-manual-reception&quot; aria-label=&quot;Anchor link for: start-manual-reception&quot;&gt;🔗&lt;/a&gt;Start manual reception&lt;/h2&gt;
+&lt;p&gt;Press the REC button for 3 seconds. The hands will move to the 12:00 position
+and the clock will start searching for the DCF signal. Once the DCF signal will
+be received properly, it will automatically set to the correct time. If no
+signal is received, the clock returns to the previously stored time.&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

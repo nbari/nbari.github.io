@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - bastion</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/bastion/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-04-28T11:57:07+02:00</updated>
+    <id>https://nbari.com/tags/bastion/atom.xml</id>
+    <entry xml:lang="en">
+        <title>bastion ssh</title>
+        <published>2017-04-28T11:57:07+02:00</published>
+        <updated>2017-04-28T11:57:07+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/bastion-ssh/"/>
+        <id>https://nbari.com/bastion-ssh/</id>
+        
+        <content type="html" xml:base="https://nbari.com/bastion-ssh/">&lt;h1 id=&quot;proxyjump&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#proxyjump&quot; aria-label=&quot;Anchor link for: proxyjump&quot;&gt;🔗&lt;/a&gt;ProxyJump&lt;/h1&gt;
+&lt;p&gt;This is the easiest (new) way:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Host 10.*&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    ProxyJump user@bastion.tld:2222&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;using-proxycommand&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#using-proxycommand&quot; aria-label=&quot;Anchor link for: using-proxycommand&quot;&gt;🔗&lt;/a&gt;Using ProxyCommand&lt;/h2&gt;
+&lt;p&gt;Replace &lt;code&gt;your.bastion.tld&lt;/code&gt; with your bastion server and set your bastion
+username in the &lt;code&gt;ProxyCommand&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Host bastion&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  Hostname your.bastion.tld&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ForwardAgent yes&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Host 10.10.*&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ProxyCommand ssh &amp;lt;your-username&amp;gt;@bastion -W %h:%p&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;example&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#example&quot; aria-label=&quot;Anchor link for: example&quot;&gt;🔗&lt;/a&gt;example&lt;/h2&gt;
+&lt;p&gt;To login with user devops to server 10.10.3.4:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ssh -l devops 10.10.3.4&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ssh devops@10.10.3.4&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;ssh-sockets&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#ssh-sockets&quot; aria-label=&quot;Anchor link for: ssh-sockets&quot;&gt;🔗&lt;/a&gt;SSH sockets&lt;/h1&gt;
+&lt;p&gt;To speed up more when using the bastion host things this can be added at the  top of the &lt;code&gt;~/.ssh/config&lt;/code&gt; file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ControlPath ~/.ssh/sockets/%r@%h:%p&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ControlMaster auto&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ControlPersist 10m&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;You need to create the sockets dir: &lt;code&gt;mkdir ~/.ssh/sockets&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Or you could add it per bastion configuration:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Host bastion&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  Hostname your.bastion.tld&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ForwardAgent yes&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ControlPath ~/.ssh/sockets/%r@%h:%p&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ControlMaster auto&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  ControlPersist 10m&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;The &lt;code&gt;ControlPath&lt;/code&gt; entry specifies where to store the “control socket” for the multiplexed connections. In this case, %r refers to the remote login name, %h refers to the target host name, and %p refers to the destination port.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The &lt;code&gt;ControlMaster&lt;/code&gt; setting is what activates multiplexing. With the auto setting, SSH will try to use a master connection if one exists, but if one doesn’t exist it will create a new one&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The &lt;code&gt;ControlPersist&lt;/code&gt; setting keeps the master connection alive for the specified period of time after it has remained idle (no connections). After that time, the master connection will be closed. In this example, we’ve specified that the master connection should remain open for 10 minutes after becoming idle. Subsequent SSH sessions made while the master connection is open will leverage the master connection and will reset the idle timer.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h1 id=&quot;check-the-status-of-multiplexing&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#check-the-status-of-multiplexing&quot; aria-label=&quot;Anchor link for: check-the-status-of-multiplexing&quot;&gt;🔗&lt;/a&gt;Check the status of multiplexing&lt;/h1&gt;
+&lt;p&gt;Use the &lt;code&gt;-O &amp;lt;option&amp;gt;&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ssh -O check user@host.tld&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Master running (pid=32015)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To stop multiplexed connections:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ssh -O stop user@host.tld&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To exit and remove the control socket besides terminating all existing connections:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ssh -O exit user@host.tld&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

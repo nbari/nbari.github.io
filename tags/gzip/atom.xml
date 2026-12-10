@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - gzip</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/gzip/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2019-04-04T20:06:26+02:00</updated>
+    <id>https://nbari.com/tags/gzip/atom.xml</id>
+    <entry xml:lang="en">
+        <title>pigz</title>
+        <published>2019-04-04T20:06:26+02:00</published>
+        <updated>2019-04-04T20:06:26+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/pigz/"/>
+        <id>https://nbari.com/pigz/</id>
+        
+        <content type="html" xml:base="https://nbari.com/pigz/">&lt;p&gt;To compress using gzip format but using all your available cores:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tar --use-compress-program=pigz -cf archive.tgz /path/to/source&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or if you want to pipe it:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tar -cf - source | pigz &amp;gt; archive.tgz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To decompress use &lt;code&gt;tar -xvf archive.tgz&lt;/code&gt; as usual.&lt;/p&gt;
+&lt;p&gt;The output of &lt;a rel=&quot;external&quot; href=&quot;https://zlib.net/pigz/&quot;&gt;pigz&lt;/a&gt; is compatible with gzip&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>gzip</title>
+        <published>2018-05-25T20:48:09+02:00</published>
+        <updated>2018-05-25T20:48:09+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/gzip/"/>
+        <id>https://nbari.com/gzip/</id>
+        
+        <content type="html" xml:base="https://nbari.com/gzip/">&lt;p&gt;Gzip all files within a directory:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;gzip -r ./&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;find . -type f ! -name &amp;#39;*.gz&amp;#39; -exec gzip &amp;quot;{}&amp;quot; \;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

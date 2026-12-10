@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - managed</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/managed/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-12-12T08:22:37+01:00</updated>
+    <id>https://nbari.com/tags/managed/atom.xml</id>
+    <entry xml:lang="en">
+        <title>jamf</title>
+        <published>2018-12-12T08:22:37+01:00</published>
+        <updated>2018-12-12T08:22:37+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/jamf/"/>
+        <id>https://nbari.com/jamf/</id>
+        
+        <content type="html" xml:base="https://nbari.com/jamf/">&lt;p&gt;&lt;code&gt;softwareupdate -l&lt;/code&gt; to see if there are macOS updates available.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;softwareupdate -ia&lt;/code&gt; to install all updates.&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;sudo jamf policy&lt;/code&gt; to run all outstanding policies and updates for the apps,&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;sudo jamf recon&lt;/code&gt; to update the inventory on the server.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Block SSH on MacOS</title>
+        <published>2018-12-01T09:44:00+01:00</published>
+        <updated>2018-12-01T09:44:00+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/block-ssh-mac/"/>
+        <id>https://nbari.com/block-ssh-mac/</id>
+        
+        <content type="html" xml:base="https://nbari.com/block-ssh-mac/">&lt;p&gt;To block incoming ssh connections, edit the &lt;code&gt;/etc/pf.conf&lt;/code&gt; and add the following
+line at the bottom:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;block in log quick proto tcp from any to any port 22&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;You can use vim or use something like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo sh -c &amp;quot;echo &amp;#39;block in log quick proto tcp from any to any port 22&amp;#39; &amp;gt;&amp;gt; /etc/pf.conf&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then reload the pfrules:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo pfctl -Fa -f /etc/pf.conf&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For this to work the firewall must be enabled.&lt;/p&gt;
+&lt;p&gt;Example of how file looks after the rule has been added: &lt;code&gt;cat /etc/pf.conf&lt;/code&gt;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Default PF configuration file.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# This file contains the main ruleset, which gets automatically loaded&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# at startup.  PF will not be automatically enabled, however.  Instead,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# each component which utilizes PF is responsible for enabling and disabling&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# PF via -E and -X as documented in pfctl(8).  That will ensure that PF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# is disabled only when the last enable reference is released.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Care must be taken to ensure that the main ruleset does not get flushed,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# as the nested anchors rely on the anchor point defined here. In addition,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# to the anchors loaded by this file, some system services would dynamically&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# insert anchors into the main ruleset. These anchors will be added only when&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# the system service is used and would removed on termination of the service.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# See pf.conf(5) for syntax.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# com.apple anchor point&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;scrub-anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nat-anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rdr-anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dummynet-anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;load anchor &amp;quot;com.apple&amp;quot; from &amp;quot;/etc/pf.anchors/com.apple&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# block incoming ssh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;block in log quick proto tcp from any to any port 22&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mosh &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/mosh/">
+    <meta property="og:url" content="https://nbari.com/mosh/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="mosh">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">mosh</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2016-08-10">August 10, 2016</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/mosh/">#mosh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <h1 id="mosh-mobile-shell"><a class="zola-anchor" href="#mosh-mobile-shell" aria-label="Anchor link for: mosh-mobile-shell">🔗</a>mosh (mobile shell)</h1>
+<blockquote>
+<p>Remote terminal application that allows roaming, supports intermittent
+connectivity, and provides intelligent local echo and line editing of user
+keystrokes. Mosh is a replacement for SSH. It's more robust and responsive,
+especially over Wi-Fi, cellular, and long-distance links.</p>
+</blockquote>
+<h2 id="how-to-install"><a class="zola-anchor" href="#how-to-install" aria-label="Anchor link for: how-to-install">🔗</a>How to install</h2>
+<h3 id="server"><a class="zola-anchor" href="#server" aria-label="Anchor link for: server">🔗</a>server</h3>
+<p>FreeBSD:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ pkg install net/mosh</span></span></code></pre>
+<p>Edit <code>/etc/login.conf</code> and add this to the default:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>    :charset=UTF-8:\</span></span>
+<span class="giallo-l"><span>    :lang=en_US.UTF-8:\</span></span>
+<span class="giallo-l"><span>    :setenv=LC_COLLATE=C:</span></span></code></pre>
+<p>After editing <code>/etc/locing.conf</code> run:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ cap_mkdb /etc/login.conf</span></span></code></pre><h3 id="client"><a class="zola-anchor" href="#client" aria-label="Anchor link for: client">🔗</a>Client</h3>
+<p>In a mac OS X;</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ brew install mosh</span></span></code></pre><h2 id="how-to-use"><a class="zola-anchor" href="#how-to-use" aria-label="Anchor link for: how-to-use">🔗</a>How to use</h2>
+<p>Basically just type <code>mosh</code> instead of <code>ssh</code>, Mosh will log the user in via
+SSH, then start a connection on a UDP port between 60000 and 61000., Mosh will
+log the user in via SSH, then start a connection on a UDP port between 60000 and
+61000.</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ mosh your.server.tld</span></span></code></pre>
+<p>or</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ mosh user@your.server.tld</span></span></code></pre>
+<p>Selecting SSH port:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ mosh --ssh=&quot;ssh -p 2222&quot; your.server.tld</span></span></code></pre>
+<p>or</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ mosh user@your.server.tld --ssh=&quot;ssh -p 2222&quot;</span></span></code></pre>
+<p>Specify ssh key:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ mosh --ssh=&quot;ssh -i ./identity&quot; your.server.tld</span></span></code></pre>
+<p>or</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ mosh --ssh=&quot;ssh -i ~/.ssh/id_rsa_devops -p 2222&quot; 192.168.1.4</span></span></code></pre>
+<p>With tmux:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ mosh host --ssh=&quot;ssh -p 3333&quot; -- sh -c &quot;tmux -2 attach -t $USER -d || tmux -2 new -s $USER&quot;</span></span></code></pre>
+<p>More info: https://mosh.mit.edu/</p>
+<p><a rel="external" href="http://www.youtube.com/watch?v=XsIxNYl0oyU"><img src="http://img.youtube.com/vi/XsIxNYl0oyU/0.jpg" alt="mosh" loading="lazy" decoding="async" /></a></p>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/unit-testing-important/">Why is unit testing important?</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/shell-set/">/bin/sh shell set</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

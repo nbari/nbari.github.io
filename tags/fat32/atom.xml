@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - fat32</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/fat32/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2020-03-23T16:26:45+01:00</updated>
+    <id>https://nbari.com/tags/fat32/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Fat16</title>
+        <published>2020-03-23T16:26:45+01:00</published>
+        <updated>2020-03-23T16:26:45+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/fat16/"/>
+        <id>https://nbari.com/fat16/</id>
+        
+        <content type="html" xml:base="https://nbari.com/fat16/">&lt;p&gt;When trying to update a bios from an USB pen, probably you will need FAT16 or FAT32, to do this from macOS try:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;diskutil partitiondisk /dev/disk3 1 MBR &amp;quot;MS-DOS FAT16&amp;quot; &amp;quot;NONAME&amp;quot; 0B&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;/dev/disk3 - disk device to be partitioned, found with &#39;diskutil list&#39;&lt;/li&gt;
+&lt;li&gt;1 - number of partitions, optional, but if given must match&lt;/li&gt;
+&lt;li&gt;MBR - partition Scheme (eg, DOS=MBR, Mac=GPT)&lt;/li&gt;
+&lt;li&gt;MS-DOS FAT16 - partition type (or fat32) *&lt;/li&gt;
+&lt;li&gt;NONAME - partition name&lt;/li&gt;
+&lt;li&gt;0B - partition size (0B=maximum)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Then:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo newfs_msdos -F 16 /dev/disk3s1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;See more: https://pbxbook.com/other/dosfat16.html&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

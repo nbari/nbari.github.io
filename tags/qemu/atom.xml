@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - qemu</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/qemu/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-04-30T21:43:24+02:00</updated>
+    <id>https://nbari.com/tags/qemu/atom.xml</id>
+    <entry xml:lang="en">
+        <title>raw2vmdk</title>
+        <published>2017-04-30T21:43:24+02:00</published>
+        <updated>2017-04-30T21:43:24+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/raw2vmdk/"/>
+        <id>https://nbari.com/raw2vmdk/</id>
+        
+        <content type="html" xml:base="https://nbari.com/raw2vmdk/">&lt;h1 id=&quot;convert-raw-image-to-vmdk&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#convert-raw-image-to-vmdk&quot; aria-label=&quot;Anchor link for: convert-raw-image-to-vmdk&quot;&gt;🔗&lt;/a&gt;Convert raw image to vmdk&lt;/h1&gt;
+&lt;p&gt;Install qemu:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ brew install qemu&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Convert using:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ qemu-img convert -f raw -O vmdk disk.raw disk.vmdk&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

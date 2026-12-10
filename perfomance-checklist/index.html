@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>perfomance checklist &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/perfomance-checklist/">
+    <meta property="og:url" content="https://nbari.com/perfomance-checklist/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="perfomance checklist">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">perfomance checklist</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-01-24">January 24, 2017</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">2 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/sre/">#SRE</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+    <details class="post-toc">
+        <summary>Contents</summary>
+        <ul>
+            
+            <li>
+                <a href="https://nbari.com/perfomance-checklist/#perfomance-checklist-for-sre-s">Perfomance checklist for SRE&#39;s</a>
+                
+                <ul>
+                    
+                    <li><a href="https://nbari.com/perfomance-checklist/#linux-perf-analysis-in-60s">Linux Perf Analysis in 60s</a></li>
+                    
+                    <li><a href="https://nbari.com/perfomance-checklist/#linux-disk-checklist">Linux Disk Checklist</a></li>
+                    
+                    <li><a href="https://nbari.com/perfomance-checklist/#linux-network-checklist">Linux Network Checklist</a></li>
+                    
+                    <li><a href="https://nbari.com/perfomance-checklist/#linux-cpu-checklist">Linux CPU Checklist</a></li>
+                    
+                </ul>
+                
+            </li>
+            
+        </ul>
+    </details>
+    
+
+    <div class="post-content">
+        <h1 id="perfomance-checklist-for-sre-s"><a class="zola-anchor" href="#perfomance-checklist-for-sre-s" aria-label="Anchor link for: perfomance-checklist-for-sre-s">🔗</a>Perfomance checklist for SRE's</h1>
+<h2 id="linux-perf-analysis-in-60s"><a class="zola-anchor" href="#linux-perf-analysis-in-60s" aria-label="Anchor link for: linux-perf-analysis-in-60s">🔗</a>Linux Perf Analysis in 60s</h2>
+<ul>
+<li>uptime  <code>load averages</code></li>
+<li>dmesg -T | tail <code>kernel errors</code></li>
+<li>vmstat 1 <code>overall stats by time</code></li>
+<li>mpstat -P ALL 1 <code>CPU balance</code></li>
+<li>pidstat 1 <code>process usage</code></li>
+<li>iostat -xz 1 <code>disk I/O</code></li>
+<li>free -m <code>memory usage</code></li>
+<li>sar -n DEV 1 <code>network I/O</code></li>
+<li>sar -n TCP,ETCP 1 <code>TCP stats</code></li>
+<li>top <code>check overview</code></li>
+</ul>
+<h2 id="linux-disk-checklist"><a class="zola-anchor" href="#linux-disk-checklist" aria-label="Anchor link for: linux-disk-checklist">🔗</a>Linux Disk Checklist</h2>
+<ul>
+<li>iostat -xz 1 <code>any disk I/O? if not, stop looking</code></li>
+<li>vmstat 1 <code>is this swapping? or, high sys time?</code></li>
+<li>df -h <code>are file systems nearly full?</code></li>
+<li>ext4slower 10 <code>(zfs*, xfs*, etc.) slow file system I/O?</code></li>
+<li>bioslower 10 <code>if so, check disks</code></li>
+<li>ext4dist 1 <code>check distribution and rate</code></li>
+<li>biolatency 1 <code>if interesting, check disks</code></li>
+<li>cat /sys/devices/…/ioerr_cnt <code>(if available) errors</code></li>
+<li>smartctl -l error /dev/sda1 <code>(if available) errors</code></li>
+</ul>
+<h2 id="linux-network-checklist"><a class="zola-anchor" href="#linux-network-checklist" aria-label="Anchor link for: linux-network-checklist">🔗</a>Linux Network Checklist</h2>
+<ul>
+<li>sar -n DEV,EDEV 1 <code>at interface limits? or use nicstat</code></li>
+<li>sar -n TCP,ETCP 1 <code>active/passive load, retransmit rate</code></li>
+<li>cat /etc/resolv.conf <code>it's always DNS</code></li>
+<li>mpstat -P ALL 1 <code>high kernel time? single hot CPU?</code></li>
+<li>tcpretrans <code>what are the retransmits? state?</code></li>
+<li>tcpconnect <code>connecting to anything unexpected?</code></li>
+<li>tcpaccept <code>unexpected workload?</code></li>
+<li>netstat -rnv <code>any inefficient routes?</code></li>
+<li>check firewall config <code>anything blocking/throttling?</code></li>
+<li>netstat -s <code>play 252 metric pickup</code></li>
+</ul>
+<h2 id="linux-cpu-checklist"><a class="zola-anchor" href="#linux-cpu-checklist" aria-label="Anchor link for: linux-cpu-checklist">🔗</a>Linux CPU Checklist</h2>
+<ul>
+<li>uptime <code>load averages</code></li>
+<li>vmstat 1 <code>system-wide utilization, run q length</code></li>
+<li>mpstat -P ALL 1 <code>CPU balance</code></li>
+<li>pidstat 1 <code>per-process CPU</code></li>
+<li>CPU flame graph <code>CPU profiling</code></li>
+<li>CPU subsecond offset heat map <code>look for gaps</code></li>
+<li>perf stat -a -- sleep 10 <code>IPC, LLC hit ratio</code></li>
+</ul>
+<p>https://nbari.com/post/observability-tools/</p>
+<div class="video-embed">
+    <iframe src="https://www.youtube-nocookie.com/embed/zxCWXNigDpA" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+<blockquote>
+<p>Thanks to Brendan Gregg's for all this info http://www.brendangregg.com/
+http://www.brendangregg.com/blog/2016-05-04/srecon2016-perf-checklists-for-sres.html</p>
+</blockquote>
+<p>The Realities of the Job of Delivering Reliability</p>
+<div class="video-embed">
+    <iframe src="https://www.youtube-nocookie.com/embed/Lf4RwlOdppg" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/forward-proxy/">forward proxy</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/ssh-escape-sequences/">ssh escape sequences</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

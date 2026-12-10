@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>grpc &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/grpc/">
+    <meta property="og:url" content="https://nbari.com/grpc/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="grpc">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">grpc</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-06-23">June 23, 2017</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">3 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/grpc/">#grpc</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/protobuf/">#protobuf</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+    <details class="post-toc">
+        <summary>Contents</summary>
+        <ul>
+            
+            <li>
+                <a href="https://nbari.com/grpc/#what-is-grpc">What is gRPC?</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/grpc/#the-workflow-to-create-a-grpc-service">The workflow to create a gRPC service</a>
+                
+                <ul>
+                    
+                    <li><a href="https://nbari.com/grpc/#proto">.proto</a></li>
+                    
+                </ul>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/grpc/#install-grpc">Install gRPC</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/grpc/#hello-world-service-example">Hello World service example</a>
+                
+                <ul>
+                    
+                    <li><a href="https://nbari.com/grpc/#syntax-explanation">Syntax Explanation</a></li>
+                    
+                </ul>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/grpc/#create-the-code-protoc">Create the code protoc</a>
+                
+                <ul>
+                    
+                    <li><a href="https://nbari.com/grpc/#when-should-you-use-rest">When should you use REST?</a></li>
+                    
+                    <li><a href="https://nbari.com/grpc/#when-should-you-use-rpc">When should you use RPC?</a></li>
+                    
+                </ul>
+                
+            </li>
+            
+        </ul>
+    </details>
+    
+
+    <div class="post-content">
+        <h1 id="what-is-grpc"><a class="zola-anchor" href="#what-is-grpc" aria-label="Anchor link for: what-is-grpc">🔗</a>What is gRPC?</h1>
+<p>A remote procedure call
+(<a rel="external" href="https://en.wikipedia.org/wiki/Remote_procedure_call">RPC</a>)
+framework that by default uses
+<a rel="external" href="https://developers.google.com/protocol-buffers/docs/overview">protocol buffers</a>
+as the Interface Definition Language (IDL). One of the initial benefits is
+the ability to be able to define and codify your service requirements via a
+<strong>.proto</strong> file.</p>
+<p>It uses HTTP/2 for transport but <strong>is not yet available for use within the
+browser</strong>, therefore currently mainly in use for Inter-Process Communication (IPC)
+within microservices.</p>
+<h1 id="the-workflow-to-create-a-grpc-service"><a class="zola-anchor" href="#the-workflow-to-create-a-grpc-service" aria-label="Anchor link for: the-workflow-to-create-a-grpc-service">🔗</a>The workflow to create a gRPC service</h1>
+<ol>
+<li>Create the service definition and payload structure in the <code>.proto</code> file.</li>
+<li>Generate the gRPC code from the <code>.proto</code> file.</li>
+<li>Implement the server in one of the supported languages.</li>
+<li>Create the client that invokes the service thought the Stub.</li>
+<li>Run the server and client(s).</li>
+</ol>
+<h3 id="proto"><a class="zola-anchor" href="#proto" aria-label="Anchor link for: proto">🔗</a>.proto</h3>
+<p>The first step when working with protocol buffers is to define the structure for
+the data you want to serialize in a proto file: this is an ordinary text file
+with a <strong>.proto</strong> extension. Protocol buffer data is structured as messages,
+where each message is a small logical record of information containing a series
+of name-value pairs called fields. Here’s a simple example:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>message Person {</span></span>
+<span class="giallo-l"><span>  string name = 1;</span></span>
+<span class="giallo-l"><span>  int32 id = 2;</span></span>
+<span class="giallo-l"><span>  bool has_ponycopter = 3;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Once you have your service defined, you can utilise a command line compiler to
+generate stubs and code in multiple programming languages. So you can generate
+a client and server with the Go programming language, and then using the same
+<strong>.proto</strong> file generate a client/server with Ruby.</p>
+<h1 id="install-grpc"><a class="zola-anchor" href="#install-grpc" aria-label="Anchor link for: install-grpc">🔗</a>Install gRPC</h1>
+<p>To install this package, you need to install Go and setup your Go workspace on
+your computer. The simplest way to install the library is to run:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ go get -u google.golang.org/grpc</span></span></code></pre>
+<p>Next, install the protoc plugin for Go:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ go get -u github.com/golang/protobuf/protoc-gen-go</span></span></code></pre><h1 id="hello-world-service-example"><a class="zola-anchor" href="#hello-world-service-example" aria-label="Anchor link for: hello-world-service-example">🔗</a>Hello World service example</h1>
+<p>Example of a service definition <code>helloworld.proto</code> using syntatx <a rel="external" href="https://developers.google.com/protocol-buffers/docs/proto3#specifying-field-types">proto3</a></p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>syntax = &quot;proto3&quot;;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>package helloworld;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>// The greeting service definition.</span></span>
+<span class="giallo-l"><span>service Greeter {</span></span>
+<span class="giallo-l"><span>  // Sends a greeting</span></span>
+<span class="giallo-l"><span>  rpc SayHello (HelloRequest) returns (HelloReply) {}</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>// The request message containing the user&#39;s name.</span></span>
+<span class="giallo-l"><span>message HelloRequest {</span></span>
+<span class="giallo-l"><span>  string name = 1;</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>// The response message containing the greetings</span></span>
+<span class="giallo-l"><span>message HelloReply {</span></span>
+<span class="giallo-l"><span>  string message = 1;</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<blockquote>
+<p>The package value is used (conveniently) as the name of the Go package, in this case "helloworld"</p>
+</blockquote>
+<p>The service <code>Greeter</code> exposes a method named <code>SayHello</code> if you would like more
+methods you could do something like this:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>// The greeting service definition.</span></span>
+<span class="giallo-l"><span>service Greeter {</span></span>
+<span class="giallo-l"><span>  rpc SayHello (HelloRequest) returns (HelloReply) {}</span></span>
+<span class="giallo-l"><span>  rpc SayHelloAgain (HelloRequest) returns (HelloReply) {}</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Now service <code>Greeter</code> exposes method <code>SayHello</code> and <code>SayHelloAgain</code>.</p>
+<h2 id="syntax-explanation"><a class="zola-anchor" href="#syntax-explanation" aria-label="Anchor link for: syntax-explanation">🔗</a>Syntax Explanation</h2>
+<p>Inside the <code>service</code> statement <code>Greeter</code> we state that we want a RPC service
+that as a <code>SayHello</code> method and that method accepts something of type
+<code>HelloRequest</code> and returns something of type <code>HelloReply</code>. The <code>message</code>
+statement defines what <code>HelloRequest</code> and <code>HelloReply</code> look like.</p>
+<p>The numbers assigned to the property (e.g. both <code>name = 1</code> and <code>message = 1</code>)
+are known as 'tags'. Effectively, tags with a number between 1 and 15 take one
+byte to encode where as tags between 16 and 2047 take two bytes to encode.
+The idea is that you should reserve the tags 1 through 15 for very frequently
+occurring message elements.</p>
+<h1 id="create-the-code-protoc"><a class="zola-anchor" href="#create-the-code-protoc" aria-label="Anchor link for: create-the-code-protoc">🔗</a>Create the code protoc</h1>
+<p>When using go you could keep this per repository in this case the package name
+is <code>helloworld</code>:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>$ cd $GOPATH/src/github.com/&lt;your thing&gt;/helloworld</span></span></code></pre>
+<p>And then:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>protoc -I helloworld/ helloworld/helloworld.proto --go_out=plugins=grpc:helloworld</span></span></code></pre>
+<p>This will create go code in a file named
+<a rel="external" href="https://github.com/nbari/go-sandbox/blob/master/grpc/helloworld/helloworld.pb.go">helloworld.pb.go</a>
+and can be used to create the
+<a rel="external" href="https://github.com/nbari/go-sandbox/blob/master/grpc/server/main.go">server</a>
+and
+<a rel="external" href="https://github.com/nbari/go-sandbox/blob/master/grpc/client/main.go">client</a></p>
+<h3 id="when-should-you-use-rest"><a class="zola-anchor" href="#when-should-you-use-rest" aria-label="Anchor link for: when-should-you-use-rest">🔗</a>When should you use REST?</h3>
+<p>If interoperability is your primary concern, nothing beats REST. There are no
+special technologies needed, and you can leverage all of the widely deployed
+infrastructure and tools that support the modern Web.</p>
+<h3 id="when-should-you-use-rpc"><a class="zola-anchor" href="#when-should-you-use-rpc" aria-label="Anchor link for: when-should-you-use-rpc">🔗</a>When should you use RPC?</h3>
+<p>If performance is your primary concern, RPC can provide an edge by leveraging
+serialized data formats and alternative transport mechanisms.</p>
+<div class="video-embed">
+    <iframe src="https://www.youtube-nocookie.com/embed/XaMr--wAuSI" title="YouTube video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/two-factor-authentication-with-ssh/">two factor authentication with ssh</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/curl-response-time/">Curl Response Time</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

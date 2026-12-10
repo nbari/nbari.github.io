@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - pdf</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/pdf/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-03-31T11:10:12+00:00</updated>
+    <id>https://nbari.com/tags/pdf/atom.xml</id>
+    <entry xml:lang="en">
+        <title>exiftool</title>
+        <published>2026-03-31T11:10:12+00:00</published>
+        <updated>2026-03-31T11:10:12+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/exiftool/"/>
+        <id>https://nbari.com/exiftool/</id>
+        
+        <content type="html" xml:base="https://nbari.com/exiftool/">&lt;p&gt;To clear all metadata from a PDF file, you can use the &lt;code&gt;exiftool&lt;/code&gt; command-line tool. Here&#39;s how you can do it:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;exiftool -all= -overwrite_original yourfile.pdf&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To add metadata to a PDF file, you can use the following command:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;exiftool -Title=&amp;quot;Your Title&amp;quot; -Author=&amp;quot;Your Name&amp;quot; -Subject=&amp;quot;Your Subject&amp;quot; -Keywords=&amp;quot;keyword1, keyword2&amp;quot; yourfile.pdf&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

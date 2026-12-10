@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>#ssh &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/tags/ssh/">
+    <meta property="og:url" content="https://nbari.com/tags/ssh/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="IT notes">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+
+<link rel="alternate" type="application/atom+xml" title="#ssh Feed &middot; IT notes"
+    href="https://nbari.com/tags/ssh/atom.xml">
+
+
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<header class="page-header">
+    <div class="page-header-row">
+        <h1 class="page-title">#ssh</h1>
+        <a class="back-link" href="https://nbari.com/tags">&larr; All tags</a>
+    </div>
+    <p class="page-subtitle">26 notes</p>
+</header>
+
+
+    
+
+<div class="post-list">
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/git-ssh-command/">GIT_SSH_COMMAND</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2023-04-21">Apr 21, 2023</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/github/">#github</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/keys/">#keys</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/ssh-key-github/">unknown SSH host key for github.com</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2023-03-10">Mar 10, 2023</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/github/">#github</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/cargo/">#cargo</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/vault-ssh/">vault SSH</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2022-04-16">Apr 16, 2022</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/vault/">#vault</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/ssh-comment/">ssh comment</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2021-04-17">Apr 17, 2021</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/comment/">#comment</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/ssh-only-password/">ssh only password</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2021-04-14">Apr 14, 2021</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/password/">#password</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/bypass-allowtcpforwarding/">Bypass AllowTcpForwarding</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2020-05-11">May 11, 2020</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/portforward/">#portforward</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/socat/">#socat</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/nc/">#nc</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/sudo-ssh-connection/">sudo SSH_CONNECTION</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2019-07-17">Jul 17, 2019</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/sudo/">#sudo</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/environment/">#environment</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/ssh-wireshark/">ssh wireshark</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2019-03-10">Mar 10, 2019</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/tcpdump/">#tcpdump</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/wireshark/">#wireshark</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/block-ssh-mac/">Block SSH on MacOS</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2018-12-01">Dec 01, 2018</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/pf/">#pf</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/firewall/">#firewall</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/macos/">#macos</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/managed/">#managed</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/git-ssh/">Git SSH</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2018-08-29">Aug 29, 2018</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/git/">#git</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/bare/">#bare</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/ssh-canonicaldomains/">ssh CanonicalDomains</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2018-05-30">May 30, 2018</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/canonicaldomains/">#CanonicalDomains</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/ssh-permissions-are-too-open/">ssh permissions are too open</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2018-03-12">Mar 12, 2018</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/chmod/">#chmod</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/find/">#find</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/usekeychain/">UseKeychain</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2018-02-13">Feb 13, 2018</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/keychain/">#keychain</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/ssh-update-host-keys/">ssh update Host Keys</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-12-26">Dec 26, 2017</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/keys/">#keys</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/two-factor-authentication-with-ssh/">two factor authentication with ssh</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-06-03">Jun 03, 2017</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/2fa/">#2FA</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/pdsh/">pdsh</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-06-03">Jun 03, 2017</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/parallel/">#parallel</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/haproxy-ssh/">haproxy ssh</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-05-30">May 30, 2017</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/haproxy/">#haproxy</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/tmux-ssh/">tmux ssh</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-05-19">May 19, 2017</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/tmux/">#tmux</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/bastion-ssh/">bastion ssh</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-04-28">Apr 28, 2017</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/bastion/">#bastion</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/multiplex/">#multiplex</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/ssh-ed25519/">ssh ed25519</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-03-08">Mar 08, 2017</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ed25519/">#ed25519</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/eddsa/">#EdDSA</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/ssh-proxy/">ssh proxy</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-02-07">Feb 07, 2017</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/proxy/">#proxy</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/tunnel/">#tunnel</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/ssh-escape-sequences/">ssh escape sequences</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-02-05">Feb 05, 2017</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/ssh-rsa-public-key-encryption/">ssh rsa public key encryption</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2016-09-29">Sep 29, 2016</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/openssl/">#openssl</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/mosh/">mosh</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2016-08-10">Aug 10, 2016</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/mosh/">#mosh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/mosh/">mosh</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2016-08-10">Aug 10, 2016</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/mosh/">#mosh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+    <article class="post-item">
+        <h2 class="post-item-title">
+            <a href="https://nbari.com/portknocking/">Port knocking</a>
+        </h2>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2016-06-19">Jun 19, 2016</time>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/freebsd/">#freebsd</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/pf/">#pf</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/nc/">#nc</a>
+                
+            </div>
+            
+        </div>
+        
+    </article>
+
+</div>
+
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

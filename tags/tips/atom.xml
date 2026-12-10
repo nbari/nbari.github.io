@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - tips</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/tips/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-08-08T11:27:26+02:00</updated>
+    <id>https://nbari.com/tags/tips/atom.xml</id>
+    <entry xml:lang="en">
+        <title>vim</title>
+        <published>2016-08-08T11:27:26+02:00</published>
+        <updated>2016-08-08T11:27:26+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/vim/"/>
+        <id>https://nbari.com/vim/</id>
+        
+        <content type="html" xml:base="https://nbari.com/vim/">&lt;h2 id=&quot;quote-unquote-words&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#quote-unquote-words&quot; aria-label=&quot;Anchor link for: quote-unquote-words&quot;&gt;🔗&lt;/a&gt;Quote/unquote words:&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ciw&amp;#39;Ctrl+r&amp;quot;&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ciw &amp;#39;&amp;#39; Esc p&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;p&lt;/code&gt; paste after the cursor, &lt;code&gt;P&lt;/code&gt; will paste before the cursor.&lt;/p&gt;
+&lt;h2 id=&quot;search-matches-gn-with-the-dot-command&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#search-matches-gn-with-the-dot-command&quot; aria-label=&quot;Anchor link for: search-matches-gn-with-the-dot-command&quot;&gt;🔗&lt;/a&gt;Search matches (gn with the dot command)&lt;/h2&gt;
+&lt;p&gt;Suppose that we have a document containing several occurrences of the word
+‘Normal’ and we’d like to change each occurrence to ‘Visual’. We can run &lt;code&gt;/Normal&lt;/code&gt;
+to search for the word ‘Normal’, then type &lt;code&gt;cgnVisual&amp;lt;Esc&amp;gt;&lt;/code&gt; to change the next
+match to the word ‘Visual’ and by pressing &lt;code&gt;.&lt;/code&gt; it will change the next match.
+No need to use &lt;code&gt;n.&lt;/code&gt; (http://vimcasts.org/episodes/operating-on-search-matches-using-gn/)&lt;/p&gt;
+&lt;h2 id=&quot;habit-breaking&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#habit-breaking&quot; aria-label=&quot;Anchor link for: habit-breaking&quot;&gt;🔗&lt;/a&gt;Habit breaking&lt;/h2&gt;
+&lt;p&gt;Moving your Vim cursor around using the arrow keys is a bad habit, and like many
+bad habits it’s a difficult one to break! Putting these lines into your vimrc can
+help:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nnoremap &amp;lt;up&amp;gt;    &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nnoremap &amp;lt;down&amp;gt;  &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nnoremap &amp;lt;left&amp;gt;  &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nnoremap &amp;lt;right&amp;gt; &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;inoremap &amp;lt;up&amp;gt;    &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;inoremap &amp;lt;down&amp;gt;  &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;inoremap &amp;lt;left&amp;gt;  &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;inoremap &amp;lt;right&amp;gt; &amp;lt;nop&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This snippet causes each of the arrow keys to execute no operation, or in other
+words: it disables them.&lt;/p&gt;
+&lt;h2 id=&quot;traversing-test-in-insert-mode&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#traversing-test-in-insert-mode&quot; aria-label=&quot;Anchor link for: traversing-test-in-insert-mode&quot;&gt;🔗&lt;/a&gt;Traversing test in insert mode&lt;/h2&gt;
+&lt;p&gt;While in insert mode, use &lt;code&gt;Ctrl-O&lt;/code&gt; to go to normal mode for just one command&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-o h  move cursor left&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-o l  move cursor right&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-o j  move cursor down&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-o k  move cursor up&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-w    delete word to the left of cursor&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-o D  delete everything to the right of cursor&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-u    delete everything to the left of cursor&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-h    backspace/delete&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-j    insert newline (easier than reaching for the return key)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-t    indent current line&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;CTRL-d    un-indent current line&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;vim-tmux-layout&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#vim-tmux-layout&quot; aria-label=&quot;Anchor link for: vim-tmux-layout&quot;&gt;🔗&lt;/a&gt;vim + tmux layout&lt;/h2&gt;
+&lt;p&gt;Screen shot while playing with immortal&lt;/p&gt;
+&lt;p&gt;![vim screen shot](/img/Screen Shot 2016-08-21 at 02.18.15.png)&lt;/p&gt;
+&lt;p&gt;No Axis&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/vim-clean-no-axis.png&quot; alt=&quot;vim screen shot clean&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

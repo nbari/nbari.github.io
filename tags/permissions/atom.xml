@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - permissions</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/permissions/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-03-02T16:37:44+01:00</updated>
+    <id>https://nbari.com/tags/permissions/atom.xml</id>
+    <entry xml:lang="en">
+        <title>bitwise chmod</title>
+        <published>2017-03-02T16:37:44+01:00</published>
+        <updated>2017-03-02T16:37:44+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/bitwise-chmod/"/>
+        <id>https://nbari.com/bitwise-chmod/</id>
+        
+        <content type="html" xml:base="https://nbari.com/bitwise-chmod/">&lt;h1 id=&quot;111-111-111&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#111-111-111&quot; aria-label=&quot;Anchor link for: 111-111-111&quot;&gt;🔗&lt;/a&gt;111 111 111&lt;/h1&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;&lt;/th&gt;&lt;th&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;octal&lt;/td&gt;&lt;td&gt;777&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;decimal&lt;/td&gt;&lt;td&gt;511&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;binary&lt;/td&gt;&lt;td&gt;111 111 111&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;perm&lt;/td&gt;&lt;td&gt;rwx rwx rwx&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;4 = r&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;2 = w&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;1 = x&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rwx = 4+2+1 = 7&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rw  = 4+2+0 = 6&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;r   = 4+0+0 = 4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;r x = 4+0+1 = 5&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;7 = binary 111 = rwx&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;6 = binary 110 = rw-&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;5 = binary 101 = r-x&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;4 = binary 100 = r--&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;3 = binary 011 = -wx&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;2 = binary 010 = -w-&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;1 = binary 001 = --x&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;0 = binary 000 = ---&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The full set of nine permission characters can then be grouped and summarized as three octal digits:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rwxr-x-wx  is  rwx|r-x|-wx  is 111|101|011 ==&amp;gt; the three digits 753&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;---r----x  is  ---|r--|--x  is 000|100|001 ==&amp;gt; the three digits 041&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;---------  is  ---|---|---  is 000|000|000 ==&amp;gt; the three digits 000&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rwxrwxrwx  is  rwx|rwx|rwx  is 111|111|111 ==&amp;gt; the three digits 777&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Convert octal to decimal using python:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;gt;&amp;gt;&amp;gt; int(&amp;#39;777&amp;#39;, 8)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Decimal to binary:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;gt;&amp;gt;&amp;gt; &amp;quot;{0:b}&amp;quot;.format(511)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;#39;111111111&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Bitwise AND with 07777 gives the last twelve bits of a number’s binary
+representation. With a Unix mode, this operation gives the permission or mode
+bits and discards any type information.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ perl -e &amp;#39;printf &amp;quot;%d\n&amp;quot;, (stat &amp;quot;foo&amp;quot;)[2] &amp;amp; 07777&amp;#39;  # decimal, not useful&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;420&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ perl -e &amp;#39;printf &amp;quot;%o\n&amp;quot;, (stat &amp;quot;foo&amp;quot;)[2] &amp;amp; 07777&amp;#39;  # octal&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;644&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

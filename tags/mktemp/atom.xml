@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - mktemp</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/mktemp/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-04-24T18:20:47+02:00</updated>
+    <id>https://nbari.com/tags/mktemp/atom.xml</id>
+    <entry xml:lang="en">
+        <title>tmp</title>
+        <published>2018-04-24T18:20:47+02:00</published>
+        <updated>2018-04-24T18:20:47+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/tmp/"/>
+        <id>https://nbari.com/tmp/</id>
+        
+        <content type="html" xml:base="https://nbari.com/tmp/">&lt;p&gt;Ways to create a temp file:&lt;/p&gt;
+&lt;p&gt;Using &lt;code&gt;mktemp&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mktemp /tmp/file.XXX&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;The trailing &lt;code&gt;Xs&lt;/code&gt; will be replaced with the process number and/or a unique letter combination&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Creating a temp dir:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mktemp -d /tmp/dir.XXX&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Output could be saved into a variable:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;TMPDIR=$(mktemp -d /tmp/dir.XXXX)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#&quot; aria-label=&quot;Anchor link for: &quot;&gt;🔗&lt;/a&gt;$$&lt;/h2&gt;
+&lt;p&gt;Using &lt;code&gt;$$&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;OUT=/tmp/file.out.$$&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Here &lt;code&gt;$$&lt;/code&gt; will be replaced with the current process PID.&lt;/p&gt;
+&lt;h2 id=&quot;random&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#random&quot; aria-label=&quot;Anchor link for: random&quot;&gt;🔗&lt;/a&gt;$RANDOM&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;OUT=/tmp/file.out.${RANDOM}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;code&gt;$RANDOM&lt;/code&gt; is an internal bash/zsh function (not a constant) that returns a pseudorandom [1] integer in the range 0 - 32767&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+        
+    </entry>
+</feed>

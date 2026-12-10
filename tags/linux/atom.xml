@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - linux</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/linux/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2024-06-16T12:37:42+00:00</updated>
+    <id>https://nbari.com/tags/linux/atom.xml</id>
+    <entry xml:lang="en">
+        <title>gnome-libsecret</title>
+        <published>2024-06-16T12:37:42+00:00</published>
+        <updated>2024-06-16T12:37:42+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/gnome-libsecret/"/>
+        <id>https://nbari.com/gnome-libsecret/</id>
+        
+        <content type="html" xml:base="https://nbari.com/gnome-libsecret/">&lt;p&gt;If running Gnome, Hyperland and want to use
+&lt;a rel=&quot;external&quot; href=&quot;https://www.getmailspring.com/&quot;&gt;Mailspring&lt;/a&gt;, modify:
+&lt;code&gt;/usr/share/applications/Mailspring.desktop&lt;/code&gt; to use &lt;code&gt;gnome-libsecret&lt;/code&gt; change line:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Exec=mailspring %U&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;to:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Exec=mailspring --password-store=&amp;quot;gnome-libsecret&amp;quot; %U&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;File may looks something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;[Desktop Entry]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Name=Mailspring&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Comment=The best email app for people and teams at work&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GenericName=Mail Client&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Exec=mailspring --password-store=&amp;quot;gnome-libsecret&amp;quot; %U&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Icon=mailspring&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Type=Application&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;...&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>SysRq</title>
+        <published>2024-04-29T18:41:13+00:00</published>
+        <updated>2024-04-29T18:41:13+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/sysrq/"/>
+        <id>https://nbari.com/sysrq/</id>
+        
+        <content type="html" xml:base="https://nbari.com/sysrq/">&lt;p&gt;To find the &lt;code&gt;SysRq&lt;/code&gt; in your system, normally &lt;code&gt;PrtSc&lt;/code&gt;, run:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;journalctl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -f&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And then press keys &lt;code&gt;Alt Gr&lt;/code&gt; + &lt;code&gt;PrtSc&lt;/code&gt; + &lt;code&gt;h&lt;/code&gt; that will print in the logs something like:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;the Right &lt;code&gt;Alt GR&lt;/code&gt; only works printing the help&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;kernel: sysrq: HELP: loglevel(0-9) reboot(b) crash(c) terminate-all-tasks(e) memory-full-oom-kill(f)...&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;enabling&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#enabling&quot; aria-label=&quot;Anchor link for: enabling&quot;&gt;🔗&lt;/a&gt;Enabling&lt;/h2&gt;
+&lt;p&gt;create &lt;code&gt;/etc/sysctl.d/99-sysctl.conf&lt;/code&gt; with:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;kernel.sysrq = 1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;then:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;sysctl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --system&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;using-reisub&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#using-reisub&quot; aria-label=&quot;Anchor link for: using-reisub&quot;&gt;🔗&lt;/a&gt;Using  REISUB&lt;/h2&gt;
+&lt;p&gt;To reboot system in a crash run:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Alt + SysRq (Hold down) + R, E, I, S, U, B&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;R: Switch the keyboard mode&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;E: Send the SIGTERM signal to all processes except init&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;I: Send the SIGKILL signal to all processes except init&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;S: Sync all mounted filesystems&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;U: Remount all mounted filesystems in read-only mode&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;B: Reboot the system&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To only reboot:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ALT + SysRq + b&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;https://wiki.archlinux.org/title/Keyboard_shortcuts#Rebooting&lt;/li&gt;
+&lt;li&gt;https://en.wikipedia.org/wiki/Magic_SysRq_key&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Bhyve Ubuntu</title>
+        <published>2021-06-02T21:41:06+02:00</published>
+        <updated>2021-06-02T21:41:06+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/bhyve-ubuntu/"/>
+        <id>https://nbari.com/bhyve-ubuntu/</id>
+        
+        <content type="html" xml:base="https://nbari.com/bhyve-ubuntu/">&lt;p&gt;In &lt;code&gt;/etc.rc.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cloned_interfaces=&amp;quot;lo1 bridge0 tap0&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;config_lo1=&amp;quot;inet 127.0.1.1/8&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;autobridge_interfaces=&amp;quot;bridge0&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;autobridge_bridge0=&amp;quot;tap* igb0&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig_bridge0=&amp;quot;addm igb0 addm tap0 up description bhyve&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In &lt;code&gt;/boot/loader.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;vmm_load=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nmdm_load=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Check that you have:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sysctl net.link.tap.up_on_open=1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Create the volume:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;zfs create -V100G -o volmode=dev tank/ubuntuvm&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Install:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pkg install uefi-edk2-bhyve&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;this will create /usr/local/share/uefi-firmware/BHYVE_UEFI.fd&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Setup and install:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;bhyve -AHP -w \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-s 1:0,lpc \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-s 2:0,virtio-net,tap0 \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-s 3:0,ahci-cd,/tank/iso/ubuntu-20.04.2-live-server-amd64.iso \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-s 4:0,virtio-blk,/dev/zvol/tank/ubuntuvm \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-s 29,fbuf,tcp=0.0.0.0:5900,w=800,h=600,wait \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-l bootrom,/usr/local/share/uefi-firmware/BHYVE_UEFI.fd \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-c 4 -m 8G ubuntu&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Install when ask to reboot, destroy the vm:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;bhyvectl --destroy --vm=ubuntu&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then to start just remove the CD &lt;code&gt;ahci-cd&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;while true; do&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;bhyve -AHP -w \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-s 1:0,lpc \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-s 2:0,virtio-net,tap0 \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-s 4:0,virtio-blk,/dev/zvol/tank/ubuntuvm \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-s 29,fbuf,tcp=0.0.0.0:5900,w=800,h=600,wait \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-l bootrom,/usr/local/share/uefi-firmware/BHYVE_UEFI.fd \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-c 4 -m 8G ubuntu&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;bhyve_exit=$?&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;if [ $bhyve_exit -ne 0 ]; then&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    break&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;fi&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;done&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;/usr/sbin/bhyvectl --destroy --vm=ubuntu&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;debian&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#debian&quot; aria-label=&quot;Anchor link for: debian&quot;&gt;🔗&lt;/a&gt;debian&lt;/h2&gt;
+&lt;p&gt;Boot using EFI file grupx64.efi then:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cp /boot/efi/EFI/debian/grubx64.efi /boot/efi/EFI/BOOT/bootx64.efi&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To connect using the VNC client you can install it using this cask:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install --cask vnc-viewer&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;More info:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;https://docs.freebsd.org/doc/13.0-RELEASE/usr/local/share/doc/freebsd/handbook/virtualization-host-bhyve.html&lt;/li&gt;
+&lt;li&gt;https://www.cyberciti.biz/faq/how-to-install-linux-vm-on-freebsd-using-bhyve-and-zfs/&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Centos Disable Ipv6</title>
+        <published>2020-11-29T13:38:41+01:00</published>
+        <updated>2020-11-29T13:38:41+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/centos-disable-ipv6/"/>
+        <id>https://nbari.com/centos-disable-ipv6/</id>
+        
+        <content type="html" xml:base="https://nbari.com/centos-disable-ipv6/">&lt;p&gt;Edit file &lt;code&gt;/etc/default/grub&lt;/code&gt; and add &lt;code&gt;ipv6.disable=1&lt;/code&gt;, example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# cat /etc/default/grub&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GRUB_TIMEOUT=5&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GRUB_DEFAULT=saved&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GRUB_DISABLE_SUBMENU=true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GRUB_TERMINAL_OUTPUT=&amp;quot;console&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GRUB_CMDLINE_LINUX=&amp;quot;ipv6.disable=1 crashkernel=auto rhgb quiet&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;GRUB_DISABLE_RECOVERY=&amp;quot;true&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then regenerate and reboot:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;grub2-mkconfig -o /boot/grub2/grub.cfg&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;reboot&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Using sysctl (no need to reboot), append below lines in &lt;code&gt;/etc/sysctl.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;net.ipv6.conf.all.disable_ipv6 = 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;net.ipv6.conf.default.disable_ipv6 = 1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then run:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sysctl -p&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>bash git prompt</title>
+        <published>2018-03-20T22:28:21+01:00</published>
+        <updated>2018-03-20T22:28:21+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/bash-git-prompt/"/>
+        <id>https://nbari.com/bash-git-prompt/</id>
+        
+        <content type="html" xml:base="https://nbari.com/bash-git-prompt/">&lt;p&gt;To display the current branch in the terminal prompt using bash, add the
+following lines to &lt;code&gt;~/.bash_profile&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;parse_git_branch() {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    git branch 2&amp;gt; /dev/null | sed -e &amp;#39;/^[^*]/d&amp;#39; -e &amp;#39;s/* \(.*\)/ (\1)/&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;export PS1=&amp;quot;\u@\h \[\033[32m\]\w\[\033[33m\]\$(parse_git_branch)\[\033[00m\] $ &amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Linux Mac Address</title>
+        <published>2018-03-14T14:51:38+01:00</published>
+        <updated>2018-03-14T14:51:38+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/linux-mac-address/"/>
+        <id>https://nbari.com/linux-mac-address/</id>
+        
+        <content type="html" xml:base="https://nbari.com/linux-mac-address/">&lt;p&gt;To get the &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/MAC_address&quot;&gt;MAC address&lt;/a&gt; from an
+interface in linux:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cat /sys/class/net/eth1/address&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Linux version</title>
+        <published>2018-03-02T10:20:22+01:00</published>
+        <updated>2018-03-02T10:20:22+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/linux-version/"/>
+        <id>https://nbari.com/linux-version/</id>
+        
+        <content type="html" xml:base="https://nbari.com/linux-version/">&lt;p&gt;To determine what linux version you are using:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cat /etc/*elease&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>gpg</title>
+        <published>2018-02-27T12:33:49+01:00</published>
+        <updated>2018-02-27T12:33:49+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/gpg/"/>
+        <id>https://nbari.com/gpg/</id>
+        
+        <content type="html" xml:base="https://nbari.com/gpg/">&lt;p&gt;Install gpg on macOS:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install gnupg pinentry-mac&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;if required restart gpg-agent with &lt;code&gt;gpgconf --kill gpg-agent&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;To create a &lt;code&gt;gpg&lt;/code&gt; key in batch mode, create a file named &lt;code&gt;gpg-key-script&lt;/code&gt; with
+this value:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Key-Type: EDDSA&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Key-Curve: Ed25519&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Key-Usage: sign auth&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Subkey-Type: ECDH&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Subkey-Curve: Cv25519&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Subkey-Usage: encrypt&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Name-Real: your name&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Name-Comment: your comment&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Name-Email: your@email&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Expire-Date: 2y&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Next you could do something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ gpg --homedir /salt/gpgkeys --batch --gen-key gen-key-script&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To extend the expiration date of a key:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ gpg --homedir /salt/gpgkeys --edit-key your@email&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;gpg&amp;gt; expire&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Please specify how long the key should be valid.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        0 = key does not expire&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     &amp;lt;n&amp;gt;  = key expires in n days&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     &amp;lt;n&amp;gt;w = key expires in n weeks&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     &amp;lt;n&amp;gt;m = key expires in n months&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;     &amp;lt;n&amp;gt;y = key expires in n years&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For example to extend 1 year:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Your selection? 1y&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;gpg&amp;gt; save&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;backup-private-key&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#backup-private-key&quot; aria-label=&quot;Anchor link for: backup-private-key&quot;&gt;🔗&lt;/a&gt;Backup private key&lt;/h2&gt;
+&lt;p&gt;To save the private key to a file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;gpg --homedir /salt/gpgkeys -a --export-secret-keys &amp;gt; private.key&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;No need to export the public key&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;To import the pair of keys later just do:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;gpg --import private.key&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;if can&#39;t paste the pssphrase:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;printf&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;%s&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; password&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; |&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; gpg&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --batch --yes --pinentry-mode loopback --passphrase-fd&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --import key&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;rngd-linux&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#rngd-linux&quot; aria-label=&quot;Anchor link for: rngd-linux&quot;&gt;🔗&lt;/a&gt;rngd (linux)&lt;/h1&gt;
+&lt;p&gt;If you don&#39;t have an source of entropy it may take a while to generate the keys,
+if you are in a linux system you could install &lt;code&gt;rngd&lt;/code&gt; or (&lt;code&gt;rng-tools&lt;/code&gt;) and then type:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# rngd -v&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Unable to open file: /dev/tpm0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;can&amp;#39;t open any entropy source&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Maybe RNG device modules are not loaded&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To start &lt;code&gt;rngd&lt;/code&gt; using &lt;code&gt;/dev/urandom&lt;/code&gt;, do this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# cp /usr/lib/systemd/system/rngd.service /etc/systemd/system&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Edit &lt;code&gt;/etc/systemd/system/rngd.service&lt;/code&gt; and replace the line starting with &lt;code&gt;ExecStart&lt;/code&gt; with:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ExecStart=/sbin/rngd -f -r /dev/urandom&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Reload systemd:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# systemctl daemon-reload&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And restart &lt;code&gt;rngd&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# systemctl restart rngd&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;using-gpg-as-ssh&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#using-gpg-as-ssh&quot; aria-label=&quot;Anchor link for: using-gpg-as-ssh&quot;&gt;🔗&lt;/a&gt;using gpg as ssh&lt;/h1&gt;
+&lt;p&gt;You need to install &lt;code&gt;monkeysphere&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ brew install monkeysphere&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To remove password from a subkey &quot;authentication [A]&quot; and convert later to ssh id_rsa:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ gpg --export-secret-subkey F6C7D705867D430! | gpg --home /tmp/x --import&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ gpg --home /tmp/x --change-passphrase F6C7D705867D430!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ gpg --home /tmp/x --export-secret-subkey F6C7D705867D430! | openpgp2ssh F6C7D705867D430  &amp;gt; /tmp/naked-id_rsa&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then to add password again to the key:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ssh-keygen -f /tmp/naked-id_rsa -p&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>SElinux</title>
+        <published>2018-02-21T09:39:12+01:00</published>
+        <updated>2018-02-21T09:39:12+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/selinux/"/>
+        <id>https://nbari.com/selinux/</id>
+        
+        <content type="html" xml:base="https://nbari.com/selinux/">&lt;p&gt;To disable SElinux temporaly:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;setenforce 0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To disable SELinux Permanetly, edit file &lt;code&gt;/etc/sysconfig/selinux&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# This file controls the state of SELinux on the system.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# SELINUX= can take one of these three values:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#     enforcing - SELinux security policy is enforced.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#     permissive - SELinux prints warnings instead of enforcing.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#     disabled - No SELinux policy is loaded.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELINUX&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;enforcing&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# SELINUXTYPE= can take one of three two values:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#     targeted - Targeted processes are protected,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#     minimum - Modification of targeted policy. Only selected processes are protected.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#     mls - Multi Level Security protection.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SELINUXTYPE&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;targeted&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Change &lt;code&gt;SELINUX=enforcing&lt;/code&gt; to &lt;code&gt;SELINUX=disabled&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;Check the status of SELinux using &lt;code&gt;sestatus&lt;/code&gt; command&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>lshw</title>
+        <published>2016-12-04T14:06:25+01:00</published>
+        <updated>2016-12-04T14:06:25+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/lshw/"/>
+        <id>https://nbari.com/lshw/</id>
+        
+        <content type="html" xml:base="https://nbari.com/lshw/">&lt;p&gt;To print information about your Linux system hardware, run this command.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; $ apt-get install lshw&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;lshw&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#lshw&quot; aria-label=&quot;Anchor link for: lshw&quot;&gt;🔗&lt;/a&gt;lshw&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;root@server:/#&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; lshw -short&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;H/W&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; path        Device      Class      Description&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;==================================================&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;                            system&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;     Computer&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                          bus        Motherboard&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                        memory     3020MiB System memory&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                        processor  Intel&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;R&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; Xeon&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;R&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; CPU E5-2660 v3 @ 2.60GHz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                        processor  Intel&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;R&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; Xeon&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;R&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; CPU E5-2660 v3 @ 2.60GHz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/100&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                      bridge     440FX - 82441FX PMC&lt;/span&gt;&lt;span&gt; [Natoma]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/100/1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                    bridge     82371SB PIIX3 ISA&lt;/span&gt;&lt;span&gt; [Natoma/Triton&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; II]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/100/1.1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                  storage    82371SB PIIX3 IDE&lt;/span&gt;&lt;span&gt; [Natoma/Triton&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; II]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/100/1.2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                  bus        82371SB PIIX3 USB&lt;/span&gt;&lt;span&gt; [Natoma/Triton&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; II]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/100/1.2/1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;    usb1        bus        UHCI Host Controller&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/100/1.2/1/1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;              input      QEMU USB Tablet&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/100/1.3&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                  bridge     82371AB/EB/MB PIIX4 ACPI&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/100/2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                    display    GD&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 5446&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/100/3&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;        eth0        network    Virtio network device&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/100/4&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                    storage    Virtio SCSI&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/100/5&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;                    generic    Virtio memory balloon&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/3&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;            scsi2       storage&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/3/0.0.0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;      /dev/sda    disk       257GB SCSI Disk&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/3/0.0.0/1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;    /dev/sda1   volume     9748KiB data partition&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/3/0.0.0/2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;    /dev/sda2   volume     3899MiB Linux swap volume&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/3/0.0.0/3&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;    /dev/sda3   volume     236GiB EXT4 volume&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/4&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;            scsi1       storage&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/0/4/0.0.0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;      /dev/cdrom  disk       DVD reader&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;lscpu&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#lscpu&quot; aria-label=&quot;Anchor link for: lscpu&quot;&gt;🔗&lt;/a&gt;lscpu&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;root@server:/#&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; lscpu&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Architecture:&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;          x86_64&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;CPU&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; op-mode&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;:        32-bit, 64-bit&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Byte&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; Order:            Little Endian&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;CPU(s&lt;/span&gt;&lt;span&gt;):                2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;On-line&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; CPU&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; list:   0,1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Thread(s&lt;/span&gt;&lt;span&gt;) per core:    1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Core(s&lt;/span&gt;&lt;span&gt;) per socket:    1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Socket(s&lt;/span&gt;&lt;span&gt;):             2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;NUMA&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; node&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;          1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Vendor&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ID:             GenuineIntel&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;CPU&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; family:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;            6&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Model:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;                 63&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Model&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; name:            Intel&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;R&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; Xeon&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;R&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; CPU E5-2660 v3 @ 2.60GHz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Stepping:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;              2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;CPU&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; MHz:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;               2596.988&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;BogoMIPS:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;              5193.97&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Hypervisor&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; vendor:     KVM&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Virtualization&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; type:   full&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;L1d&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; cache:             32K&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;L1i&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; cache:             32K&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;L2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; cache:              256K&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;L3&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; cache:              25600K&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;NUMA&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; node0 CPU&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;(&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;s&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;:     0,1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;lsblk&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#lsblk&quot; aria-label=&quot;Anchor link for: lsblk&quot;&gt;🔗&lt;/a&gt;lsblk&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;root@server:/#&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; lsblk&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;NAME&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   MAJ:MIN RM   SIZE RO TYPE MOUNTPOINT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;sda&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;      8:0&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;    0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   240G&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; disk&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;-sda1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   8:1&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;    0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   9.5M&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; part&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;-sda2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   8:2&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;    0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   3.8G&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; part&lt;/span&gt;&lt;span&gt; [SWAP]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;`&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;-sda3&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   8:3&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;    0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; 236.2G&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; part /&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;sr0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;     11:0&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;    1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  1024M&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; rom&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>debian parted</title>
+        <published>2016-09-26T15:38:33+02:00</published>
+        <updated>2016-09-26T15:38:33+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/debian-parted/"/>
+        <id>https://nbari.com/debian-parted/</id>
+        
+        <content type="html" xml:base="https://nbari.com/debian-parted/">&lt;h1 id=&quot;resize-aws-debian-jessie&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#resize-aws-debian-jessie&quot; aria-label=&quot;Anchor link for: resize-aws-debian-jessie&quot;&gt;🔗&lt;/a&gt;Resize AWS Debian Jessie&lt;/h1&gt;
+&lt;p&gt;Probably instance will have 8GB, to extend the disk, for example to 40GB do this:&lt;/p&gt;
+&lt;p&gt;Install parted:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ apt-get install parted&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Run:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ /sbin/parted ---pretend-input-tty /dev/xvda resizepart 1 yes 100%&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Resize2fs:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ resize2fs /dev/xvda1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Run &lt;code&gt;lsblk&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;root@ip-10-20-1-17:~# lsblk&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;NAME    MAJ:MIN RM SIZE RO TYPE MOUNTPOINT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;xvda    202:0    0  40G  0 disk&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;`-xvda1 202:1    0  40G  0 part /&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

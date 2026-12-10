@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>netcat &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/netcat/">
+    <meta property="og:url" content="https://nbari.com/netcat/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="netcat">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">netcat</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-11-10">November 10, 2017</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">2 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/nc/">#nc</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/netcat/">#netcat</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/telnet/">#telnet</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+    <details class="post-toc">
+        <summary>Contents</summary>
+        <ul>
+            
+            <li>
+                <a href="https://nbari.com/netcat/#like-telnet">like telnet</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/netcat/#scan">scan</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/netcat/#listen-for-connections">listen for connections</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/netcat/#transfer-a-file">transfer a file</a>
+                
+            </li>
+            
+        </ul>
+    </details>
+    
+
+    <div class="post-content">
+        <p>As a replacement to telnet now that has been removed from macOS,
+<a rel="external" href="https://en.wikipedia.org/wiki/Netcat">netcat</a> can be used.</p>
+<p>To test the response from a web server:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>echo -en &quot;GET / HTTP/1.0\n\n\n&quot; | nc google.com 80</span></span></code></pre>
+<p>If using HTTP/1.1 the host will be required:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>echo -en &quot;GET / HTTP/1.1\nHost: google.com\n\n&quot; | nc google.com 80</span></span></code></pre>
+<p>Test to see if port accepts connections:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">$</span><span class="z-7"> nc -vz google.com</span><span class="z-10"> 80</span></span>
+<span class="giallo-l"><span class="z-12">found</span><span class="z-10"> 0</span><span class="z-7"> associations</span></span>
+<span class="giallo-l"><span class="z-12">found</span><span class="z-10"> 1</span><span class="z-7"> connections:</span></span>
+<span class="giallo-l"><span class="z-12">     1:</span><span class="z-7"> flags=</span><span class="z-10">82</span><span class="z-3">&lt;</span><span class="z-7">CONNECTED,PREFERRE</span><span>D</span><span class="z-3">&gt;</span></span>
+<span class="giallo-l"><span class="z-12">        outif</span><span class="z-7"> en1</span></span>
+<span class="giallo-l"><span class="z-12">        src</span><span class="z-10"> 192.168.1.100</span><span class="z-7"> port</span><span class="z-10"> 50532</span></span>
+<span class="giallo-l"><span class="z-12">        dst</span><span class="z-10"> 216.58.211.110</span><span class="z-7"> port</span><span class="z-10"> 80</span></span>
+<span class="giallo-l"><span class="z-12">        rank</span><span class="z-7"> info not available</span></span>
+<span class="giallo-l"><span class="z-12">        TCP</span><span class="z-7"> aux info available</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12">Connection</span><span class="z-7"> to google.com port</span><span class="z-10"> 80</span><span> [tcp/http] succeeded</span><span class="z-3">!</span></span></code></pre>
+<p>The -z option is specifies that <code>nc</code> should just scan for listening daemons,
+without sending any data to them. If using just -v it will keep connection open
+and <code>ctrl + c</code> could be used to close the connection.</p>
+<h3 id="like-telnet"><a class="zola-anchor" href="#like-telnet" aria-label="Anchor link for: like-telnet">🔗</a>like telnet</h3>
+<p>To send data instead like where in telnet use the option <code>-t</code> which causes <code>nc</code>
+to send RFC 854 DON'T and WON'T responses to RFC 854 DO and WILL requests. This
+makes it possible to use <code>nc</code> to script telnet sessions.</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">$</span><span class="z-7"> nc -vt google.com</span><span class="z-10"> 80</span></span>
+<span class="giallo-l"><span class="z-12">found</span><span class="z-10"> 0</span><span class="z-7"> associations</span></span>
+<span class="giallo-l"><span class="z-12">found</span><span class="z-10"> 1</span><span class="z-7"> connections:</span></span>
+<span class="giallo-l"><span class="z-12">     1:</span><span class="z-7"> flags=</span><span class="z-10">82</span><span class="z-3">&lt;</span><span class="z-7">CONNECTED,PREFERRE</span><span>D</span><span class="z-3">&gt;</span></span>
+<span class="giallo-l"><span class="z-12">        outif</span><span class="z-7"> en1</span></span>
+<span class="giallo-l"><span class="z-12">        src</span><span class="z-10"> 192.168.1.100</span><span class="z-7"> port</span><span class="z-10"> 50532</span></span>
+<span class="giallo-l"><span class="z-12">        dst</span><span class="z-10"> 216.58.211.110</span><span class="z-7"> port</span><span class="z-10"> 80</span></span>
+<span class="giallo-l"><span class="z-12">        rank</span><span class="z-7"> info not available</span></span>
+<span class="giallo-l"><span class="z-12">        TCP</span><span class="z-7"> aux info available</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12">Connection</span><span class="z-7"> to google.com port</span><span class="z-10"> 80</span><span> [tcp/http] succeeded</span><span class="z-3">!</span></span>
+<span class="giallo-l"><span class="z-12">GET</span><span class="z-7"> /</span><span class="z-3">   &lt;</span><span class="z-7">------- you write this</span></span></code></pre><h3 id="scan"><a class="zola-anchor" href="#scan" aria-label="Anchor link for: scan">🔗</a>scan</h3>
+<p>To scan a range of ports:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>nc -zvn your-target.tld 1-1000</span></span></code></pre>
+<blockquote>
+<p>The <code>-n</code> option is to avoid doing any DNS or service lookups</p>
+</blockquote>
+<p>To print the TPC banner of the running service this could be used:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>echo &quot;&quot; | nc -vn -w1 -G1 your-target.tld -r 1-1000</span></span></code></pre>
+<p>The <code>-w1</code> is for waiting no more than 1 second if the connection and stdin are
+idle, the <code>echo ""</code> send a black string to the open port and print out any
+banner received in response.</p>
+<p>The <code>-G1</code> sets the ctp connection timeout to 1 second.</p>
+<p>The <code>-r</code> specifies that the source and/or destination ports should chosen
+randomly instead of sequentially.</p>
+<p>https://docs.saltstack.com/en/latest/topics/mine/</p>
+<h3 id="listen-for-connections"><a class="zola-anchor" href="#listen-for-connections" aria-label="Anchor link for: listen-for-connections">🔗</a>listen for connections</h3>
+<p>To open a port and keep listening on it, useful for testing incoming
+connections:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>nc -lk 8080</span></span></code></pre>
+<p>To test you can connect to the opened port by doing:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>nc -vt 0 8080</span></span></code></pre>
+<blockquote>
+<p>0 stands for localhost but you could use the IP (192.168.X.X) for example</p>
+</blockquote>
+<h3 id="transfer-a-file"><a class="zola-anchor" href="#transfer-a-file" aria-label="Anchor link for: transfer-a-file">🔗</a>transfer a file</h3>
+<p>On the server where you want to store the file:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>nc -l 8080 &gt;  outfile</span></span></code></pre>
+<p>On the client where you have the file that you want to send:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>nc X.X.X.X 8080 &lt; infile</span></span></code></pre>
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/shasum/">shasum</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/wait-process-to-finish/">Wait Process to Finish</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

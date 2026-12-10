@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - boto</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/boto/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-10-16T17:21:57+02:00</updated>
+    <id>https://nbari.com/tags/boto/atom.xml</id>
+    <entry xml:lang="en">
+        <title>ansible ImportError: No module named boto3</title>
+        <published>2017-10-16T17:21:57+02:00</published>
+        <updated>2017-10-16T17:21:57+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ansible-no-module-named-boto3/"/>
+        <id>https://nbari.com/ansible-no-module-named-boto3/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ansible-no-module-named-boto3/">&lt;p&gt;When using &lt;code&gt;ansible 2.4.0.0&lt;/code&gt; (macOS) to fix this problem update your library:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;pip&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; install --upgrade --user boto3&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;notice the --user it will update, your local $HOME/Library/Python/2.7/lib/python/site-packages&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;By using &lt;code&gt;--upgrade&lt;/code&gt; it will recreate the &lt;code&gt;site-packages&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Or create &lt;code&gt;PYTHONPATH&lt;/code&gt; system variable:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;export PYTHONPATH=/usr/local/lib/python2.7/site-packages&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;paramiko&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#paramiko&quot; aria-label=&quot;Anchor link for: paramiko&quot;&gt;🔗&lt;/a&gt;paramiko&lt;/h3&gt;
+&lt;p&gt;In case you get this error:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Unicode-objects must be encoded before hashing&amp;quot;, &amp;quot;unreachable&amp;quot;: true&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Try:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pip install --upgrade --user paramiko==2.0.6&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To upgrade,reinstall ansible just in case:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pip install --upgrade --user ansible&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - tls</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/tls/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2020-02-23T14:48:39+01:00</updated>
+    <id>https://nbari.com/tags/tls/atom.xml</id>
+    <entry xml:lang="en">
+        <title>redis over TLS</title>
+        <published>2020-02-23T14:48:39+01:00</published>
+        <updated>2020-02-23T14:48:39+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/redis-over-tls/"/>
+        <id>https://nbari.com/redis-over-tls/</id>
+        
+        <content type="html" xml:base="https://nbari.com/redis-over-tls/">&lt;p&gt;Using &lt;code&gt;socat&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install socat&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Create the tunnel:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;socat -v TCP-LISTEN:6379,fork,reuseaddr ssl:your.redis.example.com:6379&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Use &lt;code&gt;redis-cli&lt;/code&gt; as usual&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>OSI TLS</title>
+        <published>2018-11-07T18:49:10+01:00</published>
+        <updated>2018-11-07T18:49:10+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/osi-tls/"/>
+        <id>https://nbari.com/osi-tls/</id>
+        
+        <content type="html" xml:base="https://nbari.com/osi-tls/">&lt;p&gt;Beside the OSI/model, there is also the TCP/IP Model:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;
+&lt;p&gt;Link Layer&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Internet (IP) Layer&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Transport Layer&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Application&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/tcp-ip-model.png&quot; alt=&quot;tcp-ip-model&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ol&gt;
+&lt;h1 id=&quot;osi-model&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#osi-model&quot; aria-label=&quot;Anchor link for: osi-model&quot;&gt;🔗&lt;/a&gt;OSI Model&lt;/h1&gt;
+&lt;p&gt;The OSI model has a bit more granularity.&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Physical Layer&lt;/li&gt;
+&lt;li&gt;Data Link Layer&lt;/li&gt;
+&lt;li&gt;Network Layer (IP)&lt;/li&gt;
+&lt;li&gt;Transport Layer (TCP)&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Session Layer (TLS)&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;Presentation Layer&lt;/li&gt;
+&lt;li&gt;Application Layer (HTTP)&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;TLS establishes an encrypted session. In the OSI model this is where TLS
+operates. It sets up its session, and adds a layer of encryption for the
+Application Layer (HTTP).&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;TLS and SSL do not fit neatly into any single layer of the OSI model or the TCP/IP model. TLS runs &quot;on top of some reliable transport protocol (e.g., TCP),&quot; which would imply that it is above the transport layer. It serves encryption to higher layers, which is normally the function of the presentation layer. However, applications generally use TLS as if it were a transport layer, even though applications using TLS must actively control initiating TLS handshakes and handling of exchanged authentication certificates. https://en.wikipedia.org/wiki/Transport_Layer_Security&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>self CA</title>
+        <published>2018-08-27T12:33:05+02:00</published>
+        <updated>2018-08-27T12:33:05+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/self-ca/"/>
+        <id>https://nbari.com/self-ca/</id>
+        
+        <content type="html" xml:base="https://nbari.com/self-ca/">&lt;p&gt;Create a self signed CA (Certificate Authority)&lt;/p&gt;
+&lt;p&gt;Generate private key:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl genrsa -des3 -out CA.key 4096&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To create a private key without password:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl genrsa -out CA.key 4096&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Create a root certificate:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl req -x509 -new -nodes -key CA.key -sha256 -out CA.pem -subj &amp;quot;/CN=example.com&amp;quot; -days 365&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In one single command create the private key and the certificate:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl req -x509 -newkey rsa:4096 -sha256 -nodes -keyout CA.key -out CA.pem -subj &amp;quot;/CN=myCA.tld&amp;quot; -days 365&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Import this cert in your system (trust it)&lt;/p&gt;
+&lt;h2 id=&quot;create-certificates-to-be-signed-with-your-ca&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#create-certificates-to-be-signed-with-your-ca&quot; aria-label=&quot;Anchor link for: create-certificates-to-be-signed-with-your-ca&quot;&gt;🔗&lt;/a&gt;Create certificates to be signed with your CA:&lt;/h2&gt;
+&lt;p&gt;Create a certificate requests &lt;code&gt;.csr&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mkdir example.tld&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ cd example.tld&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl req -newkey rsa:4096 -sha256 -nodes -keyout example.key -out example.csr -subj &amp;quot;/CN=example.tld&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Sign the certificate with the &lt;code&gt;CA&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ openssl x509 -days 3065 -sha256 -req -in example.csr -CA ../CA.pem -CAkey ../CA.key -set_serial 01 -out example.tld.crt&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ciphers supported</title>
+        <published>2018-01-08T11:38:18+01:00</published>
+        <updated>2018-01-08T11:38:18+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ciphers-supported/"/>
+        <id>https://nbari.com/ciphers-supported/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ciphers-supported/">&lt;p&gt;List ciphers supported by an HTTP server:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nmap --script ssl-enum-ciphers -p 443 www.nbari.com&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Example of output:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;PORT&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;    STATE SERVICE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;443/tcp&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; open  https&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; ssl-enum-ciphers:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;   TLSv1.1:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;     ciphers:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA&lt;/span&gt;&lt;span&gt; (secp256r1) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA&lt;/span&gt;&lt;span&gt; (secp256r1) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_RSA_WITH_AES_256_CBC_SHA&lt;/span&gt;&lt;span&gt; (rsa&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 2048&lt;/span&gt;&lt;span&gt;) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_RSA_WITH_AES_128_CBC_SHA&lt;/span&gt;&lt;span&gt; (rsa&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 2048&lt;/span&gt;&lt;span&gt;) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;     compressors:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       NULL&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;     cipher&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; preference: server&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;   TLSv1.2:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;     ciphers:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256&lt;/span&gt;&lt;span&gt; (secp256r1) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256&lt;/span&gt;&lt;span&gt; (secp256r1) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA&lt;/span&gt;&lt;span&gt; (secp256r1) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384&lt;/span&gt;&lt;span&gt; (secp256r1) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384&lt;/span&gt;&lt;span&gt; (secp256r1) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA&lt;/span&gt;&lt;span&gt; (secp256r1) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_RSA_WITH_AES_128_GCM_SHA256&lt;/span&gt;&lt;span&gt; (rsa&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 2048&lt;/span&gt;&lt;span&gt;) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_RSA_WITH_AES_256_GCM_SHA384&lt;/span&gt;&lt;span&gt; (rsa&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 2048&lt;/span&gt;&lt;span&gt;) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_RSA_WITH_AES_128_CBC_SHA256&lt;/span&gt;&lt;span&gt; (rsa&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 2048&lt;/span&gt;&lt;span&gt;) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_RSA_WITH_AES_256_CBC_SHA&lt;/span&gt;&lt;span&gt; (rsa&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 2048&lt;/span&gt;&lt;span&gt;) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       TLS_RSA_WITH_AES_128_CBC_SHA&lt;/span&gt;&lt;span&gt; (rsa&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 2048&lt;/span&gt;&lt;span&gt;) - A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;     compressors:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;       NULL&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;     cipher&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; preference: server&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;|&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;_&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  least strength: A&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Nmap&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; done:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; IP address&lt;/span&gt;&lt;span&gt; (1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; host up&lt;/span&gt;&lt;span&gt;) scanned in 9.18 seconds&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Also check &lt;code&gt;sslscan&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install sslscan&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

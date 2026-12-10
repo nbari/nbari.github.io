@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - netstat</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/netstat/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-12-01T11:46:32+01:00</updated>
+    <id>https://nbari.com/tags/netstat/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Measuring the Listen Queue</title>
+        <published>2017-12-01T11:46:32+01:00</published>
+        <updated>2017-12-01T11:46:32+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/measuring-the-listen-queue/"/>
+        <id>https://nbari.com/measuring-the-listen-queue/</id>
+        
+        <content type="html" xml:base="https://nbari.com/measuring-the-listen-queue/">&lt;p&gt;Run the command:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;netstat -Lan&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The command output may be the following:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Current&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; listen queue sizes&lt;/span&gt;&lt;span&gt; (qlen/incqlen/maxqlen)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Proto&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; Listen                           Local Address&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;tcp46&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; 1863/0/32768&lt;/span&gt;&lt;span&gt;                     *&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.80&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;tcp4&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  0/0/128&lt;/span&gt;&lt;span&gt;                          *&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.31025&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;tcp6&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  0/0/128&lt;/span&gt;&lt;span&gt;                          *&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.31025&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Some&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; tcp sockets may have been deleted.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;unix&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  0/0/32768                        /var/run/immortal/tuip/immortal.sock&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;unix&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  0/0/255                          /var/db/syslog-ng.ctl&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;unix&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  0/0/4                            /var/run/devd.pipe&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;unix&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  0/0/4                            /var/run/devd.seqpacket.pipe&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The command output shows that there are &lt;strong&gt;1863&lt;/strong&gt; unaccepted connections in the listen
+queue on Port 80, while the connection limit is &lt;strong&gt;32768&lt;/strong&gt; connections, and this
+situation is normal.&lt;/p&gt;
+&lt;p&gt;However, the command output may be as follows:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Current listen queue sizes (qlen/incqlen/maxqlen)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Listen         Local Address&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;0/0/128        *.12345&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;192/0/128        *.80&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;0/0/128        *.8080&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The command output shows &lt;strong&gt;192&lt;/strong&gt; unaccepted connections which exceeds the limit of
+&lt;strong&gt;128&lt;/strong&gt; connections. This is quite common when a web site experience heavy traffic.&lt;/p&gt;
+&lt;h2 id=&quot;tuning-the-operating-system&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#tuning-the-operating-system&quot; aria-label=&quot;Anchor link for: tuning-the-operating-system&quot;&gt;🔗&lt;/a&gt;Tuning the Operating System&lt;/h2&gt;
+&lt;p&gt;Increase the value of the &lt;code&gt;somaxconn&lt;/code&gt; key from its default value (&lt;strong&gt;128&lt;/strong&gt;)
+to the value high enough to be able to handle a high burst of traffic:&lt;/p&gt;
+&lt;p&gt;For FreeBSD:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sysctl kern.ipc.somaxconn=4096&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For Linux:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo sysctl -w net.core.somaxconn=4096&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;tuning-nginx&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#tuning-nginx&quot; aria-label=&quot;Anchor link for: tuning-nginx&quot;&gt;🔗&lt;/a&gt;Tuning NGINX&lt;/h2&gt;
+&lt;p&gt;If you set the somaxconn key to a value greater than &lt;strong&gt;512&lt;/strong&gt;, change the backlog
+parameter of the NGINX listen directive to match:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;server {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    listen 80 backlog=4096;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    # The rest of server configuration&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;See also:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;/post/time_wait&quot;&gt;Time Wait&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;https://www.nginx.com/resources/admin-guide/serving-static-content/&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>routing flags</title>
+        <published>2017-03-21T15:27:09+01:00</published>
+        <updated>2017-03-21T15:27:09+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/routing-flags/"/>
+        <id>https://nbari.com/routing-flags/</id>
+        
+        <content type="html" xml:base="https://nbari.com/routing-flags/">&lt;p&gt;From netstat(1) man page:&lt;/p&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Letter&lt;/th&gt;&lt;th&gt;Flag&lt;/th&gt;&lt;th&gt;Meaning&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;RTF_PROTO1&lt;/td&gt;&lt;td&gt;Protocol specific routing flag #1&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;RTF_PROTO2&lt;/td&gt;&lt;td&gt;Protocol specific routing flag #2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;RTF_PROTO3&lt;/td&gt;&lt;td&gt;Protocol specific routing flag #3&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;RTF_BLACKHOLE&lt;/td&gt;&lt;td&gt;Just discard packets (during updates)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;b&lt;/td&gt;&lt;td&gt;RTF_BROADCAST&lt;/td&gt;&lt;td&gt;The route represents a broadcast address&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;C&lt;/td&gt;&lt;td&gt;RTF_CLONING&lt;/td&gt;&lt;td&gt;Generate new routes on use&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;c&lt;/td&gt;&lt;td&gt;RTF_PRCLONING&lt;/td&gt;&lt;td&gt;Protocol-specified generate new routes on use&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;D&lt;/td&gt;&lt;td&gt;RTF_DYNAMIC&lt;/td&gt;&lt;td&gt;Created dynamically (by redirect)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;G&lt;/td&gt;&lt;td&gt;RTF_GATEWAY&lt;/td&gt;&lt;td&gt;Destination requires forwarding by intermediary&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;H&lt;/td&gt;&lt;td&gt;RTF_HOST&lt;/td&gt;&lt;td&gt;Host entry (net otherwise)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;I&lt;/td&gt;&lt;td&gt;RTF_IFSCOPE&lt;/td&gt;&lt;td&gt;Route is associated with an interface scope&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;i&lt;/td&gt;&lt;td&gt;RTF_IFREF&lt;/td&gt;&lt;td&gt;Route is holding a reference to the interface&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;L&lt;/td&gt;&lt;td&gt;RTF_LLINFO&lt;/td&gt;&lt;td&gt;Valid protocol to link address translation&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;M&lt;/td&gt;&lt;td&gt;RTF_MODIFIED&lt;/td&gt;&lt;td&gt;Modified dynamically (by redirect)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;m&lt;/td&gt;&lt;td&gt;RTF_MULTICAST&lt;/td&gt;&lt;td&gt;The route represents a multicast address&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;R&lt;/td&gt;&lt;td&gt;RTF_REJECT&lt;/td&gt;&lt;td&gt;Host or net unreachable&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;r&lt;/td&gt;&lt;td&gt;RTF_ROUTER&lt;/td&gt;&lt;td&gt;Host is a default router&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;S&lt;/td&gt;&lt;td&gt;RTF_STATIC&lt;/td&gt;&lt;td&gt;Manually added&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;U&lt;/td&gt;&lt;td&gt;RTF_UP&lt;/td&gt;&lt;td&gt;Route usable&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;W&lt;/td&gt;&lt;td&gt;RTF_WASCLONED&lt;/td&gt;&lt;td&gt;Route was generated as a result of cloning&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;X&lt;/td&gt;&lt;td&gt;RTF_XRESOLVE&lt;/td&gt;&lt;td&gt;External daemon translates proto to link address&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Y&lt;/td&gt;&lt;td&gt;RTF_PROXY&lt;/td&gt;&lt;td&gt;Proxying; cloned routes will not be scoped&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;p&gt;To find current gateway when using a VPN:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; netstat -rna -f inet | grep UGHS | awk &amp;#39;{print $1}&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

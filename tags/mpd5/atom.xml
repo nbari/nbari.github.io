@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - mpd5</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/mpd5/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-06-26T14:21:08+02:00</updated>
+    <id>https://nbari.com/tags/mpd5/atom.xml</id>
+    <entry xml:lang="en">
+        <title>L2TP over IPSec</title>
+        <published>2016-06-26T14:21:08+02:00</published>
+        <updated>2016-06-26T14:21:08+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/l2tp-ipsec/"/>
+        <id>https://nbari.com/l2tp-ipsec/</id>
+        
+        <content type="html" xml:base="https://nbari.com/l2tp-ipsec/">&lt;h1 id=&quot;l2tp&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#l2tp&quot; aria-label=&quot;Anchor link for: l2tp&quot;&gt;🔗&lt;/a&gt;L2TP&lt;/h1&gt;
+&lt;p&gt;Layer 2 Tunneling Protocol (L2TP) is a tunneling protocol used to support
+virtual private networks (VPNs) or as part of the delivery of services by ISPs.
+It does not provide any encryption or confidentiality by itself. Rather, it
+relies on an encryption protocol that it passes within the tunnel to provide
+privacy.&lt;/p&gt;
+&lt;h1 id=&quot;l2tp-ipsec&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#l2tp-ipsec&quot; aria-label=&quot;Anchor link for: l2tp-ipsec&quot;&gt;🔗&lt;/a&gt;L2TP/IPSec&lt;/h1&gt;
+&lt;p&gt;Because of the lack of confidentiality inherent in the L2TP protocol, it is
+often implemented along with IPsec. This is referred to as L2TP/IPsec, and is
+standardized in IETF RFC 3193.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;https://en.wikipedia.org/wiki/Layer_2_Tunneling_Protocol&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h1 id=&quot;setting-up-an-l2tp-ipsec-freebsd-server&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#setting-up-an-l2tp-ipsec-freebsd-server&quot; aria-label=&quot;Anchor link for: setting-up-an-l2tp-ipsec-freebsd-server&quot;&gt;🔗&lt;/a&gt;Setting up an L2TP/IPSec FreeBSD server&lt;/h1&gt;
+&lt;p&gt;Requirements:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;http://mpd.sourceforge.net/&quot;&gt;mpd5&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://www.strongswan.org/&quot;&gt;strongswan&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://www.freshports.org/net-mgmt/ng_ipacct/&quot;&gt;ng_ipacct&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a rel=&quot;external&quot; href=&quot;https://www.freebsd.org/doc/handbook/firewalls-pf.html&quot;&gt;pf&lt;/a&gt; (for doing NAT)&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Install mpd5:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ pkg install mpd5&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Install strongswan:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ pkg install strongswan&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;setting-up-mpd&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#setting-up-mpd&quot; aria-label=&quot;Anchor link for: setting-up-mpd&quot;&gt;🔗&lt;/a&gt;Setting up mpd&lt;/h2&gt;
+&lt;p&gt;Example of an &lt;code&gt;mpd.conf&lt;/code&gt;, clients obtain an IP on the &lt;code&gt;172.16.13.0/24&lt;/code&gt;
+segment.&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;startup:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;        # set user operations secret_changeme admin&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;default:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    load&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; l2tp_server&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;l2tp_server:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Define dynamic IP address pool.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ippool add pool1&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 172.16.13.2 172.16.13.254&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Create clonable bundle template named B&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    create&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; bundle template VPN&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; iface enable netflow-in&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; iface enable netflow-out&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; iface enable ipacct&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; iface enable proxy-arp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; iface enable tcpmssfix&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ipcp yes vjcomp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Specify IP address pool for dynamic assigment.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ipcp ranges 172.16.13.1/32 ippool pool1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ipcp dns&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 8.8.8.8&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# The five lines below enable Microsoft Point-to-Point encryption&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# (MPPE) using the ng_mppc(8) netgraph node type.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; bundle enable compression&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ccp yes mppc&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mppc yes e40&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mppc yes e128&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mppc yes stateless&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Create clonable link template named L&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    create&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; link template L l2tp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Set bundle template to use&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; link action bundle VPN&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; link enable multilink&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; link yes acfcomp protocomp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; link no pap chap eap&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; link enable chap-msv2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; link enable chap&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; link keep-alive&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 10 60&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# We reducing link mtu to avoid GRE packet fragmentation.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; link mtu&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1400&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Configure l2tp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; l2tp self&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0.0.0.0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; l2tp enable length&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; l2tp disable dataseq&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Allow to accept calls&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; link enable incoming&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;An example of the &lt;code&gt;mpd.secret&lt;/code&gt; file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;username1 password 172.16.13.3&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;username2 password&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;* !/external/script&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;strongswan&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#strongswan&quot; aria-label=&quot;Anchor link for: strongswan&quot;&gt;🔗&lt;/a&gt;strongswan&lt;/h2&gt;
+&lt;p&gt;The &lt;code&gt;ipsec.conf&lt;/code&gt; file:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;config&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; setup&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    strictcrlpolicy&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;no&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;conn&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; %default&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    ikelifetime&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;8h&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    ike&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aes256-sha1-modp1024!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    esp&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;aes256-sha1!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    dpdaction&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;clear&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    dpddelay&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;300s&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    rekey&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;no&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    left&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;%any&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    leftsubnet&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;0.0.0.0/0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    leftid&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;@vpn.test&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    leftcert&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;vpnHostCert.pem&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    right&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;%any&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    auto&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;add&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;conn&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; L2TP-IPSec-PSK&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    type&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;transport&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    leftauth&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;psk&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    rightauth&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;psk&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The &lt;code&gt;ipsec.secrets&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;: PSK &amp;quot;the-shared-secret-key&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;pf-nat&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#pf-nat&quot; aria-label=&quot;Anchor link for: pf-nat&quot;&gt;🔗&lt;/a&gt;PF NAT&lt;/h3&gt;
+&lt;p&gt;High are the changes you will require to use
+&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Network_address_translation&quot;&gt;NAT&lt;/a&gt;
+in that case this configuration may help:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;scrub&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; in all&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;nat&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; on xn0 from !xn0:0 to any&lt;/span&gt;&lt;span&gt; -&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span&gt; (xn0)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; skip on lo&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;pass&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; all&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

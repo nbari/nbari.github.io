@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - delete</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/delete/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2020-06-12T14:12:56+02:00</updated>
+    <id>https://nbari.com/tags/delete/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Delete in chunks</title>
+        <published>2020-06-12T14:12:56+02:00</published>
+        <updated>2020-06-12T14:12:56+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/delete-in-chunks/"/>
+        <id>https://nbari.com/delete-in-chunks/</id>
+        
+        <content type="html" xml:base="https://nbari.com/delete-in-chunks/">&lt;p&gt;To delete a big/huge table in chunks, you could create this store procedure,
+but the performance at the end depends of how good/normalized is your database
+(indexes):&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A stored procedure is a prepared SQL code that you can save, so the code can
+be reused over and over again. Such procedures are stored in the database data
+dictionary.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Connect to the database and select the database:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; \u my_database&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Database changed&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To list stored procedures&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; SHOW PROCEDURE STATUS;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Create the delete procedure:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; DROP PROCEDURE IF EXISTS archive_table;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;This will delete any existing procedures named &lt;code&gt;archive_table&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Change the delimiter:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; DELIMITER $$&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;When you write SQL statements, you use the semicolon (;) to separate two statements. A stored procedure, however, consists of multiple statements separated by a semicolon (;).If you use a MySQL client program to define a stored procedure that contains semicolon characters, the MySQL client program will not treat the whole stored procedure as a single statement, but many statements. Therefore, you must redefine the delimiter temporarily so that you can pass the whole stored procedure to the server as a single statement.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Create the procedure:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;sql&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;CREATE PROCEDURE&lt;/span&gt;&lt;span&gt; archive_table&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;()&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;BEGIN&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;    REPEAT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;        DELETE FROM&lt;/span&gt;&lt;span&gt; table_name&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;        WHERE&lt;/span&gt;&lt;span&gt; time_stamp &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt; unix_timestamp(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;NOW&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;() -&lt;/span&gt;&lt;span&gt; INTERVAL &lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;2 MONTH&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;        ORDER BY&lt;/span&gt;&lt;span&gt; time_stamp &lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;-- time_stamp needs an INDEX&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;        LIMIT 1000&lt;/span&gt;&lt;span&gt;; &lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;-- can be tweaked&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;        SELECT&lt;/span&gt;&lt;span&gt; SLEEP(&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1&lt;/span&gt;&lt;span&gt;);&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    UNTIL ROW_COUNT&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;() =&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0 END REPEAT&lt;/span&gt;&lt;span&gt;;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-10&quot;&gt;END&lt;/span&gt;&lt;span&gt;$$&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For &lt;code&gt;MyISAM&lt;/code&gt; you could try &lt;code&gt;DELETE LOW_PRIORITY QUICK FROM table_name&lt;/code&gt;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;LIMIT leads to a warning on replication about it being non-deterministic, see more here: http://mysql.rjweb.org/doc.php/deletebig&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Set back the delimiter to &lt;code&gt;;&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; DELIMITER ;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And that&#39;s it, to call the store procedure and start deleting records use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mysql&amp;gt; CALL archive_table();&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ELK  delete_by_query</title>
+        <published>2019-03-07T23:52:19+01:00</published>
+        <updated>2019-03-07T23:52:19+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/elk-delte-by-query/"/>
+        <id>https://nbari.com/elk-delte-by-query/</id>
+        
+        <content type="html" xml:base="https://nbari.com/elk-delte-by-query/">&lt;p&gt;To delete indexes older than X days:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;json&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;POST haproxy/_delete_by_query&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;	&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;query&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;		&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;range&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;			&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;ISODATE&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;				&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-9&quot;&gt;lt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;now-3d&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;			}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;		}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;	}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

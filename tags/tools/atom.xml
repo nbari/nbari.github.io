@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - tools</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/tools/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-11-14T18:45:50+01:00</updated>
+    <id>https://nbari.com/tags/tools/atom.xml</id>
+    <entry xml:lang="en">
+        <title>observability tools</title>
+        <published>2016-11-14T18:45:50+01:00</published>
+        <updated>2016-11-14T18:45:50+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/observability-tools/"/>
+        <id>https://nbari.com/observability-tools/</id>
+        
+        <content type="html" xml:base="https://nbari.com/observability-tools/">&lt;h1 id=&quot;freebsd&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#freebsd&quot; aria-label=&quot;Anchor link for: freebsd&quot;&gt;🔗&lt;/a&gt;FreeBSD&lt;/h1&gt;
+&lt;p&gt;&lt;img src=&quot;/img/freebsd_observability_tools.png&quot; alt=&quot;FreeBSD observability tools&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;h1 id=&quot;linux&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#linux&quot; aria-label=&quot;Anchor link for: linux&quot;&gt;🔗&lt;/a&gt;Linux&lt;/h1&gt;
+&lt;p&gt;&lt;img src=&quot;/img/linux_observability_tools.png&quot; alt=&quot;Linux observability tools&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/linux_perf_tools_full.svg&quot; alt=&quot;linux perf tools&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;src: http://www.brendangregg.com/blog/2015-03-06/performance-analysis-bsd.html&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

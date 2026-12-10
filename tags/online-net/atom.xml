@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - online.net</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/online-net/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2019-09-03T20:18:00+02:00</updated>
+    <id>https://nbari.com/tags/online-net/atom.xml</id>
+    <entry xml:lang="en">
+        <title>online.net IPv6</title>
+        <published>2019-09-03T20:18:00+02:00</published>
+        <updated>2019-09-03T20:18:00+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/online-net-ipv6/"/>
+        <id>https://nbari.com/online-net-ipv6/</id>
+        
+        <content type="html" xml:base="https://nbari.com/online-net-ipv6/">&lt;p&gt;Configure IPv6 using &lt;code&gt;dhcp6c&lt;/code&gt; for servers from online.net:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pkg install dhcp6&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Transform the DUID into a binary file (needed for dhcp6c):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;echo &amp;lt;DUID&amp;gt; | awk &amp;#39;{ gsub(&amp;quot;:&amp;quot;,&amp;quot; &amp;quot;); printf &amp;quot;0: 0a 00 %s\n&amp;quot;, $0 }&amp;#39; | xxd -r &amp;gt; /var/db/dhcp6c_duid&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Add this in &lt;code&gt;/usr/local/etc/dhcp6c.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;id-assoc pd {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        prefix-interface igb0 {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        };&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;};&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;id-assoc na {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;};&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;interface igb0 {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    send ia-pd 0;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    send ia-na 0;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;};&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Add this to &lt;code&gt;/etc/rc.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig_igb0_ipv6=&amp;quot;inet6 -ifdisabled accept_rtadv up&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dhcp6c_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dhcp6c_interfaces=&amp;quot;igb0&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rtsold_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;source: https://angristan.xyz/configure-ipv6-freebsd-online-net-dedibox/&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Start 2 XS SATA</title>
+        <published>2019-09-03T09:04:14+02:00</published>
+        <updated>2019-09-03T09:04:14+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/start-2-xs-sata/"/>
+        <id>https://nbari.com/start-2-xs-sata/</id>
+        
+        <content type="html" xml:base="https://nbari.com/start-2-xs-sata/">&lt;p&gt;To install FreeBSD using the rescue system on a &lt;code&gt;Start-2-XS-SATA&lt;/code&gt; from online.net:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#!/bin/sh -x&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;USER&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;monkey&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;PASSWORD&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;secret&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;gpart&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; destroy -F ada0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;gpart&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -s gpt ada0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;gpart&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; bootcode -b /boot/pmbr -p /boot/gptboot -i&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ada0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;gpart&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; add -t freebsd-boot -l boot -s 128K ada0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;gpart&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; add -t freebsd-swap -l swap -s 4g ada0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;gpart&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; add -t freebsd-ufs -l root ada0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;gpart&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; set -a active ada0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;newfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /dev/gpt/root&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;mount&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /dev/gpt/root /mnt&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;cd&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /tmp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;fetch&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; http://ftp.fr.freebsd.org/pub/FreeBSD/releases/amd64/12.0-RELEASE/base.txz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;fetch&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; http://ftp.fr.freebsd.org/pub/FreeBSD/releases/amd64/12.0-RELEASE/kernel.txz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;cd&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /mnt&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;tar&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; xJf /tmp/base.txz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;tar&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; xJf /tmp/kernel.txz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;rm&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /tmp/&lt;/span&gt;&lt;span&gt;*&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.txz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;cat&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt;&amp;lt; EOF &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /mnt/etc/fstab&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;/dev/gpt/root / ufs rw,noatime 1 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;/dev/gpt/swap none swap sw 0 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;EOF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;cat&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt;&amp;lt; EOF &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /mnt/etc/rc.conf&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;ifconfig_igb0=&amp;quot;DHCP&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;sshd_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;EOF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;cat&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt;&amp;lt; EOF &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /mnt/boot/loader.conf&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;boot_multicons=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;boot_serial=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;comconsole_speed=&amp;quot;9600&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;console=&amp;quot;comconsole&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;comconsole_port=&amp;quot;0x2F8&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;EOF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;cat&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt;&amp;lt; EOF &amp;gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /mnt/etc/ttys&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;ttyu1   &amp;quot;/usr/libexec/getty std.9600&amp;quot;   vt100   on  secure&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;EOF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;chroot&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /mnt pw useradd&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;USER&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -m -G wheel -s /bin/csh -h&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt;&amp;lt;EOP&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;PASSWORD&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;EOP&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;echo&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;terminated&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

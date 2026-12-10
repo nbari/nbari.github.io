@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - pyenv</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/pyenv/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2023-05-21T20:10:44+00:00</updated>
+    <id>https://nbari.com/tags/pyenv/atom.xml</id>
+    <entry xml:lang="en">
+        <title>vim-python</title>
+        <published>2023-05-21T20:10:44+00:00</published>
+        <updated>2023-05-21T20:10:44+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/vim-python/"/>
+        <id>https://nbari.com/vim-python/</id>
+        
+        <content type="html" xml:base="https://nbari.com/vim-python/">&lt;p&gt;If you get:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Warning: vim has no support for python, but it is required to run the formateter !&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Update/Install python with &lt;code&gt;pyenv&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pyenv install 3.11.3&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Clone the Vim repository:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;git&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; clone https://github.com/vim/vim.git&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Configure with python support:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;./configure --with-features=huge --enable-multibyte --enable-python3interp&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Build and install:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;make &amp;amp;&amp;amp; sudo make install&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Test running from vim:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;:echo has(&amp;#39;python3&amp;#39;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;pytuple-type&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#pytuple-type&quot; aria-label=&quot;Anchor link for: pytuple-type&quot;&gt;🔗&lt;/a&gt;PyTuple_Type&lt;/h2&gt;
+&lt;p&gt;If get an error about &lt;code&gt;PyTuple_Type&lt;/code&gt;,  use the system python (not &lt;code&gt;pyenv&lt;/code&gt;)&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - SRE</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/sre/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-01-24T15:12:56+01:00</updated>
+    <id>https://nbari.com/tags/sre/atom.xml</id>
+    <entry xml:lang="en">
+        <title>perfomance checklist</title>
+        <published>2017-01-24T15:12:56+01:00</published>
+        <updated>2017-01-24T15:12:56+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/perfomance-checklist/"/>
+        <id>https://nbari.com/perfomance-checklist/</id>
+        
+        <content type="html" xml:base="https://nbari.com/perfomance-checklist/">&lt;h1 id=&quot;perfomance-checklist-for-sre-s&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#perfomance-checklist-for-sre-s&quot; aria-label=&quot;Anchor link for: perfomance-checklist-for-sre-s&quot;&gt;🔗&lt;/a&gt;Perfomance checklist for SRE&#39;s&lt;/h1&gt;
+&lt;h2 id=&quot;linux-perf-analysis-in-60s&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#linux-perf-analysis-in-60s&quot; aria-label=&quot;Anchor link for: linux-perf-analysis-in-60s&quot;&gt;🔗&lt;/a&gt;Linux Perf Analysis in 60s&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;uptime  &lt;code&gt;load averages&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;dmesg -T | tail &lt;code&gt;kernel errors&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;vmstat 1 &lt;code&gt;overall stats by time&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;mpstat -P ALL 1 &lt;code&gt;CPU balance&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;pidstat 1 &lt;code&gt;process usage&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;iostat -xz 1 &lt;code&gt;disk I/O&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;free -m &lt;code&gt;memory usage&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;sar -n DEV 1 &lt;code&gt;network I/O&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;sar -n TCP,ETCP 1 &lt;code&gt;TCP stats&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;top &lt;code&gt;check overview&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;linux-disk-checklist&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#linux-disk-checklist&quot; aria-label=&quot;Anchor link for: linux-disk-checklist&quot;&gt;🔗&lt;/a&gt;Linux Disk Checklist&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;iostat -xz 1 &lt;code&gt;any disk I/O? if not, stop looking&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;vmstat 1 &lt;code&gt;is this swapping? or, high sys time?&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;df -h &lt;code&gt;are file systems nearly full?&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;ext4slower 10 &lt;code&gt;(zfs*, xfs*, etc.) slow file system I/O?&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;bioslower 10 &lt;code&gt;if so, check disks&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;ext4dist 1 &lt;code&gt;check distribution and rate&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;biolatency 1 &lt;code&gt;if interesting, check disks&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;cat /sys/devices/…/ioerr_cnt &lt;code&gt;(if available) errors&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;smartctl -l error /dev/sda1 &lt;code&gt;(if available) errors&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;linux-network-checklist&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#linux-network-checklist&quot; aria-label=&quot;Anchor link for: linux-network-checklist&quot;&gt;🔗&lt;/a&gt;Linux Network Checklist&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;sar -n DEV,EDEV 1 &lt;code&gt;at interface limits? or use nicstat&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;sar -n TCP,ETCP 1 &lt;code&gt;active/passive load, retransmit rate&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;cat /etc/resolv.conf &lt;code&gt;it&#39;s always DNS&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;mpstat -P ALL 1 &lt;code&gt;high kernel time? single hot CPU?&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;tcpretrans &lt;code&gt;what are the retransmits? state?&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;tcpconnect &lt;code&gt;connecting to anything unexpected?&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;tcpaccept &lt;code&gt;unexpected workload?&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;netstat -rnv &lt;code&gt;any inefficient routes?&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;check firewall config &lt;code&gt;anything blocking/throttling?&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;netstat -s &lt;code&gt;play 252 metric pickup&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;linux-cpu-checklist&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#linux-cpu-checklist&quot; aria-label=&quot;Anchor link for: linux-cpu-checklist&quot;&gt;🔗&lt;/a&gt;Linux CPU Checklist&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;uptime &lt;code&gt;load averages&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;vmstat 1 &lt;code&gt;system-wide utilization, run q length&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;mpstat -P ALL 1 &lt;code&gt;CPU balance&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;pidstat 1 &lt;code&gt;per-process CPU&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;CPU flame graph &lt;code&gt;CPU profiling&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;CPU subsecond offset heat map &lt;code&gt;look for gaps&lt;/code&gt;&lt;/li&gt;
+&lt;li&gt;perf stat -a -- sleep 10 &lt;code&gt;IPC, LLC hit ratio&lt;/code&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;https://nbari.com/post/observability-tools/&lt;/p&gt;
+&lt;div class=&quot;video-embed&quot;&gt;
+    &lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/zxCWXNigDpA&quot; title=&quot;YouTube video&quot; loading=&quot;lazy&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Thanks to Brendan Gregg&#39;s for all this info http://www.brendangregg.com/
+http://www.brendangregg.com/blog/2016-05-04/srecon2016-perf-checklists-for-sres.html&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;The Realities of the Job of Delivering Reliability&lt;/p&gt;
+&lt;div class=&quot;video-embed&quot;&gt;
+    &lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/Lf4RwlOdppg&quot; title=&quot;YouTube video&quot; loading=&quot;lazy&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+</content>
+        
+    </entry>
+</feed>

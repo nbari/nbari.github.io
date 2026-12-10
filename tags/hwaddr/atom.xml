@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - HWADDR</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/hwaddr/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-03-14T14:51:38+01:00</updated>
+    <id>https://nbari.com/tags/hwaddr/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Linux Mac Address</title>
+        <published>2018-03-14T14:51:38+01:00</published>
+        <updated>2018-03-14T14:51:38+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/linux-mac-address/"/>
+        <id>https://nbari.com/linux-mac-address/</id>
+        
+        <content type="html" xml:base="https://nbari.com/linux-mac-address/">&lt;p&gt;To get the &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/MAC_address&quot;&gt;MAC address&lt;/a&gt; from an
+interface in linux:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cat /sys/class/net/eth1/address&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

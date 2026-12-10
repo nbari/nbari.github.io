@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - tmux</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/tmux/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-12-07T13:57:16+01:00</updated>
+    <id>https://nbari.com/tags/tmux/atom.xml</id>
+    <entry xml:lang="en">
+        <title>tmux</title>
+        <published>2018-12-07T13:57:16+01:00</published>
+        <updated>2018-12-07T13:57:16+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/tmux/"/>
+        <id>https://nbari.com/tmux/</id>
+        
+        <content type="html" xml:base="https://nbari.com/tmux/">&lt;p&gt;Set window title:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;,&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Get pannel number:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;q&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Show clock:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;t&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Move pane to a new window:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;!&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Join panes:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;: join-pane -s 0 -t 3  move pane 1 to window 3&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;: join-pane -t :1      move current pane to window 1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Create a new session:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;: new -s &amp;lt;name&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;List sessions:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;s&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;w  expanded&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Move pane to a another session:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;m              mark the pane&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;w              go to the destination window/session&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;: join-pane&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or go to the pane you want to move, check the session name and windows you would like to move and try:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;: move-pane -t docker:0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;docker is the name of the session and 0 the window&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Split full window:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;: split-window -fv      like &amp;lt;c-b&amp;gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;: split-window -fh      like &amp;lt;c-b&amp;gt;%&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Rotate panes:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;&amp;lt;c-o&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;List buffers:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;=&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Disconnect / Detach users:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;&amp;lt;c-b&amp;gt;D&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Attach to an existing session:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tmux a -t &amp;lt;name of session&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>tmux ssh</title>
+        <published>2017-05-19T22:03:43+02:00</published>
+        <updated>2017-05-19T22:03:43+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/tmux-ssh/"/>
+        <id>https://nbari.com/tmux-ssh/</id>
+        
+        <content type="html" xml:base="https://nbari.com/tmux-ssh/">&lt;h1 id=&quot;tmux-multiple-ssh-connections-with-synchronized-panels&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#tmux-multiple-ssh-connections-with-synchronized-panels&quot; aria-label=&quot;Anchor link for: tmux-multiple-ssh-connections-with-synchronized-panels&quot;&gt;🔗&lt;/a&gt;Tmux multiple ssh connections with synchronized panels&lt;/h1&gt;
+&lt;p&gt;If need to debug/check in real-time multiple servers via ssh, this can be used.&lt;/p&gt;
+&lt;h1 id=&quot;tmux-script&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#tmux-script&quot; aria-label=&quot;Anchor link for: tmux-script&quot;&gt;🔗&lt;/a&gt;tmux script&lt;/h1&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#!/bin/sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;TARGET&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;tmux-ssh&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SSH_USER&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;devops&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;i&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;while&lt;/span&gt;&lt;span class=&quot;z-2&quot;&gt; read&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; line&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;do&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;    if&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; [&lt;/span&gt;&lt;span&gt; $i&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ==&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;    then&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        tmux&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; new-window -a -n&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;TARGET&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;} &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;ssh -l &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;SSH_USER&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;} ${&lt;/span&gt;&lt;span&gt;line&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;    else&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        tmux&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; split-window -t&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;${&lt;/span&gt;&lt;span&gt;TARGET&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&amp;quot; &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;ssh -l &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;SSH_USER&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;} ${&lt;/span&gt;&lt;span&gt;line&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&amp;quot; &amp;amp;&amp;amp;&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            tmux&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; select-layout -t&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;quot;${&lt;/span&gt;&lt;span&gt;TARGET&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; tiled&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;    fi&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;    let&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; i++&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3 z-i&quot;&gt;done&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt; &amp;quot;&lt;/span&gt;&lt;span class=&quot; z-i&quot;&gt;${1&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;:-/&lt;/span&gt;&lt;span&gt;dev&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;/&lt;/span&gt;&lt;span&gt;stdin&lt;/span&gt;&lt;span class=&quot; z-i&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;tmux&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; set-window-option -t&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;TARGET&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; synchronize-panes on&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;hosts&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#hosts&quot; aria-label=&quot;Anchor link for: hosts&quot;&gt;🔗&lt;/a&gt;hosts&lt;/h3&gt;
+&lt;p&gt;If the input is json, &lt;a rel=&quot;external&quot; href=&quot;https://stedolan.github.io/jq/&quot;&gt;jq&lt;/a&gt; can be used to
+extract hosts, assuming your output is similar to:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;json&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;serverA&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;: &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;hosts&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: [&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;      &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;127.20.23.24&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;      &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;127.20.12.37&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;      &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;127.50.10.21&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;      &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;127.50.13.20&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    ]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;serverB&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;: &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;hosts&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: [&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;      &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;127.20.23.116&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;      &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;127.50.10.39&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    ]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;span&gt;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;serverC&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;span&gt;: &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;{&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-8&quot;&gt;hosts&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;: [&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;      &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;127.20.8.9&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;      &amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;127.50.16.130&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;    ]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;  }&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To get only the hosts and ssh into them you could do something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cat hosts | jq &amp;quot;.serverA.hosts[]&amp;quot; -r | tmux-ssh.sh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>asciinema</title>
+        <published>2016-07-20T15:14:28+02:00</published>
+        <updated>2016-07-20T15:14:28+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/asciinema/"/>
+        <id>https://nbari.com/asciinema/</id>
+        
+        <content type="html" xml:base="https://nbari.com/asciinema/">&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://asciinema.org/&quot;&gt;asciinema&lt;/a&gt; [as-kee-nuh-muh] is a free and open source solution for recording
+terminal sessions and sharing them on the web.&lt;/p&gt;
+&lt;h2 id=&quot;install&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#install&quot; aria-label=&quot;Anchor link for: install&quot;&gt;🔗&lt;/a&gt;Install&lt;/h2&gt;
+&lt;p&gt;FreeBSD:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pkg install asciiname&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;OS X:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew update &amp;amp;&amp;amp; brew install asciinema&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;recording-tmux-session&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#recording-tmux-session&quot; aria-label=&quot;Anchor link for: recording-tmux-session&quot;&gt;🔗&lt;/a&gt;Recording tmux session&lt;/h2&gt;
+&lt;p&gt;Setup your tmux session create windows, splits, start processes in them:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tmux new -s name&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Detach (prefix+d) and start recording with:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;asciinema rec -c &amp;quot;tmux attach -t name&amp;quot; /tmp/play.json&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;When you&#39;re finished, just detach the session again and play it with:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;asciinema play /tmp/play.json&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;upload&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#upload&quot; aria-label=&quot;Anchor link for: upload&quot;&gt;🔗&lt;/a&gt;upload&lt;/h2&gt;
+&lt;p&gt;To upload the video&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; asciinema upload /tmp/play.json&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To claim ownership:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; asciinema auth&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Example file &lt;a href=&quot;/json/unicorn.json&quot;&gt;unicorn.json&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Video: &lt;a rel=&quot;external&quot; href=&quot;https://asciinema.org/a/85f9a4xefp83wzcw2bmiby2rn&quot;&gt;&lt;img src=&quot;https://asciinema.org/a/85f9a4xefp83wzcw2bmiby2rn.png&quot; alt=&quot;asciicast&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Example file &lt;a href=&quot;/json/immortal.json&quot;&gt;immortal.json&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Video: &lt;a rel=&quot;external&quot; href=&quot;https://asciinema.org/a/eii21k6u0h8oat56a1mrfwgti&quot;&gt;&lt;img src=&quot;https://asciinema.org/a/eii21k6u0h8oat56a1mrfwgti.png&quot; alt=&quot;asciicast&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Example file &lt;a href=&quot;/json/runit.json&quot;&gt;runit.json&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Video: &lt;a rel=&quot;external&quot; href=&quot;https://asciinema.org/a/8avsk45wk62r9ruorsl49nnjj&quot;&gt;&lt;img src=&quot;https://asciinema.org/a/8avsk45wk62r9ruorsl49nnjj.png&quot; alt=&quot;asciicast&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Example file &lt;a href=&quot;/json/immortal-logger.json&quot;&gt;immortal-logger.json&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Video: &lt;a rel=&quot;external&quot; href=&quot;https://asciinema.org/a/80376&quot;&gt;&lt;img src=&quot;https://asciinema.org/a/80376.png&quot; alt=&quot;asciicast&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/a&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

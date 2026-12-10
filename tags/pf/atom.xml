@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - pf</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/pf/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-12-01T09:44:00+01:00</updated>
+    <id>https://nbari.com/tags/pf/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Block SSH on MacOS</title>
+        <published>2018-12-01T09:44:00+01:00</published>
+        <updated>2018-12-01T09:44:00+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/block-ssh-mac/"/>
+        <id>https://nbari.com/block-ssh-mac/</id>
+        
+        <content type="html" xml:base="https://nbari.com/block-ssh-mac/">&lt;p&gt;To block incoming ssh connections, edit the &lt;code&gt;/etc/pf.conf&lt;/code&gt; and add the following
+line at the bottom:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;block in log quick proto tcp from any to any port 22&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;You can use vim or use something like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo sh -c &amp;quot;echo &amp;#39;block in log quick proto tcp from any to any port 22&amp;#39; &amp;gt;&amp;gt; /etc/pf.conf&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then reload the pfrules:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo pfctl -Fa -f /etc/pf.conf&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For this to work the firewall must be enabled.&lt;/p&gt;
+&lt;p&gt;Example of how file looks after the rule has been added: &lt;code&gt;cat /etc/pf.conf&lt;/code&gt;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Default PF configuration file.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# This file contains the main ruleset, which gets automatically loaded&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# at startup.  PF will not be automatically enabled, however.  Instead,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# each component which utilizes PF is responsible for enabling and disabling&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# PF via -E and -X as documented in pfctl(8).  That will ensure that PF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# is disabled only when the last enable reference is released.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Care must be taken to ensure that the main ruleset does not get flushed,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# as the nested anchors rely on the anchor point defined here. In addition,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# to the anchors loaded by this file, some system services would dynamically&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# insert anchors into the main ruleset. These anchors will be added only when&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# the system service is used and would removed on termination of the service.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# See pf.conf(5) for syntax.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# com.apple anchor point&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;scrub-anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nat-anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rdr-anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dummynet-anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;load anchor &amp;quot;com.apple&amp;quot; from &amp;quot;/etc/pf.anchors/com.apple&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# block incoming ssh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;block in log quick proto tcp from any to any port 22&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Port knocking</title>
+        <published>2016-06-19T01:02:10+02:00</published>
+        <updated>2016-06-19T01:02:10+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/portknocking/"/>
+        <id>https://nbari.com/portknocking/</id>
+        
+        <content type="html" xml:base="https://nbari.com/portknocking/">&lt;blockquote&gt;
+&lt;p&gt;In computer networking, port knocking is a method of externally opening ports on
+a firewall by generating a connection attempt on a set of prespecified closed
+ports. Once a correct sequence of connection attempts is received, the firewall
+rules are dynamically modified to allow the host which sent the connection
+attempts to connect over specific port(s).&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;For example, Using &lt;a rel=&quot;external&quot; href=&quot;https://www.freebsd.org/doc/handbook/firewalls-pf.html&quot;&gt;PF&lt;/a&gt; on &lt;a rel=&quot;external&quot; href=&quot;http://www.freebsd.org&quot;&gt;FreeBSD&lt;/a&gt; to only open &lt;code&gt;port 22&lt;/code&gt; after X number of
+attempts to connect on &lt;code&gt;port 1234&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Table for allowed IPs - gets auto populated via portknocking&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;table&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;portknock_ss&lt;/span&gt;&lt;span&gt;h&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; persist&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;block&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; drop&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; # block policy&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Allow everyone to hit &amp;#39;any&amp;#39; on port &amp;#39;1234&amp;#39; - pf proxies tcp connection&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#  [if not using &amp;#39;synproxy&amp;#39;, the connection is never established to&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#    &amp;#39;overload&amp;#39; the rule]&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#  5 attempts in 15 seconds&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;pass&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; in log quick proto tcp from any to any port {&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;1234&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;} synproxy state&lt;/span&gt;&lt;span&gt; \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (max-src-conn-rate&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; 5/15, overload&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;portknock_ss&lt;/span&gt;&lt;span&gt;h&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span&gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#Allow IPs that have been &amp;#39;overload&amp;#39;ed into the portknock_ssh table&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;pass&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; in log quick proto tcp from {&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;portknock_ss&lt;/span&gt;&lt;span&gt;h&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;} to any port {ssh}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# Allow out trafic&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;pass&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; out all&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In case you want to use this on an AWS instance using also VPN (NAT):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;table &amp;lt;portknock_ssh&amp;gt; persist&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;scrub in all&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nat on xn0 from !xn0:0 to any -&amp;gt; (xn0)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;set skip on {lo0, tun0, ng0}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pass in log quick proto tcp from any to any port {1234} synproxy state \&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  (max-src-conn-rate 5/15, overload &amp;lt;portknock_ssh&amp;gt;)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pass in log quick proto tcp from {&amp;lt;portknock_ssh&amp;gt;} to any port {ssh}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;block in quick on xn0 proto tcp to port ssh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pass all&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;An entry in &lt;code&gt;/etc/crontab&lt;/code&gt; or a expiretable could be used to expire all IP&#39;s
+in that table that have not been referenced in 60 seconds:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;* * * * *       root    /sbin/pfctl -vt portknock_ssh -T expire 60&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;how-to-nock&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#how-to-nock&quot; aria-label=&quot;Anchor link for: how-to-nock&quot;&gt;🔗&lt;/a&gt;how to nock&lt;/h1&gt;
+&lt;p&gt;Via terminal:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ for i in {1..10}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nc -z host.tld 1234&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Connection to host.tld port 1234 [tcp/search-agent] succeeded!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Connection to host.tld port 1234 [tcp/search-agent] succeeded!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Connection to host.tld port 1234 [tcp/search-agent] succeeded!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Connection to host.tld port 1234 [tcp/search-agent] succeeded!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Connection to host.tld port 1234 [tcp/search-agent] succeeded!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;..&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On the server to see the current IP on the &lt;code&gt;portknock_ssh&lt;/code&gt; table:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ pfctl -t portknock_ssh -T show&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;96.129.22.100&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;10.0.2.34&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

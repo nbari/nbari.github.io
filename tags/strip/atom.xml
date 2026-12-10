@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - strip</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/strip/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2020-05-08T21:46:13+02:00</updated>
+    <id>https://nbari.com/tags/strip/atom.xml</id>
+    <entry xml:lang="en">
+        <title>rust strip</title>
+        <published>2020-05-08T21:46:13+02:00</published>
+        <updated>2020-05-08T21:46:13+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/rust-strip/"/>
+        <id>https://nbari.com/rust-strip/</id>
+        
+        <content type="html" xml:base="https://nbari.com/rust-strip/">&lt;p&gt;To build &amp;amp;&amp;amp; strip a binary use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;RUSTFLAGS=&amp;#39;-C link-arg=-s&amp;#39; cargo build --release&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;code&gt;strip&lt;/code&gt;  removes or modifies the symbol table attached to the output of the assembler and link editor.
+This is useful to save space after a program has been debugged and to limit dynamically bound symbols.&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+        
+    </entry>
+</feed>

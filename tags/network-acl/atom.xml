@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - network ACL</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/network-acl/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-05-31T16:41:58+02:00</updated>
+    <id>https://nbari.com/tags/network-acl/atom.xml</id>
+    <entry xml:lang="en">
+        <title>aws network acl</title>
+        <published>2017-05-31T16:41:58+02:00</published>
+        <updated>2017-05-31T16:41:58+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/aws-network-acl/"/>
+        <id>https://nbari.com/aws-network-acl/</id>
+        
+        <content type="html" xml:base="https://nbari.com/aws-network-acl/">&lt;h1 id=&quot;aws-network-acl-deny-rule&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#aws-network-acl-deny-rule&quot; aria-label=&quot;Anchor link for: aws-network-acl-deny-rule&quot;&gt;🔗&lt;/a&gt;AWS network ACL deny rule&lt;/h1&gt;
+&lt;p&gt;To block full access from an list of IP&#39;s within AWS:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;$&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; count=&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;;&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; for&lt;/span&gt;&lt;span&gt; i&lt;/span&gt;&lt;span class=&quot;z-3 z-i&quot;&gt; in&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; `&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;cat&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ips.txt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;`&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;count&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=$((&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt;count&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; +&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;)) &amp;amp;&amp;amp;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; aws&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ec2 create-network-acl-entry --network-acl-id acl-XXXXXXXX --ingress --rule-number&lt;/span&gt;&lt;span&gt; $count&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --protocol all --port-range From=0,To=&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;65535&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; --cidr-block&lt;/span&gt;&lt;span&gt; $i&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/32 --rule-action deny&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In where &lt;code&gt;ips.txt&lt;/code&gt; is a file containing the IP addresses, for example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;169.254.2.2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;169.254.1.2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;...&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;warning&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#warning&quot; aria-label=&quot;Anchor link for: warning&quot;&gt;🔗&lt;/a&gt;WARNING&lt;/h1&gt;
+&lt;p&gt;The default limit for a single network ACL rules set by AWS is 20 for ingress
+and 20 for egress rules including the default rules. The network ACL should not
+be used as a Firewall, depending on the use case is better to use a CDN, WAF,
+vm-firewall, etc.&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

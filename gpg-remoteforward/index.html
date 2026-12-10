@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPG RemoteForward &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/gpg-remoteforward/">
+    <meta property="og:url" content="https://nbari.com/gpg-remoteforward/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="GPG RemoteForward">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">GPG RemoteForward</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2021-12-08">December 08, 2021</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/gpg/">#gpg</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>To Forward your SSH session if using a Yubikey and <code>gpg-agent</code>:</p>
+<p>For example to connect from a MacOS to a Linux VM:</p>
+<p>On the client, add this to your <code>~/.ssh/config</code></p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">Host</span><span class="z-7"> foo</span></span>
+<span class="giallo-l"><span class="z-12">    Hostname</span><span class="z-7"> X.X.X.X</span></span>
+<span class="giallo-l"><span class="z-12">    ForwardAgent</span><span class="z-7"> yes</span></span>
+<span class="giallo-l"><span class="z-12">    RemoteForward</span><span class="z-7"> /run/user/1000/gnupg/S.gpg-agent     /Users/monkey/.gnupg/S.gpg-agent.extra</span></span>
+<span class="giallo-l"><span class="z-12">    RemoteForward</span><span class="z-7"> /run/user/1000/gnupg/S.gpg-agent.ssh /Users/monkey/.gnupg/S.gpg-agent.extra.ssh</span></span>
+<span class="giallo-l"><span class="z-3">                            (</span><span class="z-12">remote</span><span class="z-7"> socket</span><span class="z-3">)                  (</span><span>l</span><span class="z-7">ocal socket</span><span class="z-3">)</span></span></code></pre>
+<p>To find the local socket in your mac/client do:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">gpgconf</span><span class="z-7"> --list-dirs agent-extra-socket</span></span></code></pre>
+<p>To find the remove socket, in the Linux VM, do:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">gpgconf</span><span class="z-7"> --list-dirs agent-socket</span></span></code></pre>
+<p>In the remote host (the Linux VM) in <code>.bashrc</code> I have:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">gpgconf</span><span class="z-7"> --create-socketdir</span></span></code></pre>
+<p>If can't login, remove the socket: <code>rm -f /run/user/1000/gnupg/S.gpg-agent</code>, if posible add this to the /etc/ssh/sshd_config: <code>StreamLocalBindUnlink yes</code></p>
+<blockquote>
+<p>Optional If you do not have root access to the remote machine to edit /etc/ssh/sshd_config, you will need to remove the socket (located at gpgconf --list-dir agent-socket) on the remote machine before forwarding works. For example, rm /run/user/1000/gnupg/S.gpg-agent - https://github.com/drduh/YubiKey-Guide#remote-machines-gpg-agent-forwarding</p>
+</blockquote>
+<p>Add your public key to the remove host:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">gpg</span><span class="z-7"> -a -o pub.key --export your@key</span></span></code></pre>
+<p>In the remote host import your key and trust it:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">gpg</span><span class="z-7"> --import pub.key</span></span>
+<span class="giallo-l"><span class="z-12">gpg</span><span class="z-7"> --edit-key KEYID</span></span>
+<span class="giallo-l"><span class="z-12">trust</span></span>
+<span class="giallo-l"><span class="z-12">5</span></span>
+<span class="giallo-l"><span class="z-12">save</span></span></code></pre>
+<p>You could also use:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ssh</span><span class="z-7"> -R /run/user/1000/gnupg/S.gpg-agent:/Users/monkey/.gnupg/S.gpg-agent.extra -o</span><span class="z-3"> &quot;</span><span class="z-7">StreamLocalBindUnlink=yes</span><span class="z-3">&quot;</span><span class="z-7"> user@x.x.x.x</span></span></code></pre>
+<p>In the remote host test with something like:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ssh</span><span class="z-7"> -T git@github.com</span></span></code></pre>
+<p>Also you could list all your current keys with:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">ssh-add</span><span class="z-7"> -L</span></span></code></pre><h2 id="scdaemon-conf"><a class="zola-anchor" href="#scdaemon-conf" aria-label="Anchor link for: scdaemon-conf">🔗</a>scdaemon.conf</h2>
+<p>In macOS, you can use the following <code>~/.gnupg/scdaemon.conf</code>:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>pcsc-driver /System/Library/Frameworks/PCSC.framework/PCSC</span></span>
+<span class="giallo-l"><span>disable-ccid</span></span>
+<span class="giallo-l"><span>log-file /tmp/scdaemon.log</span></span></code></pre>
+<p>In Linux:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>pcsc-driver /usr/lib/libpcsclite.so</span></span>
+<span class="giallo-l"><span>disable-ccid</span></span>
+<span class="giallo-l"><span>log-file /tmp/scdaemon.log</span></span></code></pre>
+<blockquote>
+<p>you may need to install <code>libusb-compat</code> to use <code>libpcsclite.so</code> on some systems</p>
+</blockquote>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/dtrace/">DTrace</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/vncserver/">vncserver</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

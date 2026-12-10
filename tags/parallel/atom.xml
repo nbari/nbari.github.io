@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - parallel</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/parallel/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2019-04-04T20:06:26+02:00</updated>
+    <id>https://nbari.com/tags/parallel/atom.xml</id>
+    <entry xml:lang="en">
+        <title>pigz</title>
+        <published>2019-04-04T20:06:26+02:00</published>
+        <updated>2019-04-04T20:06:26+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/pigz/"/>
+        <id>https://nbari.com/pigz/</id>
+        
+        <content type="html" xml:base="https://nbari.com/pigz/">&lt;p&gt;To compress using gzip format but using all your available cores:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tar --use-compress-program=pigz -cf archive.tgz /path/to/source&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or if you want to pipe it:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tar -cf - source | pigz &amp;gt; archive.tgz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To decompress use &lt;code&gt;tar -xvf archive.tgz&lt;/code&gt; as usual.&lt;/p&gt;
+&lt;p&gt;The output of &lt;a rel=&quot;external&quot; href=&quot;https://zlib.net/pigz/&quot;&gt;pigz&lt;/a&gt; is compatible with gzip&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>parallel xargs</title>
+        <published>2018-04-26T15:18:01+02:00</published>
+        <updated>2018-04-26T15:18:01+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/parallel-xargs/"/>
+        <id>https://nbari.com/parallel-xargs/</id>
+        
+        <content type="html" xml:base="https://nbari.com/parallel-xargs/">&lt;p&gt;To run a script in parallel using  &lt;code&gt;xargs&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;printf %d\\n {0..9} | xargs -n 1 -P8 sleep&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In this case sleep is going to be call 8 times &lt;code&gt;(-P8)&lt;/code&gt; using has the input an
+int from 0 to 9.&lt;/p&gt;
+&lt;p&gt;From the man:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;-P maxprocs&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    Parallel mode: run at most maxprocs invocations of utility at once.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>pdsh</title>
+        <published>2017-06-03T15:05:03+02:00</published>
+        <updated>2017-06-03T15:05:03+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/pdsh/"/>
+        <id>https://nbari.com/pdsh/</id>
+        
+        <content type="html" xml:base="https://nbari.com/pdsh/">&lt;p&gt;pdsh - issue commands to groups of hosts in parallel&lt;/p&gt;
+&lt;p&gt;Install:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install pdsh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Usage:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pdsh -R ssh -w ^servers.txt &amp;quot;&amp;lt;command&amp;gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In where &lt;code&gt;servers.txt&lt;/code&gt; is something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;10.8.4.2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;10.8.4.3&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;10.8.4.4&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;one-liner:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pdsh -b -w &amp;quot;10.8.4.2, 10.8.4.3, 10.8.4.4&amp;quot; &amp;quot;&amp;lt;command&amp;gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;-b Disable ctrl-C status feature so that a single ctrl-C kills parallel job. (Batch Mode)&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+        
+    </entry>
+</feed>

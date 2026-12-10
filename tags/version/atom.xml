@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - version</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/version/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2019-11-23T17:19:02+01:00</updated>
+    <id>https://nbari.com/tags/version/atom.xml</id>
+    <entry xml:lang="en">
+        <title>postfix version</title>
+        <published>2019-11-23T17:19:02+01:00</published>
+        <updated>2019-11-23T17:19:02+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/postfix-version/"/>
+        <id>https://nbari.com/postfix-version/</id>
+        
+        <content type="html" xml:base="https://nbari.com/postfix-version/">&lt;p&gt;In &lt;code&gt;Postfix&lt;/code&gt; there is no &lt;code&gt;-v&lt;/code&gt; or &lt;code&gt;--vesion&lt;/code&gt;, to find the version run:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ postconf mail_version&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Linux version</title>
+        <published>2018-03-02T10:20:22+01:00</published>
+        <updated>2018-03-02T10:20:22+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/linux-version/"/>
+        <id>https://nbari.com/linux-version/</id>
+        
+        <content type="html" xml:base="https://nbari.com/linux-version/">&lt;p&gt;To determine what linux version you are using:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cat /etc/*elease&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

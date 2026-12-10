@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - sysctl</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/sysctl/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-06-13T15:27:01+02:00</updated>
+    <id>https://nbari.com/tags/sysctl/atom.xml</id>
+    <entry xml:lang="en">
+        <title>hw.(machine|model|ncpu)</title>
+        <published>2018-06-13T15:27:01+02:00</published>
+        <updated>2018-06-13T15:27:01+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/hw-machine-model-ncpu/"/>
+        <id>https://nbari.com/hw-machine-model-ncpu/</id>
+        
+        <content type="html" xml:base="https://nbari.com/hw-machine-model-ncpu/">&lt;p&gt;To get an overview of the system:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# sysctl -a | egrep -i &amp;#39;hw.machine|hw.model|hw.ncpu&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;hw.machine: amd64&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;hw.model: Intel(R) Xeon(R) Silver 4110 CPU @ 2.10GHz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;hw.ncpu: 16&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;hw.machine_arch: amd64&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Measuring the Listen Queue</title>
+        <published>2017-12-01T11:46:32+01:00</published>
+        <updated>2017-12-01T11:46:32+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/measuring-the-listen-queue/"/>
+        <id>https://nbari.com/measuring-the-listen-queue/</id>
+        
+        <content type="html" xml:base="https://nbari.com/measuring-the-listen-queue/">&lt;p&gt;Run the command:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;netstat -Lan&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The command output may be the following:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Current&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; listen queue sizes&lt;/span&gt;&lt;span&gt; (qlen/incqlen/maxqlen)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Proto&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; Listen                           Local Address&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;tcp46&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; 1863/0/32768&lt;/span&gt;&lt;span&gt;                     *&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.80&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;tcp4&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  0/0/128&lt;/span&gt;&lt;span&gt;                          *&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.31025&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;tcp6&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  0/0/128&lt;/span&gt;&lt;span&gt;                          *&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.31025&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;Some&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; tcp sockets may have been deleted.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;unix&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  0/0/32768                        /var/run/immortal/tuip/immortal.sock&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;unix&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  0/0/255                          /var/db/syslog-ng.ctl&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;unix&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  0/0/4                            /var/run/devd.pipe&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;unix&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  0/0/4                            /var/run/devd.seqpacket.pipe&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The command output shows that there are &lt;strong&gt;1863&lt;/strong&gt; unaccepted connections in the listen
+queue on Port 80, while the connection limit is &lt;strong&gt;32768&lt;/strong&gt; connections, and this
+situation is normal.&lt;/p&gt;
+&lt;p&gt;However, the command output may be as follows:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Current listen queue sizes (qlen/incqlen/maxqlen)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Listen         Local Address&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;0/0/128        *.12345&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;192/0/128        *.80&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;0/0/128        *.8080&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The command output shows &lt;strong&gt;192&lt;/strong&gt; unaccepted connections which exceeds the limit of
+&lt;strong&gt;128&lt;/strong&gt; connections. This is quite common when a web site experience heavy traffic.&lt;/p&gt;
+&lt;h2 id=&quot;tuning-the-operating-system&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#tuning-the-operating-system&quot; aria-label=&quot;Anchor link for: tuning-the-operating-system&quot;&gt;🔗&lt;/a&gt;Tuning the Operating System&lt;/h2&gt;
+&lt;p&gt;Increase the value of the &lt;code&gt;somaxconn&lt;/code&gt; key from its default value (&lt;strong&gt;128&lt;/strong&gt;)
+to the value high enough to be able to handle a high burst of traffic:&lt;/p&gt;
+&lt;p&gt;For FreeBSD:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sysctl kern.ipc.somaxconn=4096&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For Linux:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo sysctl -w net.core.somaxconn=4096&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;tuning-nginx&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#tuning-nginx&quot; aria-label=&quot;Anchor link for: tuning-nginx&quot;&gt;🔗&lt;/a&gt;Tuning NGINX&lt;/h2&gt;
+&lt;p&gt;If you set the somaxconn key to a value greater than &lt;strong&gt;512&lt;/strong&gt;, change the backlog
+parameter of the NGINX listen directive to match:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;server {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    listen 80 backlog=4096;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    # The rest of server configuration&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;See also:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href=&quot;/post/time_wait&quot;&gt;Time Wait&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;https://www.nginx.com/resources/admin-guide/serving-static-content/&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - hsts</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/hsts/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-02-06T15:01:22+01:00</updated>
+    <id>https://nbari.com/tags/hsts/atom.xml</id>
+    <entry xml:lang="en">
+        <title>HSTS</title>
+        <published>2017-02-06T15:01:22+01:00</published>
+        <updated>2017-02-06T15:01:22+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/hsts/"/>
+        <id>https://nbari.com/hsts/</id>
+        
+        <content type="html" xml:base="https://nbari.com/hsts/">&lt;h1 id=&quot;http-will-change-to-https&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#http-will-change-to-https&quot; aria-label=&quot;Anchor link for: http-will-change-to-https&quot;&gt;🔗&lt;/a&gt;http://... will change to https://...&lt;/h1&gt;
+&lt;p&gt;If you own a site that you would like to see included in the preloaded HSTS list
+you can submit it at https://hstspreload.appspot.com.&lt;/p&gt;
+&lt;h2 id=&quot;verify-http-strict-transport-security-hsts-header-with-curl&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#verify-http-strict-transport-security-hsts-header-with-curl&quot; aria-label=&quot;Anchor link for: verify-http-strict-transport-security-hsts-header-with-curl&quot;&gt;🔗&lt;/a&gt;verify HTTP Strict Transport Security (HSTS) header with curl&lt;/h2&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ curl -Is https://google.com | grep -i stric&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Strict-Transport-Security: max-age=15552000; includeSubDomains&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;remove-domain-from-chrome&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#remove-domain-from-chrome&quot; aria-label=&quot;Anchor link for: remove-domain-from-chrome&quot;&gt;🔗&lt;/a&gt;Remove domain from chrome&lt;/h2&gt;
+&lt;p&gt;Search for the domain in: &lt;a href=&quot;chrome://net-internals/#hsts&quot;&gt;chrome://net-internals/#hsts&lt;/a&gt;
+and delete it.&lt;/p&gt;
+&lt;h2 id=&quot;http-strict-transport-security&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#http-strict-transport-security&quot; aria-label=&quot;Anchor link for: http-strict-transport-security&quot;&gt;🔗&lt;/a&gt;HTTP Strict Transport Security&lt;/h2&gt;
+&lt;p&gt;The issue that HSTS addresses is that users tend to type http:// at best, and
+omit the scheme entirely most of the time. In the latter case, browsers will
+insert http:// for them.&lt;/p&gt;
+&lt;p&gt;However, HTTP is insecure. An attacker can grab that connection, manipulate
+it and only the most eagle eyed users might notice that it redirected to
+https://www.bank0famerica.com or some such. From then on, the user is under the
+control of the attacker, who can intercept passwords etc at will.&lt;/p&gt;
+&lt;p&gt;An HSTS enabled server can include the following header in an HTTPS reply:&lt;/p&gt;
+&lt;p&gt;Strict-Transport-Security: max-age=16070400; includeSubDomains&lt;/p&gt;
+&lt;p&gt;When the browser sees this, it will remember, for the given number of seconds,
+that the current domain should only be contacted over HTTPS. In the future, if
+the user types http:// or omits the scheme, HTTPS is the default. In fact, all
+requests for URLs in the current domain will be redirected to HTTPS. (So you
+have to make sure that you can serve them all!).&lt;/p&gt;
+&lt;p&gt;More info: https://www.chromium.org/hsts&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

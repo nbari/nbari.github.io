@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - proxy</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/proxy/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2020-02-23T14:48:39+01:00</updated>
+    <id>https://nbari.com/tags/proxy/atom.xml</id>
+    <entry xml:lang="en">
+        <title>redis over TLS</title>
+        <published>2020-02-23T14:48:39+01:00</published>
+        <updated>2020-02-23T14:48:39+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/redis-over-tls/"/>
+        <id>https://nbari.com/redis-over-tls/</id>
+        
+        <content type="html" xml:base="https://nbari.com/redis-over-tls/">&lt;p&gt;Using &lt;code&gt;socat&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install socat&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Create the tunnel:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;socat -v TCP-LISTEN:6379,fork,reuseaddr ssl:your.redis.example.com:6379&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Use &lt;code&gt;redis-cli&lt;/code&gt; as usual&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ssh proxy</title>
+        <published>2017-02-07T11:54:20+01:00</published>
+        <updated>2017-02-07T11:54:20+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ssh-proxy/"/>
+        <id>https://nbari.com/ssh-proxy/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ssh-proxy/">&lt;h1 id=&quot;ssh-socks5-proxy&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#ssh-socks5-proxy&quot; aria-label=&quot;Anchor link for: ssh-socks5-proxy&quot;&gt;🔗&lt;/a&gt;SSH SOCKS5 proxy&lt;/h1&gt;
+&lt;p&gt;Route web traffic securely without a VPN using a SOCKS tunnel with ssh:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ssh -D 8080 -f -C -q -N user@remote.host&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;ul&gt;
+&lt;li&gt;-D 8080 tells ssh to launch a SOCKS server on port 8080 locally.&lt;/li&gt;
+&lt;li&gt;-f Forks the process to the background.&lt;/li&gt;
+&lt;li&gt;-C Compresses the data before sending it.&lt;/li&gt;
+&lt;li&gt;-q  Uses quiet mode.&lt;/li&gt;
+&lt;li&gt;-N Tells SSH that no command will be sent once the tunnel is up.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;configure-firefox&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#configure-firefox&quot; aria-label=&quot;Anchor link for: configure-firefox&quot;&gt;🔗&lt;/a&gt;Configure firefox&lt;/h2&gt;
+&lt;p&gt;&lt;img src=&quot;/img/ssh-proxy.png&quot; alt=&quot;ssh-proxy&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;h2 id=&quot;curl&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#curl&quot; aria-label=&quot;Anchor link for: curl&quot;&gt;🔗&lt;/a&gt;curl&lt;/h2&gt;
+&lt;p&gt;To use socks5 in curl try:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;curl -x socks5h://localhost:8080 http://myip.country&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;ssh-tunnel-tcp-forwarding&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#ssh-tunnel-tcp-forwarding&quot; aria-label=&quot;Anchor link for: ssh-tunnel-tcp-forwarding&quot;&gt;🔗&lt;/a&gt;SSH tunnel / TCP forwarding&lt;/h1&gt;
+&lt;p&gt;If you only need to access an open port on the remote server:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ssh -L 8080:localhost:1234 -Nf user@your-remote-server.com&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The option &lt;code&gt;-L&lt;/code&gt; will do a local port forwarding from port &lt;code&gt;8080&lt;/code&gt; (your computer)
+to port &lt;code&gt;1234&lt;/code&gt; in &lt;code&gt;localhost&lt;/code&gt; (the remote server), then in your browser just enter:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    http://localhost:8080&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If this is a web server you will see hopefully the content, but you could also
+use this technique for a database, for example&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ssh -L 3307:localhost:3306 user@your-remote-server.com&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This will forward port 3307 (your computer) to &lt;code&gt;3306&lt;/code&gt; remotely (mysql server)&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mysql -h localhost -P 3307&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;You can read/remember this as &lt;code&gt;-L&lt;/code&gt; forward my local port &lt;code&gt;XXXX&lt;/code&gt; to &lt;code&gt;remote address (localhost/google.com/any-server.tld&lt;/code&gt; at port &lt;code&gt;YYYY&lt;/code&gt; through
+&lt;code&gt;user@remote-server.com&lt;/code&gt;&lt;/p&gt;
+&lt;h1 id=&quot;manage-your-pfsense&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#manage-your-pfsense&quot; aria-label=&quot;Anchor link for: manage-your-pfsense&quot;&gt;🔗&lt;/a&gt;Manage your pfsense&lt;/h1&gt;
+&lt;p&gt;If you could could ssh to a server within your infrastructure you could do then:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ssh -L 8443:192.168.1.1:443 -Nf &amp;lt;user&amp;gt;@host&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then in your browser:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;https://localhost:8443&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;provide-internet-to-a-server-behind-a-firewall&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#provide-internet-to-a-server-behind-a-firewall&quot; aria-label=&quot;Anchor link for: provide-internet-to-a-server-behind-a-firewall&quot;&gt;🔗&lt;/a&gt;Provide internet to a server behind a firewall&lt;/h1&gt;
+&lt;p&gt;Enable ssh on your desktop/laptop (from where you are connecting) and then run
+(it will ask your local ssh password and then the remotes ssh password):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ssh -t -D 1080 localhost ssh -R 1080:localhost:1080 user@10.0.0.8&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;check that in the remote host has &lt;code&gt;AllowTcpForwarding yes&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Then you could use socks5 from the remote server:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;curl --socks5-hostname 127.0.0.1:1080 http://myip.country&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;or&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;curl -x socks5h://127.0.0.1:1080 http://myip.country&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then to use it:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;export http_proxy=socks5h://127.0.0.1:1080&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;export https_proxy=socks5h://127.0.0.1:1080&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If need to install  &lt;code&gt;pipenv&lt;/code&gt; you may need &lt;code&gt;privoxy&lt;/code&gt;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;yum install privoxy&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Edit the configuration file &lt;code&gt;/etc/privoxy/config&lt;/code&gt; and add this line:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;forward-socks5 / 127.0.0.1:1080 .&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Start the service and then you could use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;export http_proxy=http://127.0.0.1:8118&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;export https_proxy=http://127.0.0.1:8118&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>forward proxy</title>
+        <published>2017-01-21T17:42:07+01:00</published>
+        <updated>2017-01-21T17:42:07+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/forward-proxy/"/>
+        <id>https://nbari.com/forward-proxy/</id>
+        
+        <content type="html" xml:base="https://nbari.com/forward-proxy/">&lt;h1 id=&quot;nginx-forward-proxy&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#nginx-forward-proxy&quot; aria-label=&quot;Anchor link for: nginx-forward-proxy&quot;&gt;🔗&lt;/a&gt;nginx forward proxy&lt;/h1&gt;
+&lt;p&gt;Server configuration:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;server {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    listen       8080;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    location / {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        resolver 8.8.8.8;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        proxy_pass http://$http_host$uri$is_args$args;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    error_page   500 502 503 504  /50x.html;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    location = /50x.html {&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;        root   /usr/local/www/nginx-dist;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;    }&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;client-side&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#client-side&quot; aria-label=&quot;Anchor link for: client-side&quot;&gt;🔗&lt;/a&gt;Client side&lt;/h2&gt;
+&lt;p&gt;On the browser configure the &lt;code&gt;HTTP Proxy&lt;/code&gt; and port.&lt;/p&gt;
+&lt;p&gt;Test by checking the the IP: https://trackip.net&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

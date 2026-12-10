@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - mkimg</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/mkimg/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-11-07T16:20:26+01:00</updated>
+    <id>https://nbari.com/tags/mkimg/atom.xml</id>
+    <entry xml:lang="en">
+        <title>convertfromraw</title>
+        <published>2016-11-07T16:20:26+01:00</published>
+        <updated>2016-11-07T16:20:26+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/convertfromraw/"/>
+        <id>https://nbari.com/convertfromraw/</id>
+        
+        <content type="html" xml:base="https://nbari.com/convertfromraw/">&lt;h1 id=&quot;convert-from-raw-to-vdi&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#convert-from-raw-to-vdi&quot; aria-label=&quot;Anchor link for: convert-from-raw-to-vdi&quot;&gt;🔗&lt;/a&gt;Convert from RAW to VDI&lt;/h1&gt;
+&lt;p&gt;When creating custom &quot;RAW&quot; images using &lt;a rel=&quot;external&quot; href=&quot;https://www.freebsd.org/cgi/man.cgi?query=mkimg&amp;amp;sektion=1&quot;&gt;mkimg&lt;/a&gt;
+they can be use in VirtualBox by converting them to &quot;VDI&quot; format, example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ VBoxManage convertfromraw ec2.raw ec2.vdi --format VDI&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Converting from raw image file=&amp;quot;ec2.raw&amp;quot; to file=&amp;quot;ec2.vdi&amp;quot;...&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Creating dynamic image with size 3221292544 bytes (3073MB)...&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Once the image is in &quot;VDI&quot; format it can be resized using:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ VBoxManage modifyhd ec2.vdi --resize 8192&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The above command will resize the image to 8GB.&lt;/p&gt;
+&lt;h2 id=&quot;vmware&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#vmware&quot; aria-label=&quot;Anchor link for: vmware&quot;&gt;🔗&lt;/a&gt;VMware&lt;/h2&gt;
+&lt;p&gt;If using VMware, virtual disks can be expanded using this ESXi/ESX command:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;vmkfstools -X &amp;lt;new size&amp;gt; &amp;lt;virtual disk&amp;gt;.vmdk&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For example, use this command to grow the virtual disk to 25GB in size:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;vmkfstools -X 25g /vmfs/volumes/xxxx/vmname/vmname.vmdk&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

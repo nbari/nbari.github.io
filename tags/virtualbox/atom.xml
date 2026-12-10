@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - VirtualBox</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/virtualbox/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2019-07-17T10:38:52+02:00</updated>
+    <id>https://nbari.com/tags/virtualbox/atom.xml</id>
+    <entry xml:lang="en">
+        <title>vbox headless</title>
+        <published>2019-07-17T10:38:52+02:00</published>
+        <updated>2019-07-17T10:38:52+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/vbox-headless/"/>
+        <id>https://nbari.com/vbox-headless/</id>
+        
+        <content type="html" xml:base="https://nbari.com/vbox-headless/">&lt;p&gt;To list your vms:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ VBoxManage list vms&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To run one in &lt;code&gt;headless&lt;/code&gt; mode:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ VBoxManage startvm freebsd-server --type headless&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To shutdown:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ VBoxManage controlvm freebsd-server acpipowerbutton&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To get the IPv4:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ VBoxManage guestproperty enumerate freebsd-server | awk &amp;#39;/IP/&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;for this to work you will need the vboxguest tools &lt;code&gt;pkg install virtualbox-ose-additions&lt;/code&gt;&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>convertfromraw</title>
+        <published>2016-11-07T16:20:26+01:00</published>
+        <updated>2016-11-07T16:20:26+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/convertfromraw/"/>
+        <id>https://nbari.com/convertfromraw/</id>
+        
+        <content type="html" xml:base="https://nbari.com/convertfromraw/">&lt;h1 id=&quot;convert-from-raw-to-vdi&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#convert-from-raw-to-vdi&quot; aria-label=&quot;Anchor link for: convert-from-raw-to-vdi&quot;&gt;🔗&lt;/a&gt;Convert from RAW to VDI&lt;/h1&gt;
+&lt;p&gt;When creating custom &quot;RAW&quot; images using &lt;a rel=&quot;external&quot; href=&quot;https://www.freebsd.org/cgi/man.cgi?query=mkimg&amp;amp;sektion=1&quot;&gt;mkimg&lt;/a&gt;
+they can be use in VirtualBox by converting them to &quot;VDI&quot; format, example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ VBoxManage convertfromraw ec2.raw ec2.vdi --format VDI&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Converting from raw image file=&amp;quot;ec2.raw&amp;quot; to file=&amp;quot;ec2.vdi&amp;quot;...&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Creating dynamic image with size 3221292544 bytes (3073MB)...&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Once the image is in &quot;VDI&quot; format it can be resized using:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ VBoxManage modifyhd ec2.vdi --resize 8192&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;0%...10%...20%...30%...40%...50%...60%...70%...80%...90%...100%&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The above command will resize the image to 8GB.&lt;/p&gt;
+&lt;h2 id=&quot;vmware&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#vmware&quot; aria-label=&quot;Anchor link for: vmware&quot;&gt;🔗&lt;/a&gt;VMware&lt;/h2&gt;
+&lt;p&gt;If using VMware, virtual disks can be expanded using this ESXi/ESX command:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;vmkfstools -X &amp;lt;new size&amp;gt; &amp;lt;virtual disk&amp;gt;.vmdk&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For example, use this command to grow the virtual disk to 25GB in size:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;vmkfstools -X 25g /vmfs/volumes/xxxx/vmname/vmname.vmdk&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>virtualbox-el-capitan</title>
+        <published>2016-07-12T14:18:43+02:00</published>
+        <updated>2016-07-12T14:18:43+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/virtualbox-el-capitan/"/>
+        <id>https://nbari.com/virtualbox-el-capitan/</id>
+        
+        <content type="html" xml:base="https://nbari.com/virtualbox-el-capitan/">&lt;p&gt;When trying to install &lt;a rel=&quot;external&quot; href=&quot;https://www.virtualbox.org/&quot;&gt;Virtualbox&lt;/a&gt; in OS X El capitan you may notice it hangs at Verifying &quot;VirtualBox.pkg&quot;.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/verifying-virtualbox.png&quot; alt=&quot;verify&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;You can by pass the warning trying to install via command line with:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ sudo installer -package /Volumes/VirtualBox/VirtualBox.pkg -target /&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

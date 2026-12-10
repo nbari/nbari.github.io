@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webcrypto and Go &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/webcrypto-and-go/">
+    <meta property="og:url" content="https://nbari.com/webcrypto-and-go/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Webcrypto and Go">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">Webcrypto and Go</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-08-17">August 17, 2017</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/crypto/">#crypto</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/go/">#go</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/aesgcm/">#aesgcm</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>Encrypt on client side using javascript
+<a rel="external" href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API">WebCrypto</a> and
+decrypt on backend using <a rel="external" href="https://golang.org/">go</a>:</p>
+<p>javascript code:</p>
+<pre class="giallo z-code" ><code data-lang="javascript"><span class="giallo-l"><span class="z-8">async function</span><span class="z-2"> aesGcmEncrypt</span><span class="z-3">(</span><span class=" z-i">plaintext</span><span class="z-3">,</span><span class=" z-i"> password</span><span class="z-3">) {</span></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> pwUtf8</span><span class="z-3"> = new</span><span class="z-2"> TextEncoder</span><span class="z-9">()</span><span class="z-3">.</span><span class="z-2">encode</span><span class="z-9">(</span><span>password</span><span class="z-9">)</span><span class="z-3">;</span><span class="z-1 z-i">                                 // encode password as UTF-8</span></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> pwHash</span><span class="z-3"> =</span><span class="z-3 z-i"> await</span><span> crypto</span><span class="z-3">.</span><span>subtle</span><span class="z-3">.</span><span class="z-2">digest</span><span class="z-9">(</span><span class="z-3">&#39;</span><span class="z-7">SHA-256</span><span class="z-3">&#39;,</span><span> pwUtf8</span><span class="z-9">)</span><span class="z-3">;</span><span class="z-1 z-i">                      // hash the password</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> iv</span><span class="z-3"> =</span><span> crypto</span><span class="z-3">.</span><span class="z-2">getRandomValues</span><span class="z-9">(</span><span class="z-3">new</span><span class="z-2"> Uint8Array</span><span class="z-9">(</span><span class="z-10">12</span><span class="z-9">))</span><span class="z-3">;</span><span class="z-1 z-i">                             // get 96-bit random iv</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> alg</span><span class="z-3"> = {</span><span class="z-9"> name</span><span class="z-3">: &#39;</span><span class="z-7">AES-GCM</span><span class="z-3">&#39;,</span><span class="z-9"> iv</span><span class="z-3">:</span><span> iv</span><span class="z-3"> };</span><span class="z-1 z-i">                                           // specify algorithm to use</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> key</span><span class="z-3"> =</span><span class="z-3 z-i"> await</span><span> crypto</span><span class="z-3">.</span><span>subtle</span><span class="z-3">.</span><span class="z-2">importKey</span><span class="z-9">(</span><span class="z-3">&#39;</span><span class="z-7">raw</span><span class="z-3">&#39;,</span><span> pwHash</span><span class="z-3">,</span><span> alg</span><span class="z-3">,</span><span class="z-11"> false</span><span class="z-3">,</span><span class="z-9"> [</span><span class="z-3">&#39;</span><span class="z-7">encrypt</span><span class="z-3">&#39;</span><span class="z-9">])</span><span class="z-3">;</span><span class="z-1 z-i"> // generate key from pw</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> ptUint8</span><span class="z-3"> = new</span><span class="z-2"> TextEncoder</span><span class="z-9">()</span><span class="z-3">.</span><span class="z-2">encode</span><span class="z-9">(</span><span>plaintext</span><span class="z-9">)</span><span class="z-3">;</span><span class="z-1 z-i">                               // encode plaintext as UTF-8</span></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> ctBuffer</span><span class="z-3"> =</span><span class="z-3 z-i"> await</span><span> crypto</span><span class="z-3">.</span><span>subtle</span><span class="z-3">.</span><span class="z-2">encrypt</span><span class="z-9">(</span><span>alg</span><span class="z-3">,</span><span> key</span><span class="z-3">,</span><span> ptUint8</span><span class="z-9">)</span><span class="z-3">;</span><span class="z-1 z-i">                   // encrypt plaintext using key</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> ctArray</span><span class="z-3"> =</span><span> Array</span><span class="z-3">.</span><span class="z-2">from</span><span class="z-9">(</span><span class="z-3">new</span><span class="z-2"> Uint8Array</span><span class="z-9">(</span><span>ctBuffer</span><span class="z-9">))</span><span class="z-3">;</span><span class="z-1 z-i">                              // ciphertext as byte array</span></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> ctStr</span><span class="z-3"> =</span><span> ctArray</span><span class="z-3">.</span><span class="z-2">map</span><span class="z-9">(</span><span class=" z-i">byte</span><span class="z-8"> =&gt;</span><span> String</span><span class="z-3">.</span><span class="z-2">fromCharCode</span><span class="z-9">(</span><span>byte</span><span class="z-9">))</span><span class="z-3">.</span><span class="z-2">join</span><span class="z-9">(</span><span class="z-3">&#39;&#39;</span><span class="z-9">)</span><span class="z-3">;</span><span class="z-1 z-i">             // ciphertext as string</span></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> ctBase64</span><span class="z-3"> =</span><span class="z-2"> btoa</span><span class="z-9">(</span><span>ctStr</span><span class="z-9">)</span><span class="z-3">;</span><span class="z-1 z-i">                                                      // encode ciphertext as base64</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> ivHex</span><span class="z-3"> =</span><span> Array</span><span class="z-3">.</span><span class="z-2">from</span><span class="z-9">(</span><span>iv</span><span class="z-9">)</span><span class="z-3">.</span><span class="z-2">map</span><span class="z-9">(</span><span class=" z-i">b</span><span class="z-8"> =&gt;</span><span class="z-9"> (</span><span class="z-3">&#39;</span><span class="z-7">00</span><span class="z-3">&#39; +</span><span> b</span><span class="z-3">.</span><span class="z-2">toString</span><span class="z-9">(</span><span class="z-10">16</span><span class="z-9">))</span><span class="z-3">.</span><span class="z-2">slice</span><span class="z-9">(</span><span class="z-3">-</span><span class="z-10">2</span><span class="z-9">))</span><span class="z-3">.</span><span class="z-2">join</span><span class="z-9">(</span><span class="z-3">&#39;&#39;</span><span class="z-9">)</span><span class="z-3">;</span><span class="z-1 z-i"> // iv as hex string</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-3 z-i">    return</span><span> ivHex</span><span class="z-3">+</span><span>ctBase64</span><span class="z-3">;</span><span class="z-1 z-i">                                                             // return iv+ciphertext</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">async function</span><span class="z-2"> aesGcmDecrypt</span><span class="z-3">(</span><span class=" z-i">ciphertext</span><span class="z-3">,</span><span class=" z-i"> password</span><span class="z-3">) {</span></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> pwUtf8</span><span class="z-3"> = new</span><span class="z-2"> TextEncoder</span><span class="z-9">()</span><span class="z-3">.</span><span class="z-2">encode</span><span class="z-9">(</span><span>password</span><span class="z-9">)</span><span class="z-3">;</span><span class="z-1 z-i">                                 // encode password as UTF-8</span></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> pwHash</span><span class="z-3"> =</span><span class="z-3 z-i"> await</span><span> crypto</span><span class="z-3">.</span><span>subtle</span><span class="z-3">.</span><span class="z-2">digest</span><span class="z-9">(</span><span class="z-3">&#39;</span><span class="z-7">SHA-256</span><span class="z-3">&#39;,</span><span> pwUtf8</span><span class="z-9">)</span><span class="z-3">;</span><span class="z-1 z-i">                      // hash the password</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> iv</span><span class="z-3"> =</span><span> ciphertext</span><span class="z-3">.</span><span class="z-2">slice</span><span class="z-9">(</span><span class="z-10">0</span><span class="z-3">,</span><span class="z-10">24</span><span class="z-9">)</span><span class="z-3">.</span><span class="z-2">match</span><span class="z-9">(</span><span class="z-3">/</span><span class="z-7">.</span><span class="z-3">{2}/</span><span class="z-10">g</span><span class="z-9">)</span><span class="z-3">.</span><span class="z-2">map</span><span class="z-9">(</span><span class=" z-i">byte</span><span class="z-8"> =&gt;</span><span class="z-2"> parseInt</span><span class="z-9">(</span><span>byte</span><span class="z-3">,</span><span class="z-10"> 16</span><span class="z-9">))</span><span class="z-3">;</span><span class="z-1 z-i">  // get iv from ciphertext</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> alg</span><span class="z-3"> = {</span><span class="z-9"> name</span><span class="z-3">: &#39;</span><span class="z-7">AES-GCM</span><span class="z-3">&#39;,</span><span class="z-9"> iv</span><span class="z-3">: new</span><span class="z-2"> Uint8Array</span><span class="z-9">(</span><span>iv</span><span class="z-9">)</span><span class="z-3"> };</span><span class="z-1 z-i">                           // specify algorithm to use</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> key</span><span class="z-3"> =</span><span class="z-3 z-i"> await</span><span> crypto</span><span class="z-3">.</span><span>subtle</span><span class="z-3">.</span><span class="z-2">importKey</span><span class="z-9">(</span><span class="z-3">&#39;</span><span class="z-7">raw</span><span class="z-3">&#39;,</span><span> pwHash</span><span class="z-3">,</span><span> alg</span><span class="z-3">,</span><span class="z-11"> false</span><span class="z-3">,</span><span class="z-9"> [</span><span class="z-3">&#39;</span><span class="z-7">decrypt</span><span class="z-3">&#39;</span><span class="z-9">])</span><span class="z-3">;</span><span class="z-1 z-i"> // use pw to generate key</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> ctStr</span><span class="z-3"> =</span><span class="z-2"> atob</span><span class="z-9">(</span><span>ciphertext</span><span class="z-3">.</span><span class="z-2">slice</span><span class="z-9">(</span><span class="z-10">24</span><span class="z-9">))</span><span class="z-3">;</span><span class="z-1 z-i">                                          // decode base64 ciphertext</span></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> ctUint8</span><span class="z-3"> = new</span><span class="z-2"> Uint8Array</span><span class="z-9">(</span><span>ctStr</span><span class="z-3">.</span><span class="z-2">match</span><span class="z-9">(</span><span class="z-3">/</span><span class="z-7">.</span><span class="z-3">/</span><span class="z-10">g</span><span class="z-9">)</span><span class="z-3">.</span><span class="z-2">map</span><span class="z-9">(</span><span class=" z-i">ch</span><span class="z-8"> =&gt;</span><span> ch</span><span class="z-3">.</span><span class="z-2">charCodeAt</span><span class="z-9">(</span><span class="z-10">0</span><span class="z-9">)))</span><span class="z-3">;</span><span class="z-1 z-i">     // ciphertext as Uint8Array</span></span>
+<span class="giallo-l"><span class="z-1 z-i">    // note: why doesn&#39;t ctUint8 = new TextEncoder().encode(ctStr) work?</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> plainBuffer</span><span class="z-3"> =</span><span class="z-3 z-i"> await</span><span> crypto</span><span class="z-3">.</span><span>subtle</span><span class="z-3">.</span><span class="z-2">decrypt</span><span class="z-9">(</span><span>alg</span><span class="z-3">,</span><span> key</span><span class="z-3">,</span><span> ctUint8</span><span class="z-9">)</span><span class="z-3">;</span><span class="z-1 z-i">                // decrypt ciphertext using key</span></span>
+<span class="giallo-l"><span class="z-8">    const</span><span> plaintext</span><span class="z-3"> = new</span><span class="z-2"> TextDecoder</span><span class="z-9">()</span><span class="z-3">.</span><span class="z-2">decode</span><span class="z-9">(</span><span>plainBuffer</span><span class="z-9">)</span><span class="z-3">;</span><span class="z-1 z-i">                           // decode password from UTF-8</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-3 z-i">    return</span><span> plaintext</span><span class="z-3">;</span><span class="z-1 z-i">                                                                  // return the plaintext</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span></code></pre>
+<p>Backend code:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>package main</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>import (</span></span>
+<span class="giallo-l"><span>	&quot;bytes&quot;</span></span>
+<span class="giallo-l"><span>	&quot;crypto/aes&quot;</span></span>
+<span class="giallo-l"><span>	&quot;crypto/cipher&quot;</span></span>
+<span class="giallo-l"><span>	&quot;crypto/sha256&quot;</span></span>
+<span class="giallo-l"><span>	&quot;encoding/base64&quot;</span></span>
+<span class="giallo-l"><span>	&quot;encoding/hex&quot;</span></span>
+<span class="giallo-l"><span>	&quot;fmt&quot;</span></span>
+<span class="giallo-l"><span>	&quot;io&quot;</span></span>
+<span class="giallo-l"><span>	&quot;log&quot;</span></span>
+<span class="giallo-l"><span>)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>func main() {</span></span>
+<span class="giallo-l"><span>	data := &quot;e2f4b56b1961ca12d38031420DVbsv0o5Tux4MUCGG0ZcMUZ7yZHlSWn3DsZJmbg&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>	message := bytes.Buffer{}</span></span>
+<span class="giallo-l"><span>	iv, err := hex.DecodeString(data[:24])</span></span>
+<span class="giallo-l"><span>	if err != nil {</span></span>
+<span class="giallo-l"><span>		log.Fatal(err)</span></span>
+<span class="giallo-l"><span>	}</span></span>
+<span class="giallo-l"><span>	message.Write(iv)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>	payload, err := base64.StdEncoding.DecodeString(data[24:])</span></span>
+<span class="giallo-l"><span>	if err != nil {</span></span>
+<span class="giallo-l"><span>		fmt.Println(&quot;decode error:&quot;, err)</span></span>
+<span class="giallo-l"><span>		return</span></span>
+<span class="giallo-l"><span>	}</span></span>
+<span class="giallo-l"><span>	message.Write(payload)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>	h := sha256.New()</span></span>
+<span class="giallo-l"><span>	io.WriteString(h, &quot;pw&quot;)</span></span>
+<span class="giallo-l"><span>	key := h.Sum(nil)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>	out, err := Decrypt(key, message.Bytes())</span></span>
+<span class="giallo-l"><span>	if err != nil {</span></span>
+<span class="giallo-l"><span>		fmt.Println(&quot;decode error:&quot;, err)</span></span>
+<span class="giallo-l"><span>		return</span></span>
+<span class="giallo-l"><span>	}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>	fmt.Printf(&quot;message: %s\n&quot;, out)</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>// Decrypt AES-256 GCM</span></span>
+<span class="giallo-l"><span>func Decrypt(password, message []byte) ([]byte, error) {</span></span>
+<span class="giallo-l"><span>	c, err := aes.NewCipher(password)</span></span>
+<span class="giallo-l"><span>	if err != nil {</span></span>
+<span class="giallo-l"><span>		return nil, err</span></span>
+<span class="giallo-l"><span>	}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>	gcm, err := cipher.NewGCM(c)</span></span>
+<span class="giallo-l"><span>	if err != nil {</span></span>
+<span class="giallo-l"><span>		return nil, err</span></span>
+<span class="giallo-l"><span>	}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>	nonce := make([]byte, gcm.NonceSize())</span></span>
+<span class="giallo-l"><span>	copy(nonce, message[:gcm.NonceSize()])</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>	out, err := gcm.Open(nil, nonce, message[gcm.NonceSize():], nil)</span></span>
+<span class="giallo-l"><span>	if err != nil {</span></span>
+<span class="giallo-l"><span>		return nil, err</span></span>
+<span class="giallo-l"><span>	}</span></span>
+<span class="giallo-l"><span>	return out, nil</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+<p>Example of web page <code>index.html</code>:</p>
+<pre class="giallo z-code" ><code data-lang="html"><span class="giallo-l"><span class="z-3">&lt;!</span><span class="z-9">DOCTYPE</span><span class="z-8"> html</span><span class="z-3">&gt;</span></span>
+<span class="giallo-l"><span class="z-3">&lt;</span><span class="z-9">html</span><span class="z-3">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-3">&lt;</span><span class="z-9">head</span><span class="z-3">&gt;</span></span>
+<span class="giallo-l"><span class="z-3">    &lt;</span><span class="z-9">meta</span><span class="z-8"> charset</span><span class="z-3">=&quot;</span><span class="z-7">UTF-8</span><span class="z-3">&quot; /&gt;</span></span>
+<span class="giallo-l"><span class="z-3">    &lt;</span><span class="z-9">meta</span><span class="z-8"> name</span><span class="z-3">=&quot;</span><span class="z-7">viewport</span><span class="z-3">&quot;</span><span class="z-8"> content</span><span class="z-3">=&quot;</span><span class="z-7">width=device-width</span><span class="z-3">&quot; /&gt;</span></span>
+<span class="giallo-l"><span class="z-3">    &lt;</span><span class="z-9">title</span><span class="z-3">&gt;</span><span>test webcrypto</span><span class="z-3">&lt;/</span><span class="z-9">title</span><span class="z-3">&gt;</span></span>
+<span class="giallo-l"><span class="z-3">    &lt;</span><span class="z-9">script</span><span class="z-8"> src</span><span class="z-3">=&quot;</span><span class="z-7">common.js</span><span class="z-3">&quot;&gt;&lt;/</span><span class="z-9">script</span><span class="z-3">&gt;</span></span>
+<span class="giallo-l"><span class="z-3">    &lt;</span><span class="z-9">script</span><span class="z-3">&gt;</span></span>
+<span class="giallo-l"><span>        (</span><span class="z-8">async</span><span class="z-3">()</span><span class="z-8"> =&gt;</span><span class="z-3"> {</span></span>
+<span class="giallo-l"><span class="z-8">            const</span><span> ciphertext</span><span class="z-3"> =</span><span class="z-3 z-i"> await</span><span class="z-2"> aesGcmEncrypt</span><span class="z-9">(</span><span class="z-3">&quot;</span><span class="z-7">my secret text</span><span class="z-3">&quot;, &quot;</span><span class="z-7">pw</span><span class="z-3">&quot;</span><span class="z-9">)</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span>            out</span><span class="z-3"> =</span><span class="z-3 z-i"> await</span><span class="z-2"> aesGcmDecrypt</span><span class="z-9">(</span><span>ciphertext</span><span class="z-3">, &quot;</span><span class="z-7">pw</span><span class="z-3">&quot;</span><span class="z-9">)</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span>            console</span><span class="z-3">.</span><span class="z-2">log</span><span class="z-9">(</span><span>ciphertext</span><span class="z-3">,</span><span> out</span><span class="z-9">)</span><span class="z-3">;</span></span>
+<span class="giallo-l"><span class="z-3">        }</span><span>)()</span></span>
+<span class="giallo-l"><span class="z-3">    &lt;/</span><span class="z-9">script</span><span class="z-3">&gt;</span></span>
+<span class="giallo-l"><span class="z-3">&lt;/</span><span class="z-9">head</span><span class="z-3">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-3">&lt;</span><span class="z-9">body</span><span class="z-3">&gt;</span></span>
+<span class="giallo-l"><span>check your console.log</span></span>
+<span class="giallo-l"><span class="z-3">&lt;/</span><span class="z-9">body</span><span class="z-3">&gt;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-3">&lt;/</span><span class="z-9">html</span><span class="z-3">&gt;</span></span></code></pre>
+<p>To test create a directory with <code>index.html</code> and <code>common.js</code> and execute command
+<a rel="external" href="https://github.com/nbari/www">www</a>:</p>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/merge-terraform-states/">Merge Terraform States</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/strace/">Strace</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

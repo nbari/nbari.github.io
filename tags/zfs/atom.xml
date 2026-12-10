@@ -1,0 +1,477 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - zfs</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/zfs/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2023-05-04T20:52:48+00:00</updated>
+    <id>https://nbari.com/tags/zfs/atom.xml</id>
+    <entry xml:lang="en">
+        <title>readonly=off</title>
+        <published>2023-05-04T20:52:48+00:00</published>
+        <updated>2023-05-04T20:52:48+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/readonly-off/"/>
+        <id>https://nbari.com/readonly-off/</id>
+        
+        <content type="html" xml:base="https://nbari.com/readonly-off/">&lt;p&gt;When booting FreeBSD in single-user mode and the root fs is using zfs, to make it read/write:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; set readonly=off zroot&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mount -a&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>FreeBSD dedibox setup</title>
+        <published>2022-08-27T19:17:42+00:00</published>
+        <updated>2022-08-27T19:17:42+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/freebsd-zfs-dedibox/"/>
+        <id>https://nbari.com/freebsd-zfs-dedibox/</id>
+        
+        <content type="html" xml:base="https://nbari.com/freebsd-zfs-dedibox/">&lt;p&gt;Boot server in rescue mode and select FreeBSD rescue image, after login fetch sources:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# cd /tmp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# fetch http://ftp.freebsd.org/pub/FreeBSD/releases/amd64/13.1-RELEASE/base.txz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# fetch http://ftp.freebsd.org/pub/FreeBSD/releases/amd64/13.1-RELEASE/kernel.txz&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Destroy existing partitions, for example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;gpart destroy -F ada0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Install using something like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;#!/bin/sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;PASSWORD&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;fabrik&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;USER&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;devops&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;zroot&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mddev&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;ada0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;gpart&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -s gpt&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;mddev&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;gpart&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; add -a 4k -s 512k -t freebsd-boot&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;mddev&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;gpart&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; bootcode -b /boot/pmbr -p /boot/gptzfsboot -i&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;mddev&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;gpart&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; add -a 1m -t freebsd-zfs -l disk0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;mddev&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;sysctl&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; vfs.zfs.min_auto_ashift=&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;12&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;set&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -v&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zpool&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o cachefile=/tmp/&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.cache -o altroot=/mnt -o autoexpand=on -O compress=lz4 -O atime=off&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /dev/gpt/disk0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -V 1G -o org.freebsd:swap=on -o checksum=off -o compression=off -o dedup=off -o sync=disabled -o primarycache=none&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/swap&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o mountpoint=none&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/ROOT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o mountpoint=/&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/ROOT/default&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o mountpoint=/tmp -o exec=off -o setuid=off&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/tmp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o mountpoint=/usr -o canmount=off&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/usr&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o exec=off -o setuid=off -o compression=lz4&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/usr/doc&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/usr/home&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/usr/obj&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/usr/local&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o setuid=off -o compression=lz4&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/usr/ports&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o setuid=off -o compression=off&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/usr/ports/distfiles&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o setuid=off -o compression=off&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/usr/ports/packages&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o exec=off -o setuid=off -o compression=lz4&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/usr/src&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o mountpoint=/var -o canmount=off&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/var&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o exec=off -o setuid=off&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/var/audit&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o exec=off -o setuid=off -o compression=lz4&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/var/crash&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/var/db&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o setuid=off -o compression=lz4&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/var/db/pkg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o exec=off -o setuid=off -o compression=lz4&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/var/log&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o exec=off -o setuid=off -o readonly=on&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/var/empty&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o atime=on -o exec=off -o setuid=off -o compression=gzip&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/var/mail&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/var/spool&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o exec=off -o setuid=off -o compression=gzip&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/var/spool/clientmqueue&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o setuid=off -o compression=lz4&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/var/tmp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/var/ports&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o mountpoint=/jails&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/jails&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/jails/base&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; create -o exec=off -o setuid=off&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/jails/base/tmp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zfs&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; set quota=10G&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/jails/base&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zpool&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; set bootfs=&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/ROOT/default&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/usr/bin/tar&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -C /mnt -x -f /tmp/base.txz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;/usr/bin/tar&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -C /mnt -x -f /tmp/kernel.txz&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;chroot&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /mnt pw useradd&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;USER&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -m -G wheel -s /bin/csh -h&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt;&amp;lt;EOP&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;PASSWORD&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;EOP&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;touch&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /mnt/etc/fstab&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# /boot/loader.conf&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;cat&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt;&amp;lt; EOF &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /mnt/boot/loader.conf&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;autoboot_delay=&amp;quot;-1&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;beastie_disable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;boot_multicons=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;console=&amp;quot;comconsole,vidconsole&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;hw.broken_txfifo=&amp;quot;1&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;hw.memtest.test=&amp;quot;0&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;hw.vtnet.mq_disable=&amp;quot;1&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;kern.geom.label.disk_ident.enable=&amp;quot;0&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;kern.geom.label.gptid.enable=&amp;quot;0&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;zfs_load=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;EOF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-1 z-i&quot;&gt;# /etc/rc.conf&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;cat&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;lt;&amp;lt; EOF &amp;gt;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /mnt/etc/rc.conf&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;zfs_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;gateway_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;hostname=&amp;quot;fabrik&amp;quot; # change to your desired hostname&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;ifconfig_DEFAULT=&amp;quot;SYNCDHCP&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;clear_tmp_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;dumpdev=&amp;quot;NO&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;ntpd_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;ntpd_sync_on_start=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;sendmail_enable=&amp;quot;NONE&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;sshd_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;syslogd_flags=&amp;quot;-ssC&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;EOF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;cp&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; /tmp/&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;.cache /mnt/boot/zfs/zpool.cache&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zpool&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; export&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; ${&lt;/span&gt;&lt;span&gt;ZPOOL&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;}&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Reboot and in the https://panel.op-net.com/ set server back to boot in normal mode&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ZFS encryption</title>
+        <published>2021-04-22T10:52:20+02:00</published>
+        <updated>2021-04-22T10:52:20+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/zfs-encryption/"/>
+        <id>https://nbari.com/zfs-encryption/</id>
+        
+        <content type="html" xml:base="https://nbari.com/zfs-encryption/">&lt;p&gt;Create an encrypted file system:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;zfs create -o encryption=on -o keyformat=passphrase -o keylocation=prompt tank/test-enc&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Check encryption:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ zfs get encryption tank/test-enc&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;NAME           PROPERTY    VALUE        SOURCE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tank/test-enc  encryption  aes-256-gcm  -&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Check status:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;zfs get -p encryption,keystatus,keyformat,keylocation,encryptionroot&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ZFS swap</title>
+        <published>2018-08-20T20:51:31+02:00</published>
+        <updated>2018-08-20T20:51:31+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/zfs-swap/"/>
+        <id>https://nbari.com/zfs-swap/</id>
+        
+        <content type="html" xml:base="https://nbari.com/zfs-swap/">&lt;p&gt;To add more swap on a ZFS system:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# zfs create -V 64G -o org.freebsd:swap=on -o checksum=off -o compression=off -o dedup=off -o sync=disabled -o primarycache=none tank/swap2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To add it:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# swapon /dev/zvol/tank/swap2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To resize you could first remove it:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# swapoff /dev/zvol/tank/swap&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then destroy it:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# zfs destroy tank/swap&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ZFS send receive</title>
+        <published>2018-06-21T12:00:34+02:00</published>
+        <updated>2018-06-21T12:00:34+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/zfs-send-receive/"/>
+        <id>https://nbari.com/zfs-send-receive/</id>
+        
+        <content type="html" xml:base="https://nbari.com/zfs-send-receive/">&lt;p&gt;To send a &lt;code&gt;zfs&lt;/code&gt; dataset being no root, on the origin server:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# zfs allow -g wheel send,snapshot,hold tank/foo&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On the receiver, create the dataset and allow users in group wheel:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# zfs create -o mountpoint=/foo tank/foo&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# zfs allow -g wheel compression,mountpoint,create,mount,receive tank/foo&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# umount /foo&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On the origin server create the snapshot to send:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# zfs snapshot -r tank/foo&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On the origin server send the dataset by using:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ zfs send -Rc tank/foo@today | ssh -p 23 nbari@X.X.X.X &amp;#39;zfs receive -sFvu tank/foo&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;&lt;code&gt;-c&lt;/code&gt; is for compress&quot; on the origin,  and &lt;code&gt;-s&lt;/code&gt; to resume on the receiver if ssh goes down&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Then you may need to mount it on the receiver:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# zfs mount tank/foo&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;pbzip&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#pbzip&quot; aria-label=&quot;Anchor link for: pbzip&quot;&gt;🔗&lt;/a&gt;pbzip&lt;/h1&gt;
+&lt;p&gt;To send the dataset locally:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# zfs send -Rv tank/vmail@today | pbzip &amp;gt; vmail.bz2&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To receive:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# pbzip2 -dc | zfs receive -Fv tank/vmail&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>moosefs</title>
+        <published>2018-06-12T21:29:49+02:00</published>
+        <updated>2018-06-12T21:29:49+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/moosefs/"/>
+        <id>https://nbari.com/moosefs/</id>
+        
+        <content type="html" xml:base="https://nbari.com/moosefs/">&lt;p&gt;Create a small distributed file system using 2 servers one acting as a mater/chunkserver and other only as a chunkserver.&lt;/p&gt;
+&lt;p&gt;Install the required packages:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pkg install moosefs3-cgi moosefs3-cgiserv moosefs3-chunkserver moosefs3-client&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For the master just add:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pkg install moosefs3-master&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In all the servers add to your &lt;code&gt;/etc/hosts&lt;/code&gt; and entry for the &lt;code&gt;mfsmaster&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;X.X.X.X     mfsmaster&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Before starting the master, crate the file &lt;code&gt;/var/mfs/metadata.mfs&lt;/code&gt; with:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;MFSM NEW&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Create a pool to share:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;zfs create tank/mfs -o mountpoint=/mfs tank/mfs&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;chown mfs:mfs /mfs&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;chmod 770 /mfs&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Add to &lt;code&gt;/usr/local/etc/mfs/mfshdd.cfg&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;/mfs&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And to &lt;code&gt;/etc/fstab&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mfsmount_magic  /mnt/mfs moosefs  rw,mfsmaster=mfsmaster,mfscachemode=DIRECT,mountprog=/usr/local/bin/mfsmount,failok  0  0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;notice the &lt;code&gt;failok&lt;/code&gt; it will allow to boot in case master is down&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;As an alternative to &lt;code&gt;/etc/fstab&lt;/code&gt;, edit &lt;code&gt;/usr/local/etc/mfs/mfsmount.cfg&lt;/code&gt; with something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rw&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mfsmaster=mfsmaster&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mfscachemode=DIRECT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;/mnt/mfs&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then just by typing &lt;code&gt;mfsmount&lt;/code&gt; will mount it.&lt;/p&gt;
+&lt;p&gt;Create the mount point:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mkdir /mnt/mfs&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Add to &lt;code&gt;/etc/rc.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mfscgiserv_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mfschunkserver_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And for the mater:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mfsmaster_enable=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then load &lt;code&gt;fuse&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;kldload fuse&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or by adding it to &lt;code&gt;/boot/loader.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;fuse_load=&amp;quot;YES&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;reboot and try to access: http://x.x.x.x:9425/mfs.cgi you should see the moosefs admin page, also try to check your mount points, change to &lt;code&gt;/mnt/mfs&lt;/code&gt; and give a try:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dd if=/dev/zero of=/mnt/mfs/testfile bs=1G count=1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In both server you may have the same file, to check the directory info:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mfsdirinfo -l *&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>raidz2</title>
+        <published>2017-12-28T22:20:37+01:00</published>
+        <updated>2017-12-28T22:20:37+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/raidz2/"/>
+        <id>https://nbari.com/raidz2/</id>
+        
+        <content type="html" xml:base="https://nbari.com/raidz2/">&lt;p&gt;If using a DELL PERL 6/i Integrated, configure each disk as RAID-0:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span&gt; mfiutil show config&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;mfi0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; Configuration:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 8&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; arrays,&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 8&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; volumes,&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; spares&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; of&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; drives:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        drive&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  1&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; 1863G&lt;/span&gt;&lt;span&gt;) ONLINE &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;ST2000DM006-2DM1 CC26 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Z4Z8BX6V&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SATA&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        drive&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  6&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; 1863G&lt;/span&gt;&lt;span&gt;) ONLINE &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;ST2000DM006-2DM1 CC26 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Z4Z8BY35&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SATA&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; of&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; drives:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        drive&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  0&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  466G&lt;/span&gt;&lt;span&gt;) ONLINE &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST500NM0001 PS07 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Z1M17ZJ0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SCSI-6&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; of&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; drives:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        drive&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  2&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  466G&lt;/span&gt;&lt;span&gt;) ONLINE &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST500NM0001 0002 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Z1M0DAVE&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SCSI-6&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 3&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; of&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; drives:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        drive&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  3&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  932G&lt;/span&gt;&lt;span&gt;) ONLINE &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST1000NM0023 0004 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Z1W54HJV&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SCSI-6&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 4&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; of&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; drives:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        drive&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  4&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  466G&lt;/span&gt;&lt;span&gt;) ONLINE &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST3500620SS MS04 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;9QM5L94N&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SAS&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 5&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; of&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; drives:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        drive&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  5&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  466G&lt;/span&gt;&lt;span&gt;) ONLINE &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST3500620SS MS04 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;9QM5L9C4&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SAS&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 6&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; of&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; drives:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        drive&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  8&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  466G&lt;/span&gt;&lt;span&gt;) ONLINE &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST3500620SS MS04 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;9QM5L8DD&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SAS&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 7&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; of&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; drives:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        drive&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  9&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  466G&lt;/span&gt;&lt;span&gt;) ONLINE &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST3500620SS MS04 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;9QM5L824&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SAS&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    volume&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mfid0&lt;/span&gt;&lt;span&gt; (1863G) RAID-1 64K OPTIMAL &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;raid&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;1&amp;gt;&lt;/span&gt;&lt;span&gt; spans:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    volume&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mfid1&lt;/span&gt;&lt;span&gt; (465G) RAID-0 64K OPTIMAL &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;0&amp;gt;&lt;/span&gt;&lt;span&gt; spans:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    volume&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mfid2&lt;/span&gt;&lt;span&gt; (465G) RAID-0 64K OPTIMAL &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;2&amp;gt;&lt;/span&gt;&lt;span&gt; spans:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    volume&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mfid3&lt;/span&gt;&lt;span&gt; (931G) RAID-0 64K OPTIMAL &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;3&amp;gt;&lt;/span&gt;&lt;span&gt; spans:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 3&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    volume&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mfid4&lt;/span&gt;&lt;span&gt; (465G) RAID-0 64K OPTIMAL &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;4&amp;gt;&lt;/span&gt;&lt;span&gt; spans:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    volume&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mfid5&lt;/span&gt;&lt;span&gt; (465G) RAID-0 64K OPTIMAL &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;5&amp;gt;&lt;/span&gt;&lt;span&gt; spans:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 5&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    volume&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mfid6&lt;/span&gt;&lt;span&gt; (465G) RAID-0 64K OPTIMAL &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;8&amp;gt;&lt;/span&gt;&lt;span&gt; spans:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 6&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    volume&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; mfid7&lt;/span&gt;&lt;span&gt; (465G) RAID-0 64K OPTIMAL &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;9&amp;gt;&lt;/span&gt;&lt;span&gt; spans:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 7&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    dedicated&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; spare&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  7&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; 1863G&lt;/span&gt;&lt;span&gt;) HOT SPARE &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;ST2000DM006-2DM1 CC26 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Z4Z8BPTG&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SATA&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; backs:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        array&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Array has one RAID-1 using 3 disks and the others are disk are each one a RAID-0 volume&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span&gt; mfiutil show volumes&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;mfi0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; Volumes:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;  Id&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;     Size    Level   Stripe  State   Cache   Name&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; mfid0&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; 1863G&lt;/span&gt;&lt;span&gt;) RAID-1      64K OPTIMAL Disabled &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;raid&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;1&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; mfid1&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  465G&lt;/span&gt;&lt;span&gt;) RAID-0      64K OPTIMAL Disabled &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;0&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; mfid2&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  465G&lt;/span&gt;&lt;span&gt;) RAID-0      64K OPTIMAL Disabled &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;2&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; mfid3&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  931G&lt;/span&gt;&lt;span&gt;) RAID-0      64K OPTIMAL Disabled &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;3&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; mfid4&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  465G&lt;/span&gt;&lt;span&gt;) RAID-0      64K OPTIMAL Disabled &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;4&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; mfid5&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  465G&lt;/span&gt;&lt;span&gt;) RAID-0      64K OPTIMAL Disabled &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;5&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; mfid6&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  465G&lt;/span&gt;&lt;span&gt;) RAID-0      64K OPTIMAL Disabled &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;8&amp;gt;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; mfid7&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  465G&lt;/span&gt;&lt;span&gt;) RAID-0      64K OPTIMAL Disabled &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;r&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;9&amp;gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To configure the raid:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;zpool create -f &amp;lt;pool-name&amp;gt; raidz2 mfid1 mfid2 mfid3 mfid4 mfid5 mfid6&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Add a spare:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;zpool add  &amp;lt;pool-name&amp;gt; spare mfid7&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This is the output of &lt;code&gt;zpool status&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span&gt; zpool status&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;  pool:&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; sas&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; state:&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; ONLINE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;  scan:&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; none requested&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;config:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        NAME&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;        STATE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        sas&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;         ONLINE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;          raidz2-0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  ONLINE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            mfid1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   ONLINE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            mfid2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   ONLINE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            mfid3&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   ONLINE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            mfid4&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   ONLINE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            mfid5&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   ONLINE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            mfid6&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;   ONLINE&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        spares&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;          mfid7&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;     AVAIL&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;errors:&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; No known data errors&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;In this case the pool named &lt;code&gt;sas&lt;/code&gt; is a mix of SAS, SCSI of different sizes:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span&gt; mfiutil show drives&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;mfi0&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; Physical Drives:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; 0&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  466G&lt;/span&gt;&lt;span&gt;) ONLINE    &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST500NM0001 PS07 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Z1M17ZJ0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SCSI-6&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; E1:S0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; 1&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; 1863G&lt;/span&gt;&lt;span&gt;) ONLINE    &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;ST2000DM006-2DM1 CC26 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Z4Z8BX6V&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SATA&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; E1:S1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; 2&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  466G&lt;/span&gt;&lt;span&gt;) ONLINE    &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST500NM0001 0002 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Z1M0DAVE&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SCSI-6&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; E1:S2&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; 3&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  932G&lt;/span&gt;&lt;span&gt;) ONLINE    &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST1000NM0023 0004 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Z1W54HJV&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SCSI-6&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; E1:S3&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; 4&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  466G&lt;/span&gt;&lt;span&gt;) ONLINE    &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST3500620SS MS04 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;9QM5L94N&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SAS&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; E1:S4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; 5&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  466G&lt;/span&gt;&lt;span&gt;) ONLINE    &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST3500620SS MS04 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;9QM5L9C4&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SAS&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; E1:S5&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; 6&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; 1863G&lt;/span&gt;&lt;span&gt;) ONLINE    &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;ST2000DM006-2DM1 CC26 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Z4Z8BY35&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SATA&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; E1:S6&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; 7&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; 1863G&lt;/span&gt;&lt;span&gt;) HOT SPARE &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;ST2000DM006-2DM1 CC26 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Z4Z8BPTG&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SATA&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; E1:S7&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; 8&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  466G&lt;/span&gt;&lt;span&gt;) ONLINE    &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST3500620SS MS04 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;9QM5L8DD&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SAS&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; E1:S8&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt; 9&lt;/span&gt;&lt;span&gt; (&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  466G&lt;/span&gt;&lt;span&gt;) ONLINE    &lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;lt;&lt;/span&gt;&lt;span&gt;SEAGATE ST3500620SS MS04 serial&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;9QM5L824&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-12&quot;&gt; SAS&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; E1:S9&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Enable cache on all disks:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;i=0; while [ $i -le 9 ]; do mfiutil cache mfid${i} enable; i=`expr $i + 1`; done&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>zfs</title>
+        <published>2016-12-10T15:53:08+01:00</published>
+        <updated>2016-12-10T15:53:08+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/zfs/"/>
+        <id>https://nbari.com/zfs/</id>
+        
+        <content type="html" xml:base="https://nbari.com/zfs/">&lt;h1 id=&quot;freebsd-zfs-disk-image&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#freebsd-zfs-disk-image&quot; aria-label=&quot;Anchor link for: freebsd-zfs-disk-image&quot;&gt;🔗&lt;/a&gt;FreeBSD zfs disk image&lt;/h1&gt;
+&lt;p&gt;Use &lt;a rel=&quot;external&quot; href=&quot;https://www.virtualbox.org/&quot;&gt;VirtualBox&lt;/a&gt; to install
+&lt;a rel=&quot;external&quot; href=&quot;https://www.freebsd.org/where.html&quot;&gt;FreeBSD&lt;/a&gt; using UFS.&lt;/p&gt;
+&lt;p&gt;After having FreeBSD installed, update your sources and build a custom world and
+kernel based on your needs for the new image to be created:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# cd /usr/src&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# make -j4 buildworld buildkernel&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;adjust -j4 to the number or cpu cores&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;Use this script to create the image: https://github.com/nbari/freebsd/blob/master/zfs/zfs.sh&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ mkdir /raw &amp;amp;&amp;amp; cd /raw&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ fetch --no-verify-peer https://raw.githubusercontent.com/nbari/freebsd/master/zfs/zfs.sh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ ./zfs.sh&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If everything runs fine, on new files of 1GB size called &lt;code&gt;disk.raw&lt;/code&gt; will be
+created.&lt;/p&gt;
+&lt;p&gt;To test your image in virtualbox, download the disk.raw and convert it to &lt;code&gt;VDI&lt;/code&gt; format:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ VBoxManage convertfromraw disk.raw ec2.vdi --format VDI&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Since the disk is only 1GB, you may want to increase the size, this can be done
+like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ VBoxManage modifyhd disk.vdi --resize 8192&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;After booting the pool need to be increased:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ gpart show da0&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Example of output:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;root@/:~&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; # gpart show&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;=&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;       40  503316400&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  da0  GPT&lt;/span&gt;&lt;span&gt;  (240G)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;         40&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;       1024    1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  freebsd-boot&lt;/span&gt;&lt;span&gt;  (512K)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;       1064&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;    2097152    2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  freebsd-swap&lt;/span&gt;&lt;span&gt;  (1.0G)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    2098216&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;        984&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;       - free -&lt;/span&gt;&lt;span&gt;  (492K)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    2099200&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;    2093056    3&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  freebsd-zfs&lt;/span&gt;&lt;span&gt;  (1.0G)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    4192256&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  499124184&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;       - free -&lt;/span&gt;&lt;span&gt;  (1.0M)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then type &lt;code&gt;gpart recover da0&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ gpart recover da0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;da0 recovered&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And next resize &lt;code&gt;gpart resize -i 3 da0&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ gpart resize -i 3 da0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;da0 resized&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;-i 3,  3 is the freebsd-zfs&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;After resizing:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;root@/:~&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; # gpart show&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-7&quot;&gt;=&lt;/span&gt;&lt;span&gt;&amp;gt;&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;       40  503316400&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  da0  GPT&lt;/span&gt;&lt;span&gt;  (240G)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;         40&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;       1024    1&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  freebsd-boot&lt;/span&gt;&lt;span&gt;  (512K)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;       1064&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;    2097152    2&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  freebsd-swap&lt;/span&gt;&lt;span&gt;  (1.0G)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    2098216&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;        984&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;       - free -&lt;/span&gt;&lt;span&gt;  (492K)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    2099200&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt;  501217240    3&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  freebsd-zfs&lt;/span&gt;&lt;span&gt;  (239G)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Get zpool information by typing:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ zdb&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Find the children guid from the output:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;zroot -&amp;gt; vdev_tree -&amp;gt; children[0] -&amp;gt; guid&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;root@:/raw&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; # zdb&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zroot:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    version:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 5000&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    name:&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;zroot&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    state:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    txg:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 422&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    pool_guid:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 5388488397555579451&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    hostid:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 4037738314&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    hostname:&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;#39;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    com.delphix:has_per_vdev_zaps&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    vdev_children:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    vdev_tree:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;        type&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;root&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        id:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        guid:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 5388488397555579451&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        create_txg:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        children[0]:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-2&quot;&gt;            type&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;:&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;disk&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            id:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            guid:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 2304114010935459478&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            path:&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt; &amp;#39;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;/dev/gpt/disk0&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;#39;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            whole_disk:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            metaslab_array:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 37&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            metaslab_shift:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 24&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            ashift:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 12&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            asize:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 8584429568&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            is_log:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 0&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            create_txg:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 4&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            com.delphix:vdev_zap_leaf:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 35&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;            com.delphix:vdev_zap_top:&lt;/span&gt;&lt;span class=&quot;z-10&quot;&gt; 36&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;    features_for_read:&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        com.delphix:hole_birth&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;        com.delphix:embedded_data&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Resize the pool:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ zpool online -e zroot 2304114010935459478&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Check the pool:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;root@:/raw&lt;/span&gt;&lt;span class=&quot;z-1 z-i&quot;&gt; # zpool list&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;NAME&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;    SIZE  ALLOC   FREE  EXPANDSZ   FRAG    CAP  DEDUP  HEALTH  ALTROOT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;zroot&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;  7.98G   258M  7.73G         -     2%     3%  1.00x  ONLINE  -&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h2 id=&quot;readonly-off&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#readonly-off&quot; aria-label=&quot;Anchor link for: readonly-off&quot;&gt;🔗&lt;/a&gt;readonly=off&lt;/h2&gt;
+&lt;p&gt;Set the &lt;code&gt;/&lt;/code&gt; to readonly off:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ zfs set readonly=off zroot/ROOT/default&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

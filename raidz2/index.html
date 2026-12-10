@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>raidz2 &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/raidz2/">
+    <meta property="og:url" content="https://nbari.com/raidz2/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="raidz2">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">raidz2</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-12-28">December 28, 2017</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/zfs/">#zfs</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/raid/">#raid</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/mfi/">#mfi</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>If using a DELL PERL 6/i Integrated, configure each disk as RAID-0:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-3">&gt;</span><span> mfiutil show config</span></span>
+<span class="giallo-l"><span class="z-12">mfi0</span><span class="z-7"> Configuration:</span><span class="z-10"> 8</span><span class="z-7"> arrays,</span><span class="z-10"> 8</span><span class="z-7"> volumes,</span><span class="z-10"> 1</span><span class="z-7"> spares</span></span>
+<span class="giallo-l"><span class="z-12">    array</span><span class="z-10"> 0</span><span class="z-7"> of</span><span class="z-10"> 2</span><span class="z-7"> drives:</span></span>
+<span class="giallo-l"><span class="z-12">        drive</span><span class="z-10">  1</span><span> (</span><span class="z-7"> 1863G</span><span>) ONLINE </span><span class="z-3">&lt;</span><span>ST2000DM006-2DM1 CC26 serial</span><span class="z-3">=</span><span class="z-7">Z4Z8BX6V</span><span class="z-3">&gt;</span><span class="z-12"> SATA</span></span>
+<span class="giallo-l"><span class="z-12">        drive</span><span class="z-10">  6</span><span> (</span><span class="z-7"> 1863G</span><span>) ONLINE </span><span class="z-3">&lt;</span><span>ST2000DM006-2DM1 CC26 serial</span><span class="z-3">=</span><span class="z-7">Z4Z8BY35</span><span class="z-3">&gt;</span><span class="z-12"> SATA</span></span>
+<span class="giallo-l"><span class="z-12">    array</span><span class="z-10"> 1</span><span class="z-7"> of</span><span class="z-10"> 1</span><span class="z-7"> drives:</span></span>
+<span class="giallo-l"><span class="z-12">        drive</span><span class="z-10">  0</span><span> (</span><span class="z-7">  466G</span><span>) ONLINE </span><span class="z-3">&lt;</span><span>SEAGATE ST500NM0001 PS07 serial</span><span class="z-3">=</span><span class="z-7">Z1M17ZJ0</span><span class="z-3">&gt;</span><span class="z-12"> SCSI-6</span></span>
+<span class="giallo-l"><span class="z-12">    array</span><span class="z-10"> 2</span><span class="z-7"> of</span><span class="z-10"> 1</span><span class="z-7"> drives:</span></span>
+<span class="giallo-l"><span class="z-12">        drive</span><span class="z-10">  2</span><span> (</span><span class="z-7">  466G</span><span>) ONLINE </span><span class="z-3">&lt;</span><span>SEAGATE ST500NM0001 0002 serial</span><span class="z-3">=</span><span class="z-7">Z1M0DAVE</span><span class="z-3">&gt;</span><span class="z-12"> SCSI-6</span></span>
+<span class="giallo-l"><span class="z-12">    array</span><span class="z-10"> 3</span><span class="z-7"> of</span><span class="z-10"> 1</span><span class="z-7"> drives:</span></span>
+<span class="giallo-l"><span class="z-12">        drive</span><span class="z-10">  3</span><span> (</span><span class="z-7">  932G</span><span>) ONLINE </span><span class="z-3">&lt;</span><span>SEAGATE ST1000NM0023 0004 serial</span><span class="z-3">=</span><span class="z-7">Z1W54HJV</span><span class="z-3">&gt;</span><span class="z-12"> SCSI-6</span></span>
+<span class="giallo-l"><span class="z-12">    array</span><span class="z-10"> 4</span><span class="z-7"> of</span><span class="z-10"> 1</span><span class="z-7"> drives:</span></span>
+<span class="giallo-l"><span class="z-12">        drive</span><span class="z-10">  4</span><span> (</span><span class="z-7">  466G</span><span>) ONLINE </span><span class="z-3">&lt;</span><span>SEAGATE ST3500620SS MS04 serial</span><span class="z-3">=</span><span class="z-7">9QM5L94N</span><span class="z-3">&gt;</span><span class="z-12"> SAS</span></span>
+<span class="giallo-l"><span class="z-12">    array</span><span class="z-10"> 5</span><span class="z-7"> of</span><span class="z-10"> 1</span><span class="z-7"> drives:</span></span>
+<span class="giallo-l"><span class="z-12">        drive</span><span class="z-10">  5</span><span> (</span><span class="z-7">  466G</span><span>) ONLINE </span><span class="z-3">&lt;</span><span>SEAGATE ST3500620SS MS04 serial</span><span class="z-3">=</span><span class="z-7">9QM5L9C4</span><span class="z-3">&gt;</span><span class="z-12"> SAS</span></span>
+<span class="giallo-l"><span class="z-12">    array</span><span class="z-10"> 6</span><span class="z-7"> of</span><span class="z-10"> 1</span><span class="z-7"> drives:</span></span>
+<span class="giallo-l"><span class="z-12">        drive</span><span class="z-10">  8</span><span> (</span><span class="z-7">  466G</span><span>) ONLINE </span><span class="z-3">&lt;</span><span>SEAGATE ST3500620SS MS04 serial</span><span class="z-3">=</span><span class="z-7">9QM5L8DD</span><span class="z-3">&gt;</span><span class="z-12"> SAS</span></span>
+<span class="giallo-l"><span class="z-12">    array</span><span class="z-10"> 7</span><span class="z-7"> of</span><span class="z-10"> 1</span><span class="z-7"> drives:</span></span>
+<span class="giallo-l"><span class="z-12">        drive</span><span class="z-10">  9</span><span> (</span><span class="z-7">  466G</span><span>) ONLINE </span><span class="z-3">&lt;</span><span>SEAGATE ST3500620SS MS04 serial</span><span class="z-3">=</span><span class="z-7">9QM5L824</span><span class="z-3">&gt;</span><span class="z-12"> SAS</span></span>
+<span class="giallo-l"><span class="z-12">    volume</span><span class="z-7"> mfid0</span><span> (1863G) RAID-1 64K OPTIMAL </span><span class="z-3">&lt;</span><span>raid</span><span class="z-3">1&gt;</span><span> spans:</span></span>
+<span class="giallo-l"><span class="z-12">        array</span><span class="z-10"> 0</span></span>
+<span class="giallo-l"><span class="z-12">    volume</span><span class="z-7"> mfid1</span><span> (465G) RAID-0 64K OPTIMAL </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">0&gt;</span><span> spans:</span></span>
+<span class="giallo-l"><span class="z-12">        array</span><span class="z-10"> 1</span></span>
+<span class="giallo-l"><span class="z-12">    volume</span><span class="z-7"> mfid2</span><span> (465G) RAID-0 64K OPTIMAL </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">2&gt;</span><span> spans:</span></span>
+<span class="giallo-l"><span class="z-12">        array</span><span class="z-10"> 2</span></span>
+<span class="giallo-l"><span class="z-12">    volume</span><span class="z-7"> mfid3</span><span> (931G) RAID-0 64K OPTIMAL </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">3&gt;</span><span> spans:</span></span>
+<span class="giallo-l"><span class="z-12">        array</span><span class="z-10"> 3</span></span>
+<span class="giallo-l"><span class="z-12">    volume</span><span class="z-7"> mfid4</span><span> (465G) RAID-0 64K OPTIMAL </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">4&gt;</span><span> spans:</span></span>
+<span class="giallo-l"><span class="z-12">        array</span><span class="z-10"> 4</span></span>
+<span class="giallo-l"><span class="z-12">    volume</span><span class="z-7"> mfid5</span><span> (465G) RAID-0 64K OPTIMAL </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">5&gt;</span><span> spans:</span></span>
+<span class="giallo-l"><span class="z-12">        array</span><span class="z-10"> 5</span></span>
+<span class="giallo-l"><span class="z-12">    volume</span><span class="z-7"> mfid6</span><span> (465G) RAID-0 64K OPTIMAL </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">8&gt;</span><span> spans:</span></span>
+<span class="giallo-l"><span class="z-12">        array</span><span class="z-10"> 6</span></span>
+<span class="giallo-l"><span class="z-12">    volume</span><span class="z-7"> mfid7</span><span> (465G) RAID-0 64K OPTIMAL </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">9&gt;</span><span> spans:</span></span>
+<span class="giallo-l"><span class="z-12">        array</span><span class="z-10"> 7</span></span>
+<span class="giallo-l"><span class="z-12">    dedicated</span><span class="z-7"> spare</span><span class="z-10">  7</span><span> (</span><span class="z-7"> 1863G</span><span>) HOT SPARE </span><span class="z-3">&lt;</span><span>ST2000DM006-2DM1 CC26 serial</span><span class="z-3">=</span><span class="z-7">Z4Z8BPTG</span><span class="z-3">&gt;</span><span class="z-12"> SATA</span><span class="z-7"> backs:</span></span>
+<span class="giallo-l"><span class="z-12">        array</span><span class="z-10"> 0</span></span></code></pre>
+<p>Array has one RAID-1 using 3 disks and the others are disk are each one a RAID-0 volume</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-3">&gt;</span><span> mfiutil show volumes</span></span>
+<span class="giallo-l"><span class="z-12">mfi0</span><span class="z-7"> Volumes:</span></span>
+<span class="giallo-l"><span class="z-12">  Id</span><span class="z-7">     Size    Level   Stripe  State   Cache   Name</span></span>
+<span class="giallo-l"><span class="z-12"> mfid0</span><span> (</span><span class="z-7"> 1863G</span><span>) RAID-1      64K OPTIMAL Disabled </span><span class="z-3">&lt;</span><span>raid</span><span class="z-3">1&gt;</span></span>
+<span class="giallo-l"><span class="z-12"> mfid1</span><span> (</span><span class="z-7">  465G</span><span>) RAID-0      64K OPTIMAL Disabled </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">0&gt;</span></span>
+<span class="giallo-l"><span class="z-12"> mfid2</span><span> (</span><span class="z-7">  465G</span><span>) RAID-0      64K OPTIMAL Disabled </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">2&gt;</span></span>
+<span class="giallo-l"><span class="z-12"> mfid3</span><span> (</span><span class="z-7">  931G</span><span>) RAID-0      64K OPTIMAL Disabled </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">3&gt;</span></span>
+<span class="giallo-l"><span class="z-12"> mfid4</span><span> (</span><span class="z-7">  465G</span><span>) RAID-0      64K OPTIMAL Disabled </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">4&gt;</span></span>
+<span class="giallo-l"><span class="z-12"> mfid5</span><span> (</span><span class="z-7">  465G</span><span>) RAID-0      64K OPTIMAL Disabled </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">5&gt;</span></span>
+<span class="giallo-l"><span class="z-12"> mfid6</span><span> (</span><span class="z-7">  465G</span><span>) RAID-0      64K OPTIMAL Disabled </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">8&gt;</span></span>
+<span class="giallo-l"><span class="z-12"> mfid7</span><span> (</span><span class="z-7">  465G</span><span>) RAID-0      64K OPTIMAL Disabled </span><span class="z-3">&lt;</span><span>r</span><span class="z-3">9&gt;</span></span></code></pre>
+<p>To configure the raid:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>zpool create -f &lt;pool-name&gt; raidz2 mfid1 mfid2 mfid3 mfid4 mfid5 mfid6</span></span></code></pre>
+<p>Add a spare:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>zpool add  &lt;pool-name&gt; spare mfid7</span></span></code></pre>
+<p>This is the output of <code>zpool status</code>:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-3">&gt;</span><span> zpool status</span></span>
+<span class="giallo-l"><span class="z-12">  pool:</span><span class="z-7"> sas</span></span>
+<span class="giallo-l"><span class="z-12"> state:</span><span class="z-7"> ONLINE</span></span>
+<span class="giallo-l"><span class="z-12">  scan:</span><span class="z-7"> none requested</span></span>
+<span class="giallo-l"><span class="z-12">config:</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12">        NAME</span><span class="z-7">        STATE</span></span>
+<span class="giallo-l"><span class="z-12">        sas</span><span class="z-7">         ONLINE</span></span>
+<span class="giallo-l"><span class="z-12">          raidz2-0</span><span class="z-7">  ONLINE</span></span>
+<span class="giallo-l"><span class="z-12">            mfid1</span><span class="z-7">   ONLINE</span></span>
+<span class="giallo-l"><span class="z-12">            mfid2</span><span class="z-7">   ONLINE</span></span>
+<span class="giallo-l"><span class="z-12">            mfid3</span><span class="z-7">   ONLINE</span></span>
+<span class="giallo-l"><span class="z-12">            mfid4</span><span class="z-7">   ONLINE</span></span>
+<span class="giallo-l"><span class="z-12">            mfid5</span><span class="z-7">   ONLINE</span></span>
+<span class="giallo-l"><span class="z-12">            mfid6</span><span class="z-7">   ONLINE</span></span>
+<span class="giallo-l"><span class="z-12">        spares</span></span>
+<span class="giallo-l"><span class="z-12">          mfid7</span><span class="z-7">     AVAIL</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span class="z-12">errors:</span><span class="z-7"> No known data errors</span></span></code></pre>
+<p>In this case the pool named <code>sas</code> is a mix of SAS, SCSI of different sizes:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-3">&gt;</span><span> mfiutil show drives</span></span>
+<span class="giallo-l"><span class="z-12">mfi0</span><span class="z-7"> Physical Drives:</span></span>
+<span class="giallo-l"><span class="z-12"> 0</span><span> (</span><span class="z-7">  466G</span><span>) ONLINE    </span><span class="z-3">&lt;</span><span>SEAGATE ST500NM0001 PS07 serial</span><span class="z-3">=</span><span class="z-7">Z1M17ZJ0</span><span class="z-3">&gt;</span><span class="z-12"> SCSI-6</span><span class="z-7"> E1:S0</span></span>
+<span class="giallo-l"><span class="z-12"> 1</span><span> (</span><span class="z-7"> 1863G</span><span>) ONLINE    </span><span class="z-3">&lt;</span><span>ST2000DM006-2DM1 CC26 serial</span><span class="z-3">=</span><span class="z-7">Z4Z8BX6V</span><span class="z-3">&gt;</span><span class="z-12"> SATA</span><span class="z-7"> E1:S1</span></span>
+<span class="giallo-l"><span class="z-12"> 2</span><span> (</span><span class="z-7">  466G</span><span>) ONLINE    </span><span class="z-3">&lt;</span><span>SEAGATE ST500NM0001 0002 serial</span><span class="z-3">=</span><span class="z-7">Z1M0DAVE</span><span class="z-3">&gt;</span><span class="z-12"> SCSI-6</span><span class="z-7"> E1:S2</span></span>
+<span class="giallo-l"><span class="z-12"> 3</span><span> (</span><span class="z-7">  932G</span><span>) ONLINE    </span><span class="z-3">&lt;</span><span>SEAGATE ST1000NM0023 0004 serial</span><span class="z-3">=</span><span class="z-7">Z1W54HJV</span><span class="z-3">&gt;</span><span class="z-12"> SCSI-6</span><span class="z-7"> E1:S3</span></span>
+<span class="giallo-l"><span class="z-12"> 4</span><span> (</span><span class="z-7">  466G</span><span>) ONLINE    </span><span class="z-3">&lt;</span><span>SEAGATE ST3500620SS MS04 serial</span><span class="z-3">=</span><span class="z-7">9QM5L94N</span><span class="z-3">&gt;</span><span class="z-12"> SAS</span><span class="z-7"> E1:S4</span></span>
+<span class="giallo-l"><span class="z-12"> 5</span><span> (</span><span class="z-7">  466G</span><span>) ONLINE    </span><span class="z-3">&lt;</span><span>SEAGATE ST3500620SS MS04 serial</span><span class="z-3">=</span><span class="z-7">9QM5L9C4</span><span class="z-3">&gt;</span><span class="z-12"> SAS</span><span class="z-7"> E1:S5</span></span>
+<span class="giallo-l"><span class="z-12"> 6</span><span> (</span><span class="z-7"> 1863G</span><span>) ONLINE    </span><span class="z-3">&lt;</span><span>ST2000DM006-2DM1 CC26 serial</span><span class="z-3">=</span><span class="z-7">Z4Z8BY35</span><span class="z-3">&gt;</span><span class="z-12"> SATA</span><span class="z-7"> E1:S6</span></span>
+<span class="giallo-l"><span class="z-12"> 7</span><span> (</span><span class="z-7"> 1863G</span><span>) HOT SPARE </span><span class="z-3">&lt;</span><span>ST2000DM006-2DM1 CC26 serial</span><span class="z-3">=</span><span class="z-7">Z4Z8BPTG</span><span class="z-3">&gt;</span><span class="z-12"> SATA</span><span class="z-7"> E1:S7</span></span>
+<span class="giallo-l"><span class="z-12"> 8</span><span> (</span><span class="z-7">  466G</span><span>) ONLINE    </span><span class="z-3">&lt;</span><span>SEAGATE ST3500620SS MS04 serial</span><span class="z-3">=</span><span class="z-7">9QM5L8DD</span><span class="z-3">&gt;</span><span class="z-12"> SAS</span><span class="z-7"> E1:S8</span></span>
+<span class="giallo-l"><span class="z-12"> 9</span><span> (</span><span class="z-7">  466G</span><span>) ONLINE    </span><span class="z-3">&lt;</span><span>SEAGATE ST3500620SS MS04 serial</span><span class="z-3">=</span><span class="z-7">9QM5L824</span><span class="z-3">&gt;</span><span class="z-12"> SAS</span><span class="z-7"> E1:S9</span></span></code></pre>
+<p>Enable cache on all disks:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>i=0; while [ $i -le 9 ]; do mfiutil cache mfid${i} enable; i=`expr $i + 1`; done</span></span></code></pre>
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/drac5-update/">DRAC5 Update</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/update-port/">update port</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

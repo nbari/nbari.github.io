@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>haproxy ssh &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/haproxy-ssh/">
+    <meta property="og:url" content="https://nbari.com/haproxy-ssh/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="haproxy ssh">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">haproxy ssh</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-05-30">May 30, 2017</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/haproxy/">#haproxy</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/ssh/">#ssh</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+    <details class="post-toc">
+        <summary>Contents</summary>
+        <ul>
+            
+            <li>
+                <a href="https://nbari.com/haproxy-ssh/#https-and-ssh-on-the-same-port">HTTPS and SSH on the same port</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/haproxy-ssh/#connecting-from-an-ssh-client">Connecting from an SSH client</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/haproxy-ssh/#how-does-this-work">how does this work ?</a>
+                
+            </li>
+            
+        </ul>
+    </details>
+    
+
+    <div class="post-content">
+        <h1 id="https-and-ssh-on-the-same-port"><a class="zola-anchor" href="#https-and-ssh-on-the-same-port" aria-label="Anchor link for: https-and-ssh-on-the-same-port">🔗</a>HTTPS and SSH on the same port</h1>
+<p>Using HAProxy to server SSH and SSL available on the same port:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>global</span></span>
+<span class="giallo-l"><span>    maxconn 1000000</span></span>
+<span class="giallo-l"><span>    spread-checks 3</span></span>
+<span class="giallo-l"><span>    log /var/run/log local0 notice</span></span>
+<span class="giallo-l"><span>    daemon</span></span>
+<span class="giallo-l"><span>    tune.ssl.default-dh-param 2048</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>defaults</span></span>
+<span class="giallo-l"><span>    mode http</span></span>
+<span class="giallo-l"><span>    balance roundrobin</span></span>
+<span class="giallo-l"><span>    option http-server-close</span></span>
+<span class="giallo-l"><span>    option abortonclose</span></span>
+<span class="giallo-l"><span>    option dontlognull</span></span>
+<span class="giallo-l"><span>    option redispatch</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    timeout check           3s</span></span>
+<span class="giallo-l"><span>    timeout client          30s  # Client and server timeout must match the longest</span></span>
+<span class="giallo-l"><span>    timeout connect         5s</span></span>
+<span class="giallo-l"><span>    timeout http-keep-alive 5s</span></span>
+<span class="giallo-l"><span>    timeout http-request    10s  # A complete request may never take that long.</span></span>
+<span class="giallo-l"><span>    timeout queue           1m   # Don&#39;t queue requests too long if saturated.</span></span>
+<span class="giallo-l"><span>    timeout server          10s  # Time we may wait for a response from the server.</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    retries 3</span></span>
+<span class="giallo-l"><span>    log global</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span># ----------------------------------------------------------------------------</span></span>
+<span class="giallo-l"><span># stats</span></span>
+<span class="giallo-l"><span># ----------------------------------------------------------------------------</span></span>
+<span class="giallo-l"><span>listen stats</span></span>
+<span class="giallo-l"><span>    bind *:81</span></span>
+<span class="giallo-l"><span>    stats enable</span></span>
+<span class="giallo-l"><span>    stats uri /</span></span>
+<span class="giallo-l"><span>    stats show-node</span></span>
+<span class="giallo-l"><span>    stats show-legends</span></span>
+<span class="giallo-l"><span>    stats refresh 5s</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span># ------------------------------------------------------------------------------</span></span>
+<span class="giallo-l"><span>#  https + ssh</span></span>
+<span class="giallo-l"><span># ------------------------------------------------------------------------------</span></span>
+<span class="giallo-l"><span>frontend ssl</span></span>
+<span class="giallo-l"><span>    mode tcp</span></span>
+<span class="giallo-l"><span>    bind *:443 ssl crt /usr/local/etc/haproxy/your.cert</span></span>
+<span class="giallo-l"><span>    option tcplog</span></span>
+<span class="giallo-l"><span>    tcp-request inspect-delay 5s</span></span>
+<span class="giallo-l"><span>    tcp-request content accept if HTTP</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    # 5353482d322e30 is the binary representation of the string &#39;SSH-2.0&#39;</span></span>
+<span class="giallo-l"><span>    acl client_attempts_ssh payload(0,7) -m bin 5353482d322e30</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>    use_backend ssh if !HTTP</span></span>
+<span class="giallo-l"><span>    use_backend ssh if client_attempts_ssh</span></span>
+<span class="giallo-l"><span>    use_backend http if HTTP</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>backend http</span></span>
+<span class="giallo-l"><span>    mode http</span></span>
+<span class="giallo-l"><span>    http-request set-header X-Forwarded-Port %[dst_port]</span></span>
+<span class="giallo-l"><span>    server www 10.10.8.3:8000 maxconn 50 check</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>backend ssh</span></span>
+<span class="giallo-l"><span>    mode tcp</span></span>
+<span class="giallo-l"><span>    option tcplog</span></span>
+<span class="giallo-l"><span>    server ssh 10.10.8.4:22</span></span>
+<span class="giallo-l"><span>    timeout server 2h</span></span></code></pre><h1 id="connecting-from-an-ssh-client"><a class="zola-anchor" href="#connecting-from-an-ssh-client" aria-label="Anchor link for: connecting-from-an-ssh-client">🔗</a>Connecting from an SSH client</h1>
+<p>To connect throught the HAProxy on port 443 edit the ~/.ssh/config:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">Host</span><span class="z-7"> ssh-over-https</span></span>
+<span class="giallo-l"><span class="z-12">    ProxyCommand</span><span class="z-7"> openssl s_client -connect your.haproxy.com:443 -quiet</span></span></code></pre><h1 id="how-does-this-work"><a class="zola-anchor" href="#how-does-this-work" aria-label="Anchor link for: how-does-this-work">🔗</a>how does this work ?</h1>
+<p>The <a rel="external" href="https://tools.ietf.org/html/rfc4253#section-4.2">RFC 4253</a>, section 4.2
+states that clients must send a string that starts with 'SSH-2.0':</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>4.2.  Protocol Version Exchange</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>   When the connection has been established, both sides MUST send an</span></span>
+<span class="giallo-l"><span>   identification string.  This identification string MUST be</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>      SSH-protoversion-softwareversion SP comments CR LF</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>   Since the protocol being defined in this set of documents is version</span></span>
+<span class="giallo-l"><span>   2.0, the &#39;protoversion&#39; MUST be &quot;2.0&quot;.</span></span></code></pre><pre class="giallo z-code" ><code data-lang="python"><span class="giallo-l"><span class="z-3">&gt;&gt;&gt; &quot;</span><span class="z-7">5353482d322e30</span><span class="z-3">&quot;.</span><span class="z-2">decode</span><span class="z-3">(&quot;</span><span class="z-7">hex</span><span class="z-3">&quot;)</span></span>
+<span class="giallo-l"><span class="z-3 z-i">&#39;</span><span class="z-1 z-i">SSH-2.0</span><span class="z-3 z-i">&#39;</span></span></code></pre>
+<p><code>5353482d322e30</code> is the binary representation of the string 'SSH-2.0'. So
+everything boils down to this line:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>acl client_attempts_ssh payload(0,7) -m bin 5353482d322e30</span></span></code></pre>
+<p>When a new connection is made on the port 443, HAproxy decrypts the SSL layer,
+and checks whether the stream of data sent by the client starts with this string.</p>
+<p>src: http://blog.chmd.fr/ssh-over-ssl-episode-4-a-haproxy-based-configuration.html</p>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/aws-meta-data/">aws meta data</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/aws-network-acl/">aws network acl</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

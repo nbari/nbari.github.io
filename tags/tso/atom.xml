@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - tso</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/tso/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-12-04T12:57:26+01:00</updated>
+    <id>https://nbari.com/tags/tso/atom.xml</id>
+    <entry xml:lang="en">
+        <title>vps</title>
+        <published>2016-12-04T12:57:26+01:00</published>
+        <updated>2016-12-04T12:57:26+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/vps/"/>
+        <id>https://nbari.com/vps/</id>
+        
+        <content type="html" xml:base="https://nbari.com/vps/">&lt;p&gt;VPS providers that allow use your own image/kernel&lt;/p&gt;
+&lt;h2 id=&quot;google-cloud-only-ipv4&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#google-cloud-only-ipv4&quot; aria-label=&quot;Anchor link for: google-cloud-only-ipv4&quot;&gt;🔗&lt;/a&gt;Google cloud (only ipv4)&lt;/h2&gt;
+&lt;p&gt;Allows to upload compreses raw images:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;tar --format=gnutar -Szcf disk.tar.gz disk.raw&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Maximum_transmission_unit&quot;&gt;MTU&lt;/a&gt;
+needs to be set to 1460 and in some cases disable the
+&lt;a href=&quot;/post/checksum-offload/&quot;&gt;checksum offload&lt;/a&gt;&lt;/p&gt;
+&lt;h2 id=&quot;amazon-aws-only-ipv4&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#amazon-aws-only-ipv4&quot; aria-label=&quot;Anchor link for: amazon-aws-only-ipv4&quot;&gt;🔗&lt;/a&gt;Amazon AWS (only ipv4)&lt;/h2&gt;
+&lt;p&gt;Images can&#39;t be uploaded compressed, ans disabling &lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Large_segment_offload&quot;&gt;TSO&lt;/a&gt; is required:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ifconfig_DEFAULT=&amp;quot;SYNCDHCP -tso&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h1 id=&quot;ipv6-support&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#ipv6-support&quot; aria-label=&quot;Anchor link for: ipv6-support&quot;&gt;🔗&lt;/a&gt;IPV6 support&lt;/h1&gt;
+&lt;h2 id=&quot;vultr&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#vultr&quot; aria-label=&quot;Anchor link for: vultr&quot;&gt;🔗&lt;/a&gt;vultr&lt;/h2&gt;
+&lt;p&gt;https://www.vultr.com/&lt;/p&gt;
+&lt;p&gt;Instead of uploading the raw images, they will be fetched, a URL needs to be
+provider from where the image can be downloaded.&lt;/p&gt;
+&lt;h2 id=&quot;netcup-avoid-warning&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#netcup-avoid-warning&quot; aria-label=&quot;Anchor link for: netcup-avoid-warning&quot;&gt;🔗&lt;/a&gt;netcup (avoid ⚠️ )&lt;/h2&gt;
+&lt;p&gt;https://www.netcup.eu/&lt;/p&gt;
+&lt;p&gt;Very good prices, Images need to be uploaded via FTP.&lt;/p&gt;
+&lt;p&gt;There is an issue while rebooting instances due a bug on QEMU/KVM.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;https://redmine.pfsense.org/issues/4377&lt;/li&gt;
+&lt;li&gt;https://bugs.launchpad.net/qemu/+bug/1329956&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;To replicate once login is up and running just reboot and later will stuck in
+the booting process like this:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/usbus0-netcup.png&quot; alt=&quot;usb2-netcup&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;To fix this, the virtual machine needs to be moved to another updated server.&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;headsup about German Provider Policies&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;h2 id=&quot;lunanode&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#lunanode&quot; aria-label=&quot;Anchor link for: lunanode&quot;&gt;🔗&lt;/a&gt;lunanode&lt;/h2&gt;
+&lt;p&gt;https://lunanode.com&lt;/p&gt;
+&lt;p&gt;Similar to netcup but only IPv4 and with &quot;Floating IPs&quot;&lt;/p&gt;
+&lt;p&gt;Images need to be in QCOW2 format&lt;/p&gt;
+&lt;h1 id=&quot;script-to-create-images&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#script-to-create-images&quot; aria-label=&quot;Anchor link for: script-to-create-images&quot;&gt;🔗&lt;/a&gt;script to create images:&lt;/h1&gt;
+&lt;p&gt;https://fabrik.red&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

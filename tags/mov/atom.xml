@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - mov</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/mov/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2020-09-14T13:08:58+02:00</updated>
+    <id>https://nbari.com/tags/mov/atom.xml</id>
+    <entry xml:lang="en">
+        <title>libx265</title>
+        <published>2020-09-14T13:08:58+02:00</published>
+        <updated>2020-09-14T13:08:58+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/libx265/"/>
+        <id>https://nbari.com/libx265/</id>
+        
+        <content type="html" xml:base="https://nbari.com/libx265/">&lt;p&gt;To reduce/compress a video size you could use:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ffmpeg -i input.mov -vcodec libx265 -crf 28 output.mp4&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Be aware that &lt;code&gt;libx265&lt;/code&gt; is not supported in many players so you can always fallback to &lt;code&gt;H.264&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ffmpeg -i input.mov output.mp4&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;https://unix.stackexchange.com/questions/28803/how-can-i-reduce-a-videos-size-with-ffmpeg&lt;/p&gt;
+&lt;/blockquote&gt;
+</content>
+        
+    </entry>
+</feed>

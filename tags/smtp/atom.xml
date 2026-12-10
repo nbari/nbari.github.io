@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - smtp</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/smtp/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-04-26T10:38:23+02:00</updated>
+    <id>https://nbari.com/tags/smtp/atom.xml</id>
+    <entry xml:lang="en">
+        <title>smarthost</title>
+        <published>2017-04-26T10:38:23+02:00</published>
+        <updated>2017-04-26T10:38:23+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/smarthost/"/>
+        <id>https://nbari.com/smarthost/</id>
+        
+        <content type="html" xml:base="https://nbari.com/smarthost/">&lt;h1 id=&quot;smarthost-with-postfix&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#smarthost-with-postfix&quot; aria-label=&quot;Anchor link for: smarthost-with-postfix&quot;&gt;🔗&lt;/a&gt;Smarthost with postfix&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;A smart host is a type of email message transfer agent that allows a Simple
+Mail Transfer Protocol (SMTP) server to route email to an intermediate
+mailserver rather than directly to the recipient&#39;s server&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;https://en.wikipedia.org/wiki/Smart_host&lt;/p&gt;
+&lt;p&gt;Setup postfix to forward all emails using an external SMTP server, for example
+sendgrid.net, &lt;code&gt;main.cf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;smtp_sasl_auth_enable = yes&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;smtp_sasl_password_maps = static:username:password&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;smtp_sasl_security_options = noanonymous&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;smtp_tls_security_level = encrypt&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;header_size_limit = 4096000&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;relayhost = [smtp.sendgrid.net]:587&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Within a VPC or private network you can open relay to all your class:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mynetworks_style = class&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Some tunings:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;smtp_connect_timeout = 5&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;smtp_helo_timeout = 5&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;disable_dns_lookups = yes&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To check list of queued mail:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;postqueue -p&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ssmtp</title>
+        <published>2016-12-06T22:50:47+01:00</published>
+        <updated>2016-12-06T22:50:47+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ssmtp/"/>
+        <id>https://nbari.com/ssmtp/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ssmtp/">&lt;h1 id=&quot;ssmtp-send-a-message-using-smtp&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#ssmtp-send-a-message-using-smtp&quot; aria-label=&quot;Anchor link for: ssmtp-send-a-message-using-smtp&quot;&gt;🔗&lt;/a&gt;ssmtp - send a message using smtp&lt;/h1&gt;
+&lt;p&gt;When having sendmail disabled:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sendmail_enable=&amp;quot;NONE&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://wiki.archlinux.org/index.php/SSMTP&quot;&gt;ssmtp&lt;/a&gt; helps to send email using an
+SMTP server:&lt;/p&gt;
+&lt;p&gt;Install ssmtp:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pkg install ssmtp&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Configure to use you provider &lt;a rel=&quot;external&quot; href=&quot;https://www.mailgun.com/&quot;&gt;mailgun&lt;/a&gt; in this
+example &lt;code&gt;/usr/local/etc/ssmtp/ssmtp.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;root&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;monitor@domain.tld&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mailhub&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;smtp.mailgun.org&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;AuthUser&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;postmaster@your.domain&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;AuthPass&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;yourpassword&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;UseTLS&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;Yes&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;UseSTARTTLS&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;YES&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;FromLineOverride&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;YES&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Edit &lt;code&gt;/etc/mail/mailer.conf&lt;/code&gt; to use ssmtp:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;sendmail&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;        /usr/local/sbin/ssmtp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;send-mail&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;       /usr/local/sbin/ssmtp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;mailq&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;           /usr/local/sbin/ssmtp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;newaliases&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;      /usr/local/sbin/ssmtp&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;hoststat&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;        /usr/bin/&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;true&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;purgestat&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;       /usr/bin/&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;true&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Now all email sent to &lt;code&gt;root&lt;/code&gt; will be sent to &lt;code&gt;monitor@domain.tld&lt;/code&gt; for example to
+email the current kernel options:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sysctl kern.conftxt | mail root&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - 12factor</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/12factor/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-10-25T20:56:30+02:00</updated>
+    <id>https://nbari.com/tags/12factor/atom.xml</id>
+    <entry xml:lang="en">
+        <title>12 factor</title>
+        <published>2016-10-25T20:56:30+02:00</published>
+        <updated>2016-10-25T20:56:30+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/12factor/"/>
+        <id>https://nbari.com/12factor/</id>
+        
+        <content type="html" xml:base="https://nbari.com/12factor/">&lt;h1 id=&quot;the-twelve-factors&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#the-twelve-factors&quot; aria-label=&quot;Anchor link for: the-twelve-factors&quot;&gt;🔗&lt;/a&gt;The Twelve Factors&lt;/h1&gt;
+&lt;h2 id=&quot;1-codebase&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#1-codebase&quot; aria-label=&quot;Anchor link for: 1-codebase&quot;&gt;🔗&lt;/a&gt;1. Codebase&lt;/h2&gt;
+&lt;p&gt;Everything in revision control including environment configuration&lt;/p&gt;
+&lt;p&gt;git flow
+master - production
+develop - staging&lt;/p&gt;
+&lt;h2 id=&quot;2-dependencies&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#2-dependencies&quot; aria-label=&quot;Anchor link for: 2-dependencies&quot;&gt;🔗&lt;/a&gt;2. Dependencies&lt;/h2&gt;
+&lt;p&gt;Explicitly declare and isolate dependencies&lt;/p&gt;
+&lt;h2 id=&quot;3-config&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#3-config&quot; aria-label=&quot;Anchor link for: 3-config&quot;&gt;🔗&lt;/a&gt;3. Config&lt;/h2&gt;
+&lt;p&gt;Store config in the environment&lt;/p&gt;
+&lt;p&gt;In a twelve-factor app, env vars are granular controls, each fully orthogonal to
+other env vars. They are never grouped together as “environments”, but instead
+are independently managed for each deploy. This is a model that scales up
+smoothly as the app naturally expands into more deploys over its lifetime.&lt;/p&gt;
+&lt;h2 id=&quot;4-backing-services&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#4-backing-services&quot; aria-label=&quot;Anchor link for: 4-backing-services&quot;&gt;🔗&lt;/a&gt;4. Backing services&lt;/h2&gt;
+&lt;p&gt;Treat backing services as attached resources.&lt;/p&gt;
+&lt;p&gt;Anything your application uses as a resource (database, queueing systems, email,
+cache) should be referenced with &quot;bindings&quot; to these services.&lt;/p&gt;
+&lt;p&gt;Backing services should be called via an API.&lt;/p&gt;
+&lt;h2 id=&quot;5-build-release-run&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#5-build-release-run&quot; aria-label=&quot;Anchor link for: 5-build-release-run&quot;&gt;🔗&lt;/a&gt;5. Build, release, run&lt;/h2&gt;
+&lt;p&gt;Strictly separate build and run stages&lt;/p&gt;
+&lt;p&gt;Don&#39;t compile on production environment.&lt;/p&gt;
+&lt;p&gt;Blue/Green Deployments are a rule, not an exception.&lt;/p&gt;
+&lt;h2 id=&quot;6-processes&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#6-processes&quot; aria-label=&quot;Anchor link for: 6-processes&quot;&gt;🔗&lt;/a&gt;6. Processes&lt;/h2&gt;
+&lt;p&gt;Execute the app as one or more stateless processes&lt;/p&gt;
+&lt;p&gt;Some web systems rely on “sticky sessions” – that is, caching user session data
+in memory of the app’s process and expecting future requests from the same
+visitor to be routed to the same process. Sticky sessions are a violation of
+twelve-factor and should never be used or relied upon. Session state data is a
+good candidate for a datastore that offers time-expiration, such as Memcached or
+Redis.&lt;/p&gt;
+&lt;h2 id=&quot;7-port-binding&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#7-port-binding&quot; aria-label=&quot;Anchor link for: 7-port-binding&quot;&gt;🔗&lt;/a&gt;7. Port binding&lt;/h2&gt;
+&lt;p&gt;Export services via port binding&lt;/p&gt;
+&lt;h2 id=&quot;8-concurrency&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#8-concurrency&quot; aria-label=&quot;Anchor link for: 8-concurrency&quot;&gt;🔗&lt;/a&gt;8. Concurrency&lt;/h2&gt;
+&lt;p&gt;Scale out via the process model&lt;/p&gt;
+&lt;h2 id=&quot;9-disposability&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#9-disposability&quot; aria-label=&quot;Anchor link for: 9-disposability&quot;&gt;🔗&lt;/a&gt;9. Disposability&lt;/h2&gt;
+&lt;p&gt;Maximize robustness with fast startup and graceful shutdown.&lt;/p&gt;
+&lt;p&gt;Processes shut down gracefully when they receive a SIGTERM signal from the process manager.&lt;/p&gt;
+&lt;h2 id=&quot;10-dev-prod-parity&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#10-dev-prod-parity&quot; aria-label=&quot;Anchor link for: 10-dev-prod-parity&quot;&gt;🔗&lt;/a&gt;10. Dev/prod parity&lt;/h2&gt;
+&lt;p&gt;Keep development, staging, and production as similar as possible.&lt;/p&gt;
+&lt;p&gt;The twelve-factor app is designed for continuous deployment by keeping the gap
+between development and production small.&lt;/p&gt;
+&lt;p&gt;Dev MUST == Production in config, but not performance&lt;/p&gt;
+&lt;h2 id=&quot;11-logs&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#11-logs&quot; aria-label=&quot;Anchor link for: 11-logs&quot;&gt;🔗&lt;/a&gt;11. Logs&lt;/h2&gt;
+&lt;p&gt;Treat logs as event streams&lt;/p&gt;
+&lt;p&gt;A twelve-factor app never concerns itself with routing or storage of its output
+stream. It should not attempt to write to or manage logfiles. Instead, each
+running process writes its event stream, unbuffered, to &lt;code&gt;stdout&lt;/code&gt;.&lt;/p&gt;
+&lt;h2 id=&quot;12-admin-processes&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#12-admin-processes&quot; aria-label=&quot;Anchor link for: 12-admin-processes&quot;&gt;🔗&lt;/a&gt;12. Admin processes&lt;/h2&gt;
+&lt;p&gt;Run admin/management tasks as one-off processes.&lt;/p&gt;
+&lt;p&gt;Twelve-factor strongly favors languages which provide a
+&lt;a rel=&quot;external&quot; href=&quot;https://en.wikipedia.org/wiki/Read%E2%80%93eval%E2%80%93print_loop&quot;&gt;REPL&lt;/a&gt;
+shell out of the box, and which make it easy to run one-off scripts. In a local
+deploy, developers invoke one-off admin processes by a direct shell command
+inside the app’s checkout directory. In a production deploy, developers can
+use ssh or other remote command execution mechanism provided by that deploy’s
+execution environment to run such a process.&lt;/p&gt;
+&lt;div class=&quot;video-embed&quot;&gt;
+    &lt;iframe src=&quot;https://www.youtube-nocookie.com/embed/GZ4sAEUMOnM&quot; title=&quot;YouTube video&quot; loading=&quot;lazy&quot; allow=&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture&quot; allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;
+</content>
+        
+    </entry>
+</feed>

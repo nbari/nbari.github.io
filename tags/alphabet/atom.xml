@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - alphabet</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/alphabet/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2018-07-28T07:19:51+02:00</updated>
+    <id>https://nbari.com/tags/alphabet/atom.xml</id>
+    <entry xml:lang="en">
+        <title>NATO phonetic alphabet</title>
+        <published>2018-07-28T07:19:51+02:00</published>
+        <updated>2018-07-28T07:19:51+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/nato-phonetic-alphabet/"/>
+        <id>https://nbari.com/nato-phonetic-alphabet/</id>
+        
+        <content type="html" xml:base="https://nbari.com/nato-phonetic-alphabet/">&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th style=&quot;text-align: center&quot;&gt;Symbol&lt;/th&gt;&lt;th&gt;Code word&lt;/th&gt;&lt;th&gt;Pronunciation&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;A&lt;/td&gt;&lt;td&gt;Alfa&lt;/td&gt;&lt;td&gt;Al fah&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;B&lt;/td&gt;&lt;td&gt;Bravo&lt;/td&gt;&lt;td&gt;Brah Voh&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;C&lt;/td&gt;&lt;td&gt;Charlie&lt;/td&gt;&lt;td&gt;Char Lee&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;D&lt;/td&gt;&lt;td&gt;Delta&lt;/td&gt;&lt;td&gt;Dell Tah&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;E&lt;/td&gt;&lt;td&gt;Echo&lt;/td&gt;&lt;td&gt;Eck Oh&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;F&lt;/td&gt;&lt;td&gt;Fox&lt;/td&gt;&lt;td&gt;Foks Trot&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;G&lt;/td&gt;&lt;td&gt;Golf&lt;/td&gt;&lt;td&gt;Golf&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;H&lt;/td&gt;&lt;td&gt;Hotel&lt;/td&gt;&lt;td&gt;Hoh Tell&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;I&lt;/td&gt;&lt;td&gt;India&lt;/td&gt;&lt;td&gt;In Dee Ah&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;J&lt;/td&gt;&lt;td&gt;Juliett&lt;/td&gt;&lt;td&gt;Jew Lee Ett&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;K&lt;/td&gt;&lt;td&gt;Kilo&lt;/td&gt;&lt;td&gt;Key Loh&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;L&lt;/td&gt;&lt;td&gt;Lima&lt;/td&gt;&lt;td&gt;Lee Mah&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;M&lt;/td&gt;&lt;td&gt;Mike&lt;/td&gt;&lt;td&gt;Mike&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;N&lt;/td&gt;&lt;td&gt;November&lt;/td&gt;&lt;td&gt;No Vem Ber&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;O&lt;/td&gt;&lt;td&gt;Oscar&lt;/td&gt;&lt;td&gt;Oss Car&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;P&lt;/td&gt;&lt;td&gt;Papa&lt;/td&gt;&lt;td&gt;Pah Pah&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;Q&lt;/td&gt;&lt;td&gt;Quebec&lt;/td&gt;&lt;td&gt;Keh Beck&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;R&lt;/td&gt;&lt;td&gt;Romeo&lt;/td&gt;&lt;td&gt;Row Me Oh&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;S&lt;/td&gt;&lt;td&gt;Sierra&lt;/td&gt;&lt;td&gt;See Air Ah&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;T&lt;/td&gt;&lt;td&gt;Tango&lt;/td&gt;&lt;td&gt;Tang Go&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;U&lt;/td&gt;&lt;td&gt;Uniform&lt;/td&gt;&lt;td&gt;You Nee Form&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;V&lt;/td&gt;&lt;td&gt;Victor&lt;/td&gt;&lt;td&gt;Vik Tah&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;W&lt;/td&gt;&lt;td&gt;Whiskey&lt;/td&gt;&lt;td&gt;Wiss Key&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;X&lt;/td&gt;&lt;td&gt;X-ray&lt;/td&gt;&lt;td&gt;Ecks Ray&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;Y&lt;/td&gt;&lt;td&gt;Yankee&lt;/td&gt;&lt;td&gt;Yang Key&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;Z&lt;/td&gt;&lt;td&gt;Zulu&lt;/td&gt;&lt;td&gt;Zoo Loo&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;0&lt;/td&gt;&lt;td&gt;Zero&lt;/td&gt;&lt;td&gt;Zee Row&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;1&lt;/td&gt;&lt;td&gt;One&lt;/td&gt;&lt;td&gt;Wun&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;2&lt;/td&gt;&lt;td&gt;Two&lt;/td&gt;&lt;td&gt;Too&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;3&lt;/td&gt;&lt;td&gt;Three&lt;/td&gt;&lt;td&gt;Tree&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;4&lt;/td&gt;&lt;td&gt;Four&lt;/td&gt;&lt;td&gt;Fow Er&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;5&lt;/td&gt;&lt;td&gt;Five&lt;/td&gt;&lt;td&gt;Fife&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;6&lt;/td&gt;&lt;td&gt;Six&lt;/td&gt;&lt;td&gt;Six&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;7&lt;/td&gt;&lt;td&gt;Seven&lt;/td&gt;&lt;td&gt;Sev En&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;8&lt;/td&gt;&lt;td&gt;Eight&lt;/td&gt;&lt;td&gt;Ait&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td style=&quot;text-align: center&quot;&gt;9&lt;/td&gt;&lt;td&gt;Nine&lt;/td&gt;&lt;td&gt;Nine Er&lt;/td&gt;&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+</content>
+        
+    </entry>
+</feed>

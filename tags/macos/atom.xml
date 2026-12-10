@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - macOS</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/macos/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2020-03-29T18:29:39+02:00</updated>
+    <id>https://nbari.com/tags/macos/atom.xml</id>
+    <entry xml:lang="en">
+        <title>sed append</title>
+        <published>2020-03-29T18:29:39+02:00</published>
+        <updated>2020-03-29T18:29:39+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/sed-append/"/>
+        <id>https://nbari.com/sed-append/</id>
+        
+        <content type="html" xml:base="https://nbari.com/sed-append/">&lt;p&gt;To append a line using &lt;code&gt;sed&lt;/code&gt; that works on macOS:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sed -e &amp;#39;/^telegraf_enab.*/a\&amp;#39;$&amp;#39;\n&amp;#39;&amp;#39;telegraf_user=&amp;quot;root&amp;quot;&amp;#39;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If need to do it in multiple files, you could use &lt;code&gt;find&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; find . -name &amp;quot;rc.conf&amp;quot; -exec sed -i &amp;#39;&amp;#39; -e &amp;#39;/^telegraf_enab.*/a\&amp;#39;$&amp;#39;\n&amp;#39;&amp;#39;telegraf_user=&amp;quot;root&amp;quot;&amp;#39; {} \;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;https://stackoverflow.com/a/48406504/1135424&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Python quit unexpectedly macOS Catalina</title>
+        <published>2020-01-20T17:21:40+01:00</published>
+        <updated>2020-01-20T17:21:40+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/python-quit-unexpectedly-macos/"/>
+        <id>https://nbari.com/python-quit-unexpectedly-macos/</id>
+        
+        <content type="html" xml:base="https://nbari.com/python-quit-unexpectedly-macos/">&lt;p&gt;When running something depending on OpenSSL you may get something like this on
+&lt;code&gt;macOS 10.15.2&lt;/code&gt;:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/python_quit_1.png&quot; alt=&quot;python quit unexpectedly&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;The output of the report:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/python_quit_2.png&quot; alt=&quot;python quit unexpectedly report&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;To fix:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew reinstall openssl&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cd /usr/local/lib&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo ln -s /usr/local/opt/openssl/lib/libssl.dylib libssl.dylib&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo ln -s /usr/local/opt/openssl/lib/libcrypto.dylib libcrypto.dylib&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>macOs catalina &amp; python</title>
+        <published>2019-11-12T16:20:28+01:00</published>
+        <updated>2019-11-12T16:20:28+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/catalina-python/"/>
+        <id>https://nbari.com/catalina-python/</id>
+        
+        <content type="html" xml:base="https://nbari.com/catalina-python/">&lt;p&gt;Reinstall openssl:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew reinstall openssl&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;And then:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;export DYLD_LIBRARY_PATH=/usr/local/opt/openssl/lib:$DYLD_LIBRARY_PATH&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Or create the link manually:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;cd /usr/local/lib&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo ln -s /usr/local/opt/openssl/lib/libssl.dylib libssl.dylib&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo ln -s /usr/local/opt/openssl/lib/libcrypto.dylib libcrypto.dylib&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Reinstall python:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew reinstall python&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Upgrade pip packages:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pip install -U --user $(pip freeze | awk -F&amp;#39;[=]&amp;#39; &amp;#39;{print $1}&amp;#39;)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>mojave Iso</title>
+        <published>2018-12-13T20:47:37+01:00</published>
+        <updated>2018-12-13T20:47:37+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mojave-iso/"/>
+        <id>https://nbari.com/mojave-iso/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mojave-iso/">&lt;p&gt;Create 12 GB tmp disk:
+hdiutil create -o /tmp/Mojave.cdr -size 12000m -layout SPUD -fs HFS+J&lt;/p&gt;
+&lt;p&gt;Attach the disk:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;hdiutil attach /tmp/Mojave.cdr.dmg -noverify -mountpoint /Volumes/install_build&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Extract the installer:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo /Applications/Install\ macOS\ Mojave.app/Contents/Resources/createinstallmedia --volume /Volumes/install_build&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Create the iso&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;mv /tmp/Mojave.cdr.dmg ~/Desktop/InstallSystem.dmg&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;hdiutil detach /Volumes/Install\ macOS\ Mojave&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;hdiutil convert ~/Desktop/InstallSystem.dmg -format UDTO -o ~/Desktop/Mojave.iso&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Rename &lt;code&gt;Mojave.iso.cdr&lt;/code&gt; to &lt;code&gt;Mojave.iso&lt;/code&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Block SSH on MacOS</title>
+        <published>2018-12-01T09:44:00+01:00</published>
+        <updated>2018-12-01T09:44:00+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/block-ssh-mac/"/>
+        <id>https://nbari.com/block-ssh-mac/</id>
+        
+        <content type="html" xml:base="https://nbari.com/block-ssh-mac/">&lt;p&gt;To block incoming ssh connections, edit the &lt;code&gt;/etc/pf.conf&lt;/code&gt; and add the following
+line at the bottom:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;block in log quick proto tcp from any to any port 22&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;You can use vim or use something like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo sh -c &amp;quot;echo &amp;#39;block in log quick proto tcp from any to any port 22&amp;#39; &amp;gt;&amp;gt; /etc/pf.conf&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Then reload the pfrules:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo pfctl -Fa -f /etc/pf.conf&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For this to work the firewall must be enabled.&lt;/p&gt;
+&lt;p&gt;Example of how file looks after the rule has been added: &lt;code&gt;cat /etc/pf.conf&lt;/code&gt;&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Default PF configuration file.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# This file contains the main ruleset, which gets automatically loaded&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# at startup.  PF will not be automatically enabled, however.  Instead,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# each component which utilizes PF is responsible for enabling and disabling&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# PF via -E and -X as documented in pfctl(8).  That will ensure that PF&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# is disabled only when the last enable reference is released.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Care must be taken to ensure that the main ruleset does not get flushed,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# as the nested anchors rely on the anchor point defined here. In addition,&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# to the anchors loaded by this file, some system services would dynamically&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# insert anchors into the main ruleset. These anchors will be added only when&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# the system service is used and would removed on termination of the service.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# See pf.conf(5) for syntax.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# com.apple anchor point&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;scrub-anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;nat-anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;rdr-anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;dummynet-anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;anchor &amp;quot;com.apple/*&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;load anchor &amp;quot;com.apple&amp;quot; from &amp;quot;/etc/pf.anchors/com.apple&amp;quot;&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# block incoming ssh&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;block in log quick proto tcp from any to any port 22&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>macOs sparseimage</title>
+        <published>2018-08-10T11:55:08+02:00</published>
+        <updated>2018-08-10T11:55:08+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/macos-sparseimage/"/>
+        <id>https://nbari.com/macos-sparseimage/</id>
+        
+        <content type="html" xml:base="https://nbari.com/macos-sparseimage/">&lt;p&gt;To create an install disk using an spare disk:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ hdiutil create -size 6GB -fs JHFS+ -volname &amp;quot;macOS_installmedia&amp;quot; -type SPARSE ~/Desktop/macOS_installmedia&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Mount it (or double-click in Finder to mount):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ hdiutil mount ~/Desktop/macOS_installmedia.sparseimage&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Use the &lt;code&gt;createinstallmedia&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;$ sudo /Applications/Install\ macOS\ High\ Sierra.app/Contents/Resources/createinstallmedia --volume /Volumes/macOS_installmedia --applicationpath /Applications/Install\ macOS\ High\ Sierra.app&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>MTU 1453</title>
+        <published>2018-04-10T21:16:59+02:00</published>
+        <updated>2018-04-10T21:16:59+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/mtu-1453/"/>
+        <id>https://nbari.com/mtu-1453/</id>
+        
+        <content type="html" xml:base="https://nbari.com/mtu-1453/">&lt;p&gt;If after upgrading macOS to &lt;code&gt;10.13.4&lt;/code&gt; wifi stop working give a try to change the &lt;code&gt;MTU&lt;/code&gt;:&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/mtu-1453.png&quot; alt=&quot;mtu&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Delete Guest</title>
+        <published>2018-02-28T09:53:50+01:00</published>
+        <updated>2018-02-28T09:53:50+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/delete-guest/"/>
+        <id>https://nbari.com/delete-guest/</id>
+        
+        <content type="html" xml:base="https://nbari.com/delete-guest/">&lt;p&gt;To delete macOS Guest user:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo dscl . -delete /Users/Guest&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This will avoid showing the Guest user on the login screen&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ansible ImportError: No module named boto3</title>
+        <published>2017-10-16T17:21:57+02:00</published>
+        <updated>2017-10-16T17:21:57+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ansible-no-module-named-boto3/"/>
+        <id>https://nbari.com/ansible-no-module-named-boto3/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ansible-no-module-named-boto3/">&lt;p&gt;When using &lt;code&gt;ansible 2.4.0.0&lt;/code&gt; (macOS) to fix this problem update your library:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;pip&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; install --upgrade --user boto3&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;notice the --user it will update, your local $HOME/Library/Python/2.7/lib/python/site-packages&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;By using &lt;code&gt;--upgrade&lt;/code&gt; it will recreate the &lt;code&gt;site-packages&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;Or create &lt;code&gt;PYTHONPATH&lt;/code&gt; system variable:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;export PYTHONPATH=/usr/local/lib/python2.7/site-packages&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&quot;paramiko&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#paramiko&quot; aria-label=&quot;Anchor link for: paramiko&quot;&gt;🔗&lt;/a&gt;paramiko&lt;/h3&gt;
+&lt;p&gt;In case you get this error:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Unicode-objects must be encoded before hashing&amp;quot;, &amp;quot;unreachable&amp;quot;: true&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Try:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pip install --upgrade --user paramiko==2.0.6&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To upgrade,reinstall ansible just in case:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;pip install --upgrade --user ansible&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>brew update formula</title>
+        <published>2017-04-30T12:40:49+02:00</published>
+        <updated>2017-04-30T12:40:49+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/brew-update-formula/"/>
+        <id>https://nbari.com/brew-update-formula/</id>
+        
+        <content type="html" xml:base="https://nbari.com/brew-update-formula/">&lt;p&gt;Example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt; brew bump-formula-pr --strict --url https://github.com/immortal/immortal/archive/0.24.2.tar.gz immortal&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;it will need an API GIT token: export HOMEBREW_GITHUB_API_TOKEN=XXXXX&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;To keep in sync forked repo:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;git fetch upstream&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;git co upstream/master&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;git push -f origin master&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

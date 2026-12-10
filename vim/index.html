@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vim &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/vim/">
+    <meta property="og:url" content="https://nbari.com/vim/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="vim">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">vim</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2016-08-08">August 08, 2016</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">2 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/vim/">#vim</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/tips/">#tips</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+    <details class="post-toc">
+        <summary>Contents</summary>
+        <ul>
+            
+            <li>
+                <a href="https://nbari.com/vim/#quote-unquote-words">Quote/unquote words:</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/vim/#search-matches-gn-with-the-dot-command">Search matches (gn with the dot command)</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/vim/#habit-breaking">Habit breaking</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/vim/#traversing-test-in-insert-mode">Traversing test in insert mode</a>
+                
+            </li>
+            
+            <li>
+                <a href="https://nbari.com/vim/#vim-tmux-layout">vim + tmux layout</a>
+                
+            </li>
+            
+        </ul>
+    </details>
+    
+
+    <div class="post-content">
+        <h2 id="quote-unquote-words"><a class="zola-anchor" href="#quote-unquote-words" aria-label="Anchor link for: quote-unquote-words">🔗</a>Quote/unquote words:</h2>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>ciw&#39;Ctrl+r&quot;&#39;</span></span></code></pre>
+<p>or</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>ciw &#39;&#39; Esc p</span></span></code></pre>
+<p><code>p</code> paste after the cursor, <code>P</code> will paste before the cursor.</p>
+<h2 id="search-matches-gn-with-the-dot-command"><a class="zola-anchor" href="#search-matches-gn-with-the-dot-command" aria-label="Anchor link for: search-matches-gn-with-the-dot-command">🔗</a>Search matches (gn with the dot command)</h2>
+<p>Suppose that we have a document containing several occurrences of the word
+‘Normal’ and we’d like to change each occurrence to ‘Visual’. We can run <code>/Normal</code>
+to search for the word ‘Normal’, then type <code>cgnVisual&lt;Esc&gt;</code> to change the next
+match to the word ‘Visual’ and by pressing <code>.</code> it will change the next match.
+No need to use <code>n.</code> (http://vimcasts.org/episodes/operating-on-search-matches-using-gn/)</p>
+<h2 id="habit-breaking"><a class="zola-anchor" href="#habit-breaking" aria-label="Anchor link for: habit-breaking">🔗</a>Habit breaking</h2>
+<p>Moving your Vim cursor around using the arrow keys is a bad habit, and like many
+bad habits it’s a difficult one to break! Putting these lines into your vimrc can
+help:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>nnoremap &lt;up&gt;    &lt;nop&gt;</span></span>
+<span class="giallo-l"><span>nnoremap &lt;down&gt;  &lt;nop&gt;</span></span>
+<span class="giallo-l"><span>nnoremap &lt;left&gt;  &lt;nop&gt;</span></span>
+<span class="giallo-l"><span>nnoremap &lt;right&gt; &lt;nop&gt;</span></span>
+<span class="giallo-l"><span>inoremap &lt;up&gt;    &lt;nop&gt;</span></span>
+<span class="giallo-l"><span>inoremap &lt;down&gt;  &lt;nop&gt;</span></span>
+<span class="giallo-l"><span>inoremap &lt;left&gt;  &lt;nop&gt;</span></span>
+<span class="giallo-l"><span>inoremap &lt;right&gt; &lt;nop&gt;</span></span></code></pre>
+<p>This snippet causes each of the arrow keys to execute no operation, or in other
+words: it disables them.</p>
+<h2 id="traversing-test-in-insert-mode"><a class="zola-anchor" href="#traversing-test-in-insert-mode" aria-label="Anchor link for: traversing-test-in-insert-mode">🔗</a>Traversing test in insert mode</h2>
+<p>While in insert mode, use <code>Ctrl-O</code> to go to normal mode for just one command</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>CTRL-o h  move cursor left</span></span>
+<span class="giallo-l"><span>CTRL-o l  move cursor right</span></span>
+<span class="giallo-l"><span>CTRL-o j  move cursor down</span></span>
+<span class="giallo-l"><span>CTRL-o k  move cursor up</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>CTRL-w    delete word to the left of cursor</span></span>
+<span class="giallo-l"><span>CTRL-o D  delete everything to the right of cursor</span></span>
+<span class="giallo-l"><span>CTRL-u    delete everything to the left of cursor</span></span>
+<span class="giallo-l"><span>CTRL-h    backspace/delete</span></span>
+<span class="giallo-l"><span>CTRL-j    insert newline (easier than reaching for the return key)</span></span>
+<span class="giallo-l"><span>CTRL-t    indent current line</span></span>
+<span class="giallo-l"><span>CTRL-d    un-indent current line</span></span></code></pre><h2 id="vim-tmux-layout"><a class="zola-anchor" href="#vim-tmux-layout" aria-label="Anchor link for: vim-tmux-layout">🔗</a>vim + tmux layout</h2>
+<p>Screen shot while playing with immortal</p>
+<p>![vim screen shot](/img/Screen Shot 2016-08-21 at 02.18.15.png)</p>
+<p>No Axis</p>
+<p><img src="/img/vim-clean-no-axis.png" alt="vim screen shot clean" loading="lazy" decoding="async" /></p>
+
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/brew/">brew macos</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/unit-testing-important/">Why is unit testing important?</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

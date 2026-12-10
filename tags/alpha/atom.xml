@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - alpha</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/alpha/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-10-30T17:36:50+01:00</updated>
+    <id>https://nbari.com/tags/alpha/atom.xml</id>
+    <entry xml:lang="en">
+        <title>transparent</title>
+        <published>2016-10-30T17:36:50+01:00</published>
+        <updated>2016-10-30T17:36:50+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/transparent/"/>
+        <id>https://nbari.com/transparent/</id>
+        
+        <content type="html" xml:base="https://nbari.com/transparent/">&lt;h1 id=&quot;create-an-image-with-transparent-background&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#create-an-image-with-transparent-background&quot; aria-label=&quot;Anchor link for: create-an-image-with-transparent-background&quot;&gt;🔗&lt;/a&gt;Create an image with transparent background&lt;/h1&gt;
+&lt;p&gt;Using convert from imagemagick:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;convert input.jpg -fuzz 10% -transparent white transparent.png&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</content>
+        
+    </entry>
+</feed>

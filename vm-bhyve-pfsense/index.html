@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>vm-bhyve Pfsense &middot; IT notes</title>
+    <meta name="description" content="Install vm-bhyve:
+pkg add https://pkg.freebsd.org/FreeBSD:12:amd64/latest/All/vm-bhyve-1.4.2.pkg
+pkg add https://pkg.freebsd.org/FreeBSD:12:amd64/latest/All/uefi-edk2-bhyve-g20210226,2.pkg
+pkg add https://pkg.freebsd.org/FreeBSD:12:amd64/latest/All/uefi-edk2-bhyve-csm-0.2_3,1.pkg
+pkg add https://pkg.freebsd.org/FreeBSD:12:amd64/latest/All/bhyve-firmware-1.0_1.pkg">
+    
+    <link rel="canonical" href="https://nbari.com/vm-bhyve-pfsense/">
+    <meta property="og:url" content="https://nbari.com/vm-bhyve-pfsense/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="vm-bhyve Pfsense">
+    <meta property="og:description" content="Install vm-bhyve:
+pkg add https://pkg.freebsd.org/FreeBSD:12:amd64/latest/All/vm-bhyve-1.4.2.pkg
+pkg add https://pkg.freebsd.org/FreeBSD:12:amd64/latest/All/uefi-edk2-bhyve-g20210226,2.pkg
+pkg add https://pkg.freebsd.org/FreeBSD:12:amd64/latest/All/uefi-edk2-bhyve-csm-0.2_3,1.pkg
+pkg add https://pkg.freebsd.org/FreeBSD:12:amd64/latest/All/bhyve-firmware-1.0_1.pkg">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">vm-bhyve Pfsense</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2021-12-30">December 30, 2021</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/vm/">#vm</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/bhyve/">#bhyve</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/pfsense/">#pfsense</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>Install <code>vm-bhyve</code>:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>pkg add https://pkg.freebsd.org/FreeBSD:12:amd64/latest/All/vm-bhyve-1.4.2.pkg</span></span>
+<span class="giallo-l"><span>pkg add https://pkg.freebsd.org/FreeBSD:12:amd64/latest/All/uefi-edk2-bhyve-g20210226,2.pkg</span></span>
+<span class="giallo-l"><span>pkg add https://pkg.freebsd.org/FreeBSD:12:amd64/latest/All/uefi-edk2-bhyve-csm-0.2_3,1.pkg</span></span>
+<span class="giallo-l"><span>pkg add https://pkg.freebsd.org/FreeBSD:12:amd64/latest/All/bhyve-firmware-1.0_1.pkg</span></span></code></pre><span id="continue-reading"></span>
+<p>Add to <code>/etc/rc.conf.local</code>:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span>vm_enable</span><span class="z-3">=&quot;</span><span class="z-7">YES</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>vm_dir</span><span class="z-3">=&quot;</span><span class="z-7">zfs:tank/vms</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>vm_delay</span><span class="z-3">=&quot;</span><span class="z-7">5</span><span class="z-3">&quot;</span></span></code></pre>
+<p>Create zfs <code>tank/vms</code>:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">zfs</span><span class="z-7"> create tank/vms</span></span></code></pre>
+<p>Initialize <code>vm</code>:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> init</span></span></code></pre>
+<blockquote>
+<p>This should be run once after each host reboot before running any other vm commands</p>
+</blockquote>
+<p>Create switch in <code>pfSense</code> first and then using:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> switch create -t manual -b bridge0 public</span></span></code></pre>
+<blockquote>
+<p>in this case <code>bridge0</code> is the name of the bridge created from the GUI interface</p>
+</blockquote>
+<p>or crete one:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> switch create public</span></span>
+<span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> switch add public ixl1.20</span></span></code></pre>
+<p>Create ubuntu template: <code>/tank/vms/.templates/ubuntu.conf</code>:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span>loader</span><span class="z-3">=&quot;</span><span class="z-7">uefi</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>cpu</span><span class="z-3">=</span><span class="z-7">2</span></span>
+<span class="giallo-l"><span>memory</span><span class="z-3">=</span><span class="z-7">2G</span></span>
+<span class="giallo-l"><span>network0_type</span><span class="z-3">=&quot;</span><span class="z-7">virtio-net</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>network0_switch</span><span class="z-3">=&quot;</span><span class="z-7">public</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>disk0_name</span><span class="z-3">=&quot;</span><span class="z-7">disk0</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>disk0_dev</span><span class="z-3">=&quot;</span><span class="z-7">sparse-zvol</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>disk0_type</span><span class="z-3">=&quot;</span><span class="z-7">virtio-blk</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>graphics</span><span class="z-3">=&quot;</span><span class="z-7">yes</span><span class="z-3">&quot;</span></span></code></pre>
+<p>Download ubuntu:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> iso https://releases.ubuntu.com/20.04.3/ubuntu-20.04.3-live-server-amd64.iso</span></span></code></pre>
+<p>Create VM using template ubuntu:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> create -t ubuntu -s 40G m1</span></span></code></pre>
+<p>Install VM using the iso</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> install m1 ubuntu-20.04.3-live-server-amd64.iso</span></span></code></pre>
+<blockquote>
+<p>Use VNC client :5900</p>
+</blockquote>
+<p>To stop/start:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> stop m1</span></span>
+<span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> start m1</span></span></code></pre>
+<p>or using <code>bhyvectl</code>:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">bhyvectl</span><span class="z-7"> --destroy --vm=debian</span></span></code></pre>
+<p>To enable on boot the VM:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">sysrc</span><span class="z-7"> vm_list=</span><span class="z-3">&quot;</span><span class="z-7">m1</span><span class="z-3">&quot;</span></span></code></pre>
+<p>If you have multiple VM's:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">sysrc</span><span class="z-7"> vm_list=</span><span class="z-3">&quot;</span><span class="z-7">m1 m2 m3</span><span class="z-3">&quot;</span></span></code></pre>
+<p>To get a list of VM's:</p>
+<pre class="giallo z-code" ><code data-lang="shellscript"><span class="giallo-l"><span class="z-12">vm</span><span class="z-7"> list</span></span></code></pre>
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/vncserver/">vncserver</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/vault-ssh/">vault SSH</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galera &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/galera/">
+    <meta property="og:url" content="https://nbari.com/galera/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Galera">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">Galera</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2019-02-06">February 06, 2019</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">2 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/galera/">#galera</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/mariadb/">#mariadb</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/cluster/">#cluster</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>To periodically check status of the cluster, create a script (<code>/tmp/xx</code>):</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>#!/bin/sh</span></span>
+<span class="giallo-l"><span>mysql -e \</span></span>
+<span class="giallo-l"><span>&quot;SHOW GLOBAL STATUS WHERE Variable_name IN (</span></span>
+<span class="giallo-l"><span>&#39;wsrep_cert_deps_distance&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_cluster_size&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_cluster_status&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_connected&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_evs_delayed&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_flow_control_paused&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_flow_control_paused_ns&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_flow_control_recv&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_flow_control_sent&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_local_index&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_local_state&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_local_state_comment&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_ready&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_replicated&#39;,</span></span>
+<span class="giallo-l"><span>&#39;wsrep_replicated_bytes&#39;);&quot;</span></span></code></pre>
+<blockquote>
+<p>if credentials are in a custom path: <code>mysql --defaults-file=/path/to/.my.cnf -s -e</code></p>
+</blockquote>
+<p>And run it with:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>watch sh /tmp/xx</span></span></code></pre>
+<p>If single node alive (ERROR 1047 WSREP has not yet prepared node for application use):</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>SET GLOBAL wsrep_provider_options=&#39;pc.bootstrap=YES&#39;;</span></span></code></pre>
+<p>This node can be used now has the new master so others nodes can recover from it.</p>
+<p>The below statement will give us an idea of the amount of data replicated by
+Galera. Run the following statement on one of the Galera nodes during peak hours
+(tested on MariaDB &gt;10.0 and PXC &gt;5.6, galera &gt;3.x):</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>SET @start := (SELECT SUM(VARIABLE_VALUE/1024/1024) FROM information_schema.global_status WHERE VARIABLE_NAME LIKE &#39;WSREP%bytes&#39;); do sleep(60); SET @end := (SELECT SUM(VARIABLE_VALUE/1024/1024) FROM information_schema.global_status WHERE VARIABLE_NAME LIKE &#39;WSREP%bytes&#39;); SET @gcache := (SELECT SUBSTRING_INDEX(SUBSTRING_INDEX(@@GLOBAL.wsrep_provider_options,&#39;gcache.size = &#39;,-1), &#39;M&#39;, 1)); SELECT ROUND((@end - @start),2) AS `MB/min`, ROUND((@end - @start),2) * 60 as `MB/hour`, @gcache as `gcache Size(MB)`, ROUND(@gcache/round((@end - @start),2),2) as `Time to full(minutes)`;</span></span></code></pre>
+<p>Will output something like:
++--------+---------+-----------------+-----------------------+
+| MB/min | MB/hour | gcache Size(MB) | Time to full(minutes) |
++--------+---------+-----------------+-----------------------+
+|   7.95 |  477.00 |  128            |                 16.10 |
++--------+---------+-----------------+-----------------------+</p>
+<blockquote>
+<p>src: https://severalnines.com/database-blog/improve-performance-galera-cluster-mysql-or-mariadb</p>
+</blockquote>
+<h2 id="grastate-dat"><a class="zola-anchor" href="#grastate-dat" aria-label="Anchor link for: grastate-dat">🔗</a>grastate.dat</h2>
+<p>Try to recover from the node with max <code>seqno</code>, for example this is a node that shows a graceful shutdown:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>version: 2.1</span></span>
+<span class="giallo-l"><span>uuid: cbd332a9-f617-11e2-b77d-3ee9fa637069</span></span>
+<span class="giallo-l"><span>seqno: 43760</span></span></code></pre>
+<p>This <code>grastate.dat</code> file shows <code>-1</code> in the <code>seqno</code>. This node crashed during transaction processing:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>version: 2.1</span></span>
+<span class="giallo-l"><span>uuid: cbd332a9-f617-11e2-b77d-3ee9fa637069</span></span>
+<span class="giallo-l"><span>seqno: -1</span></span></code></pre>
+<p>This node crashed during DDL:</p>
+<pre class="giallo z-code" ><code data-lang="plain"><span class="giallo-l"><span>version: 2.1</span></span>
+<span class="giallo-l"><span>uuid: 00000000-0000-0000-0000-000000000000</span></span>
+<span class="giallo-l"><span>seqno: -1</span></span></code></pre>
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/galera-alter/">galera alter</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/osascript/">osascript</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terraform Full Vpc &middot; IT notes</title>
+    <meta name="description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    
+    <link rel="canonical" href="https://nbari.com/terraform-full-vpc/">
+    <meta property="og:url" content="https://nbari.com/terraform-full-vpc/">
+    
+    <meta property="og:site_name" content="IT notes">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Terraform Full Vpc">
+    <meta property="og:description" content="DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.">
+    <link rel="icon" type="image/svg+xml" href="https://nbari.com/favicon.svg">
+    <script data-cfasync="false" src="https://nbari.com/js/theme.js?h=7e96edf195691a54c0a7"></script>
+    <link rel="stylesheet" href="https://nbari.com/style.css?h=dc35a09dae843713cc8a">
+    
+    <link rel="alternate" type="application/atom+xml" title="IT notes Feed"
+        href="https://nbari.com/atom.xml">
+    
+    
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="container">
+        <header class="site-header">
+            <div class="header-inner">
+                <a class="site-title" href="https://nbari.com">IT notes</a>
+                <nav class="site-nav" aria-label="Main navigation">
+                    
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/">About</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/about/#hire-me-consulting">Hire Me</a>
+                    
+                    
+                    <a class="nav-link" href="https://nbari.com/tags/">Tags</a>
+                    
+                    
+                    
+                    
+                    <a class="nav-link" href="https://github.com/nbari" rel="noopener noreferrer">GitHub</a>
+                    
+                    
+                    
+                    <button type="button" class="icon-btn search-trigger" id="search-trigger" aria-label="Search notes (press /)" title="Search (/)">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <kbd class="search-kbd">/</kbd>
+                    </button>
+                    
+                    <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+                        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <main id="main-content" class="content">
+            
+<article class="post-single">
+    <header class="post-single-header">
+        <h1 class="post-single-title">Terraform Full Vpc</h1>
+        <div class="post-meta">
+            
+            <time class="post-date" datetime="2017-08-12">August 12, 2017</time>
+            
+            
+            <span class="meta-sep" aria-hidden="true">&middot;</span>
+            <span class="reading-time">1 min read</span>
+            
+            
+            <div class="post-tags">
+                
+                <a class="tag-pill" href="https://nbari.com/tags/terraform/">#terraform</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/vpc/">#vpc</a>
+                
+                <a class="tag-pill" href="https://nbari.com/tags/aws/">#aws</a>
+                
+            </div>
+            
+        </div>
+    </header>
+
+    
+
+    <div class="post-content">
+        <p>Example of a full <a href="/post/aws-vpc/">VPC</a> setup using terraform, including VPN and using the default subnet:</p>
+<pre class="giallo z-code" ><code data-lang="json"><span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_vpc</span><span class="z-3">&quot; &quot;</span><span class="z-7">test</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  cidr_block           =</span><span class="z-3"> &quot;</span><span class="z-8">10.100.0.0/16</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  enable_dns_hostnames =</span><span class="z-3"> &quot;</span><span class="z-8">true</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  enable_dns_support   =</span><span class="z-3"> &quot;</span><span class="z-8">true</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">test</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>output </span><span class="z-3">&quot;</span><span class="z-7">vpc_id</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  value =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_internet_gateway</span><span class="z-3">&quot; &quot;</span><span class="z-7">igw</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  vpc_id =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">internet gateway</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_subnet</span><span class="z-3">&quot; &quot;</span><span class="z-7">public-a</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  vpc_id            =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  cidr_block        =</span><span class="z-3"> &quot;</span><span class="z-8">10.100.0.0/24</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  availability_zone =</span><span class="z-3"> &quot;</span><span class="z-8">eu-central-1a</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">public A</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>output </span><span class="z-3">&quot;</span><span class="z-7">subnet-public-a</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  value =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.public-a.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_subnet</span><span class="z-3">&quot; &quot;</span><span class="z-7">public-b</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  vpc_id            =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  cidr_block        =</span><span class="z-3"> &quot;</span><span class="z-8">10.100.1.0/24</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  availability_zone =</span><span class="z-3"> &quot;</span><span class="z-8">eu-central-1b</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">public B</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>output </span><span class="z-3">&quot;</span><span class="z-7">subnet-public-b</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  value =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.public-b.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_subnet</span><span class="z-3">&quot; &quot;</span><span class="z-7">public-c</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  vpc_id            =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  cidr_block        =</span><span class="z-3"> &quot;</span><span class="z-8">10.100.2.0/24</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  availability_zone =</span><span class="z-3"> &quot;</span><span class="z-8">eu-central-1c</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">public C</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>output </span><span class="z-3">&quot;</span><span class="z-7">subnet-public-c</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  value =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.public-c.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_subnet</span><span class="z-3">&quot; &quot;</span><span class="z-7">private-a</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  vpc_id            =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  cidr_block        =</span><span class="z-3"> &quot;</span><span class="z-8">10.100.8.0/21</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  availability_zone =</span><span class="z-3"> &quot;</span><span class="z-8">eu-central-1a</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">private A</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>output </span><span class="z-3">&quot;</span><span class="z-7">subnet-private-a</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  value =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.private-a.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_subnet</span><span class="z-3">&quot; &quot;</span><span class="z-7">private-b</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  vpc_id            =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  cidr_block        =</span><span class="z-3"> &quot;</span><span class="z-8">10.100.16.0/21</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  availability_zone =</span><span class="z-3"> &quot;</span><span class="z-8">eu-central-1b</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">private B</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>output </span><span class="z-3">&quot;</span><span class="z-7">subnet-private-b</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  value =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.private-b.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_subnet</span><span class="z-3">&quot; &quot;</span><span class="z-7">private-c</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  vpc_id            =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  cidr_block        =</span><span class="z-3"> &quot;</span><span class="z-8">10.100.24.0/21</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  availability_zone =</span><span class="z-3"> &quot;</span><span class="z-8">eu-central-1c</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">private C</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>output </span><span class="z-3">&quot;</span><span class="z-7">subnet-private-c</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  value =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.private-c.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_default_route_table</span><span class="z-3">&quot; &quot;</span><span class="z-7">public</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  default_route_table_id =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.default_route_table_id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">Public</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_route</span><span class="z-3">&quot; &quot;</span><span class="z-7">public</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  route_table_id         =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.default_route_table_id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  destination_cidr_block =</span><span class="z-3"> &quot;</span><span class="z-8">0.0.0.0/0</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  gateway_id             =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_internet_gateway.igw.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_route</span><span class="z-3">&quot; &quot;</span><span class="z-7">public-vpn</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  route_table_id         =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.default_route_table_id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  depends_on             = [</span><span class="z-3">&quot;</span><span class="z-8">aws_vpn_gateway.your-vpn</span><span class="z-3">&quot;</span><span>]</span></span>
+<span class="giallo-l"><span>  destination_cidr_block =</span><span class="z-3"> &quot;</span><span class="z-8">10.13.0.0/16</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  gateway_id             =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpn_gateway.your-vpn.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_eip</span><span class="z-3">&quot; &quot;</span><span class="z-7">nat-eip</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  vpc        = true</span></span>
+<span class="giallo-l"><span>  depends_on = [</span><span class="z-3">&quot;</span><span class="z-8">aws_internet_gateway.igw</span><span class="z-3">&quot;</span><span>]</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_nat_gateway</span><span class="z-3">&quot; &quot;</span><span class="z-7">nat</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  allocation_id =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_eip.nat-eip.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  subnet_id     =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.public-a.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  depends_on    = [</span><span class="z-3">&quot;</span><span class="z-8">aws_internet_gateway.igw</span><span class="z-3">&quot;</span><span>]</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_route_table</span><span class="z-3">&quot; &quot;</span><span class="z-7">nat</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  vpc_id     =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  depends_on = [</span><span class="z-3">&quot;</span><span class="z-8">aws_internet_gateway.igw</span><span class="z-3">&quot;</span><span>]</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">NAT</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_route</span><span class="z-3">&quot; &quot;</span><span class="z-7">nat</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  route_table_id         =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_route_table.nat.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  depends_on             = [</span><span class="z-3">&quot;</span><span class="z-8">aws_route_table.nat</span><span class="z-3">&quot;</span><span>]</span></span>
+<span class="giallo-l"><span>  destination_cidr_block =</span><span class="z-3"> &quot;</span><span class="z-8">0.0.0.0/0</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  nat_gateway_id         =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_nat_gateway.nat.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_route</span><span class="z-3">&quot; &quot;</span><span class="z-7">nat-vpn</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  route_table_id         =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_route_table.nat.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  depends_on             = [</span><span class="z-3">&quot;</span><span class="z-8">aws_route_table.nat</span><span class="z-3">&quot;</span><span>,</span><span class="z-3"> &quot;</span><span class="z-8">aws_vpn_gateway.your-vpn</span><span class="z-3">&quot;</span><span>]</span></span>
+<span class="giallo-l"><span>  destination_cidr_block =</span><span class="z-3"> &quot;</span><span class="z-8">10.13.0.0/16</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  gateway_id             =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpn_gateway.your-vpn.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_route_table_association</span><span class="z-3">&quot; &quot;</span><span class="z-7">nat-a</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  subnet_id      =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.private-a.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  route_table_id =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_route_table.nat.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_route_table_association</span><span class="z-3">&quot; &quot;</span><span class="z-7">nat-b</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  subnet_id      =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.private-b.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  route_table_id =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_route_table.nat.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_route_table_association</span><span class="z-3">&quot; &quot;</span><span class="z-7">nat-c</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  subnet_id      =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.private-c.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  route_table_id =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_route_table.nat.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_route_table_association</span><span class="z-3">&quot; &quot;</span><span class="z-7">public-a</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  subnet_id      =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.public-a.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  route_table_id =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.default_route_table_id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_route_table_association</span><span class="z-3">&quot; &quot;</span><span class="z-7">public-b</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  subnet_id      =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.public-b.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  route_table_id =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.default_route_table_id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_route_table_association</span><span class="z-3">&quot; &quot;</span><span class="z-7">public-c</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  subnet_id      =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_subnet.public-c.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  route_table_id =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.default_route_table_id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_vpc_dhcp_options</span><span class="z-3">&quot; &quot;</span><span class="z-7">test</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  domain_name         =</span><span class="z-3"> &quot;</span><span class="z-8">test</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  domain_name_servers = [</span><span class="z-3">&quot;</span><span class="z-8">AmazonProvidedDNS</span><span class="z-3">&quot;</span><span>]</span></span>
+<span class="giallo-l"><span>  netbios_node_type   = 2</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">test</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_vpn_gateway</span><span class="z-3">&quot; &quot;</span><span class="z-7">your-vpn</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  vpc_id =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">your-vpn gw</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_customer_gateway</span><span class="z-3">&quot; &quot;</span><span class="z-7">your-vpn</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  bgp_asn    =</span><span class="z-3"> &quot;</span><span class="z-8">65000</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  ip_address =</span><span class="z-3"> &quot;</span><span class="z-8">26.19.97.10</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  type       =</span><span class="z-3"> &quot;</span><span class="z-8">ipsec.1</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">your-vpn gateway</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_vpn_connection</span><span class="z-3">&quot; &quot;</span><span class="z-7">your-vpn</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  vpn_gateway_id      =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpn_gateway.your-vpn.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  customer_gateway_id =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_customer_gateway.your-vpn.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  type                =</span><span class="z-3"> &quot;</span><span class="z-8">ipsec.1</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  static_routes_only  = true</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags {</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">your-vpn connection</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_vpn_connection_route</span><span class="z-3">&quot; &quot;</span><span class="z-7">office</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  destination_cidr_block =</span><span class="z-3"> &quot;</span><span class="z-8">10.13.0.0/16</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>  vpn_connection_id      =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpn_connection.your-vpn.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">}</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>resource </span><span class="z-3">&quot;</span><span class="z-7">aws_default_security_group</span><span class="z-3">&quot; &quot;</span><span class="z-7">default</span><span class="z-3">&quot; {</span></span>
+<span class="giallo-l"><span>  vpc_id =</span><span class="z-3"> &quot;</span><span class="z-8">${aws_vpc.test.id}</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  ingress {</span></span>
+<span class="giallo-l"><span>    from_port   = 0</span></span>
+<span class="giallo-l"><span>    to_port     = 0</span></span>
+<span class="giallo-l"><span>    protocol    =</span><span class="z-3"> &quot;</span><span class="z-8">-1</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>    cidr_blocks = [</span><span class="z-3">&quot;</span><span class="z-8">0.0.0.0/0</span><span class="z-3">&quot;</span><span>]</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  egress </span><span class="z-3">{</span></span>
+<span class="giallo-l"><span>    from_port   = 0</span></span>
+<span class="giallo-l"><span>    to_port     = 0</span></span>
+<span class="giallo-l"><span>    protocol    =</span><span class="z-3"> &quot;</span><span class="z-8">-1</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span>    cidr_blocks = [</span><span class="z-3">&quot;</span><span class="z-8">0.0.0.0/0</span><span class="z-3">&quot;</span><span>]</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>  tags </span><span class="z-3">{</span></span>
+<span class="giallo-l"><span>    Name =</span><span class="z-3"> &quot;</span><span class="z-8">default</span><span class="z-3">&quot;</span></span>
+<span class="giallo-l"><span class="z-3">  }</span></span>
+<span class="giallo-l"><span>}</span></span></code></pre>
+    </div>
+
+    
+    <nav class="post-nav" aria-label="Adjacent notes">
+        <div class="post-nav-item post-nav-prev">
+            
+            <span class="post-nav-label">&larr; Newer</span>
+            <a href="https://nbari.com/nginx-reverse-proxy-cache/">Nginx Reverse Proxy Cache</a>
+            
+        </div>
+        <div class="post-nav-item post-nav-next">
+            
+            <span class="post-nav-label">Older &rarr;</span>
+            <a href="https://nbari.com/merge-terraform-states/">Merge Terraform States</a>
+            
+        </div>
+    </nav>
+    
+</article>
+
+
+            
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <span class="footer-mark">🌱</span>
+                <div class="footer-links">
+                    
+                    <a href="https://nbari.com/atom.xml">Feed</a>
+                    
+                    <a href="#top" class="back-to-top" id="back-to-top">Top &uarr;</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    
+    <div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search notes" hidden>
+        <div class="search-backdrop" id="search-backdrop"></div>
+        <div class="search-dialog">
+            <div class="search-input-wrap">
+                <svg class="search-input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="search" id="search-input" class="search-input" placeholder="Search notes by title or keyword..." autocomplete="off" spellcheck="false" aria-label="Search notes">
+                <button type="button" class="search-close" id="search-close" aria-label="Close search">Esc</button>
+            </div>
+            <div class="search-results" id="search-results" role="listbox"></div>
+            <div class="search-footer">
+                <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> navigate</span>
+                <span><kbd>Enter</kbd> open</span>
+                <span><kbd>Esc</kbd> close</span>
+            </div>
+        </div>
+    </div>
+    
+
+    <script data-cfasync="false" src="https://nbari.com/js/site.js?h=fe7bdf75e9cb20dee332" data-search-index="https://nbari.com/search_index.en.json?h=056f2d2508a1c24a2d8b" defer></script>
+    
+</body>
+
+</html>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - socket</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/socket/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-09-05T14:45:47+02:00</updated>
+    <id>https://nbari.com/tags/socket/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Time wait</title>
+        <published>2017-09-05T14:45:47+02:00</published>
+        <updated>2017-09-05T14:45:47+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/time-wait/"/>
+        <id>https://nbari.com/time-wait/</id>
+        
+        <content type="html" xml:base="https://nbari.com/time-wait/">&lt;p&gt;Reduce TIME_WAIT connections&lt;/p&gt;
+&lt;p&gt;How many TIME_WAITs you have hanging out (run this like root):&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;netstat -na -p tcp | awk &amp;#39;{print $6}&amp;#39; | sort | uniq -c | sort -n&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On Linux:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;netstat -nat | awk &amp;#39;{print $6}&amp;#39; | sort | uniq -c | sort -n&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Output will be something like:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# netstat -na -p tcp | awk &amp;#39;{print $6}&amp;#39; | sort | uniq -c | sort -n&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   1&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   1 Foreign&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   1 LAST_ACK&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   1 been&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;   3 LISTEN&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;  25 SYN_RCVD&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;1455 CLOSE_WAIT&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;17518 ESTABLISHED&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The formula to calculate the value (net.inet.tcp.msl) to time of seconds is 2
+times of the net.inet.tcp.msl value. which means the value of net.inet.tcp.msl
+with 30000 means 60000ms (because 2x30000), thus 60 seconds. In order set
+net.inet.tcp.msl to 15 seconds, change the value of net.inet.tcp.msl to 7500.
+for example:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sysctl net.inet.tcp.msl=7500&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This will cause the TIME_WAIT sockets to terminate after waiting for 15 seconds,
+if no reply from the destination that this connection can be terminated.&lt;/p&gt;
+&lt;p&gt;This  can be added to the &lt;code&gt;/etc/sysctl.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;net.inet.tcp.fast_finwait2_recycle=1 # recycle FIN/WAIT states quickly&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;net.inet.tcp.finwait2_timeout=15000  # TCP FIN_WAIT_2 timeout waiting for client FIN packet before state close (default 60000, 60 sec)&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;net.inet.tcp.msl=2500                # Maximum Segment Lifetime, time the connection spends in TIME_WAIT state (default 30000, 2*MSL = 60 sec)&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;notice the &lt;strong&gt;2500&lt;/strong&gt; it will be set to 5 seconds&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;On Linux edit &lt;code&gt;/etc/sysctl.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;# Decrease TIME_WAIT seconds&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;net.ipv4.tcp_fin_timeout = 15&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;net.ipv4.tcp_tw_reuse = 1&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;net.ipv4.tcp_tw_recycle has been removed from Linux 4.12. https://vincent.bernat.im/en/blog/2014-tcp-time-wait-state-linux&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;&lt;img src=&quot;/img/tcp_state_diagram.png&quot; alt=&quot;tcp state diagram&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;Transmission Control Protocol (TCP) is designed to be a bidirectional, ordered,
+and reliable data transmission protocol between two end points (programs). In
+this context, the term reliable means that it will retransmit the packets if
+it gets lost in the middle. TCP guarantees the reliability by sending back
+Acknowledgment (ACK) packets back for a single or a range of packets received
+from the peer.&lt;/p&gt;
+&lt;p&gt;This goes same for the control signals such as termination request/response.
+[RFC 793][1] defines the TIME-WAIT state to be as follows:&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;TIME-WAIT - represents waiting for enough time to pass to be sure the remote
+TCP received the acknowledgment of its connection termination request.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;TCP is a bidirectional communication protocol, so when the connection is
+established, there is not a difference between the client and the server. Also,
+either one can call quits, and both peers needs to agree on closing to fully
+close an established TCP connection.&lt;/p&gt;
+&lt;p&gt;Let&#39;s call the first one to call the quits as the active closer, and the other
+peer the passive closer. When the active closer sends FIN, the state goes to
+FIN-WAIT-1. Then it receives an ACK for the sent FIN and the state goes to
+FIN-WAIT-2. Once it receives FIN also from the passive closer, the active closer
+sends the ACK to the FIN and the state goes to TIME-WAIT. In case the passive
+closer did not received the ACK to the second FIN, it will retransmit the FIN
+packet.&lt;/p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https://tools.ietf.org/html/rfc793&quot;&gt;RFC 793&lt;/a&gt; sets the TIME-OUT to be twice the
+Maximum Segment Lifetime, or 2MSL. Since MSL, the maximum time a packet can
+wander around Internet, is set to 2 minutes, 2MSL is 4 minutes. Since there is
+no ACK to an ACK, the active closer can&#39;t do anything but to wait 4 minutes if
+it adheres to the TCP/IP protocol correctly, just in case the passive sender has
+not received the ACK to its FIN (theoretically).&lt;/p&gt;
+&lt;p&gt;In reality, missing packets are probably rare, and very rare if it&#39;s all
+happening within the LAN or within a single machine.&lt;/p&gt;
+&lt;p&gt;See also:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;https://calomel.org/freebsd_network_tuning.html&lt;/li&gt;
+&lt;li&gt;http://www.linuxbrigade.com/reduce-time_wait-socket-connections/&lt;/li&gt;
+&lt;li&gt;https://serverfault.com/a/329846/94862&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+        
+    </entry>
+</feed>

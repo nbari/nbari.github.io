@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - toe</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/toe/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-11-29T19:15:23+01:00</updated>
+    <id>https://nbari.com/tags/toe/atom.xml</id>
+    <entry xml:lang="en">
+        <title>checksum offload</title>
+        <published>2016-11-29T19:15:23+01:00</published>
+        <updated>2016-11-29T19:15:23+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/checksum-offload/"/>
+        <id>https://nbari.com/checksum-offload/</id>
+        
+        <content type="html" xml:base="https://nbari.com/checksum-offload/">&lt;h1 id=&quot;tcp-offload-engine&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#tcp-offload-engine&quot; aria-label=&quot;Anchor link for: tcp-offload-engine&quot;&gt;🔗&lt;/a&gt;TCP offload engine&lt;/h1&gt;
+&lt;blockquote&gt;
+&lt;p&gt;TOE is a technology used in network interface cards
+(NIC) to offload processing of the entire TCP/IP stack to the network
+controller. It is primarily used with high-speed network interfaces, such as
+gigabit Ethernet and 10 Gigabit Ethernet, where processing overhead of the
+network stack becomes significant. https://en.wikipedia.org/wiki/TCP_offload_engine&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;On Virtual Guest disabling the cheksum may boost the newtork speed, for example
+on &lt;a rel=&quot;external&quot; href=&quot;https://cloud.google.com/compute-engine&quot;&gt;GCE&lt;/a&gt; when using FreeBSD add this
+to the &lt;code&gt;/boot/loader.conf&lt;/code&gt;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;hw.vtnet.csum_disable=&amp;quot;1&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This will make the network speed faster but will consume more CPU.&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

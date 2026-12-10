@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - keys</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/keys/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2023-04-21T12:44:28+00:00</updated>
+    <id>https://nbari.com/tags/keys/atom.xml</id>
+    <entry xml:lang="en">
+        <title>GIT_SSH_COMMAND</title>
+        <published>2023-04-21T12:44:28+00:00</published>
+        <updated>2023-04-21T12:44:28+00:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/git-ssh-command/"/>
+        <id>https://nbari.com/git-ssh-command/</id>
+        
+        <content type="html" xml:base="https://nbari.com/git-ssh-command/">&lt;p&gt;If you want to use multiple GitHub accounts, and have your ssh keys stored
+in &lt;a rel=&quot;external&quot; href=&quot;https://developer.1password.com/docs/ssh/agent/advanced/#match-key-with-host&quot;&gt;1Password&lt;/a&gt;, the environment variable &lt;code&gt;GIT_SSH_COMMAND&lt;/code&gt; can be used as an alternative to modify your
+&lt;code&gt;~/.ssh/config&lt;/code&gt; file&lt;/p&gt;
+&lt;p&gt;For example if you need to use &lt;code&gt;key1&lt;/code&gt; for &lt;code&gt;project1&lt;/code&gt; define it like this:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-8&quot;&gt;export&lt;/span&gt;&lt;span&gt; GIT_SSH_COMMAND&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;=&amp;quot;&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt;ssh -i ~/.ssh/key1.pub -F none&lt;/span&gt;&lt;span class=&quot;z-3&quot;&gt;&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;blockquote&gt;
+&lt;p&gt;you can add it to your &lt;code&gt;.envrc&lt;/code&gt; and make it global for all projects within a directory.&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;The option &lt;code&gt;-F none&lt;/code&gt; or &lt;code&gt;-F /dev/null&lt;/code&gt; makes that no configuration file will be read.&lt;/p&gt;
+&lt;p&gt;If you then do:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;shellscript&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span class=&quot;z-12&quot;&gt;ssh&lt;/span&gt;&lt;span class=&quot;z-7&quot;&gt; -T git@github.com&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;It will use the key from user &lt;code&gt;key1&lt;/code&gt; without the need to modify to changte the git URL.&lt;/p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>ssh update Host Keys</title>
+        <published>2017-12-26T16:19:15+01:00</published>
+        <updated>2017-12-26T16:19:15+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ssh-update-host-keys/"/>
+        <id>https://nbari.com/ssh-update-host-keys/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ssh-update-host-keys/">&lt;p&gt;To create new ssh keys on the server:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ssh-keygen -f /etc/ssh/ssh_host_rsa_key -N &amp;#39;&amp;#39; -t rsa&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ssh-keygen -f /etc/ssh/ssh_host_ecdsa_key -N &amp;#39;&amp;#39; -t ecdsa -b 521&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To check the fingerprint:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ssh-keygen -lf ssh_host_ecdsa_key&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On the client side:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;IT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Someone could be eavesdropping on you right now (man-in-the-middle attack)!&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;It is also possible that a host key has just been changed.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;The fingerprint for the ECDSA key sent by the remote host is&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;SHA256:kY/TymCiskD0nhhyWaovohYvfCyZ7ymrEsmujeawaww.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Please contact your system administrator.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Add correct host key in /Users/monkey/.ssh/known_hosts to get rid of this message.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Offending ECDSA key in /Users/monkey/.ssh/known_hosts:236&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ECDSA host key for [76.9.57.82]:2222 has changed and you have requested strict checking.&lt;/span&gt;&lt;/span&gt;
+&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;Host key verification failed.&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To see the key on line 236:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;awk &amp;#39;NR==236&amp;#39; know_hosts&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To remove the key:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ssh-keygen -R &amp;quot;[76.9.57.82]:2222&amp;quot;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Try to ssh again and veriy the key matches the one on the server.&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - CI</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/ci/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2016-09-26T14:08:44+02:00</updated>
+    <id>https://nbari.com/tags/ci/atom.xml</id>
+    <entry xml:lang="en">
+        <title>CI &amp; CD</title>
+        <published>2016-09-26T14:08:44+02:00</published>
+        <updated>2016-09-26T14:08:44+02:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ci-cd/"/>
+        <id>https://nbari.com/ci-cd/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ci-cd/">&lt;h1 id=&quot;release-pipeline-ci-cd&quot;&gt;&lt;a class=&quot;zola-anchor&quot; href=&quot;#release-pipeline-ci-cd&quot; aria-label=&quot;Anchor link for: release-pipeline-ci-cd&quot;&gt;🔗&lt;/a&gt;Release pipeline CI &amp;amp; CD&lt;/h1&gt;
+&lt;p&gt;&lt;img src=&quot;/img/ci-cd1.png&quot; alt=&quot;ci-cd1&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/ci-cd2.png&quot; alt=&quot;ci-cd2&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&quot;/img/ci-cd3.png&quot; alt=&quot;ci-cd3&quot; loading=&quot;lazy&quot; decoding=&quot;async&quot; /&gt;&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>

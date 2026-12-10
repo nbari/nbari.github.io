@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>IT notes - du</title>
+    <subtitle>DBRE, AWS platform engineering, PostgreSQL, Linux, FreeBSD, and Rust reference notes.</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://nbari.com/tags/du/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://nbari.com"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2017-11-14T10:19:51+01:00</updated>
+    <id>https://nbari.com/tags/du/atom.xml</id>
+    <entry xml:lang="en">
+        <title>ncdu</title>
+        <published>2017-11-14T10:19:51+01:00</published>
+        <updated>2017-11-14T10:19:51+01:00</updated>
+        
+        <author>
+          <name>Unknown</name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://nbari.com/ncdu/"/>
+        <id>https://nbari.com/ncdu/</id>
+        
+        <content type="html" xml:base="https://nbari.com/ncdu/">&lt;p&gt;&lt;code&gt;ncdu&lt;/code&gt; helps displaying disk usage in an easy way, to install:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;brew install ncdu&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To scan and browse the directory you&#39;re currently in, all you need is a simple:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ncdu&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;If you want to scan a full filesystem, your root filesystem, for example, then
+you&#39;ll want to use &quot;-x&quot;:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;ncdu -x /&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;All files read only and in local machine:&lt;/p&gt;
+&lt;pre class=&quot;giallo z-code&quot; &gt;&lt;code data-lang=&quot;plain&quot;&gt;&lt;span class=&quot;giallo-l&quot;&gt;&lt;span&gt;sudo ncdu -rx /&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;&lt;code&gt;-r&lt;/code&gt; option is for read only mode, option &lt;code&gt;-x&lt;/code&gt; is to stay in the same file
+system (do not traverse other filesystem mounts)&lt;/p&gt;
+</content>
+        
+    </entry>
+</feed>
